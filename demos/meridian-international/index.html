@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian International School | Premium CBSE Education in Bengaluru</title>
+<meta name="description" content="Meridian International School — a demonstration website concept for a premium K-12 institution in Bengaluru. Academics, admissions, facilities and student life.">
+<style>
+/* ============ DESIGN SYSTEM ============ */
+:root{
+  --ink:#152238;          /* deep navy */
+  --ink-soft:#3d4c63;
+  --gold:#b8860b;         /* refined brass */
+  --gold-deep:#96690a;
+  --ivory:#faf8f4;
+  --paper:#ffffff;
+  --line:#e7e2d8;
+  --sage:#5f7360;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(21,34,56,.08);
+  --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  --serif:Georgia,"Times New Roman",serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--ivory);line-height:1.6;font-size:16px}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.2;letter-spacing:.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:14px}
+h2.sec{font-size:clamp(26px,3.4vw,38px);margin-bottom:16px}
+.lead{color:var(--ink-soft);max-width:640px;font-size:17px}
+.btn{display:inline-block;padding:13px 28px;border-radius:999px;font-weight:600;font-size:15px;transition:all .25s ease;border:2px solid transparent;cursor:pointer}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:#0d1626;transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:var(--gold-deep);transform:translateY(-2px);box-shadow:var(--shadow)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:#fff}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 16px rgba(21,34,56,.05);transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.grid{display:grid;gap:24px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.demo-note{background:#fdf6e3;border:1px solid #ecd9a0;color:#7a5c12;border-radius:10px;padding:10px 16px;font-size:13.5px;margin:16px 0}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.page{display:none}
+.page.active{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* ============ HEADER ============ */
+header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:100}
+.nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:42px;height:42px}
+.logo b{font-family:var(--serif);font-size:19px;display:block;line-height:1.1}
+.logo span{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep)}
+.menu{display:flex;gap:4px;list-style:none}
+.menu a{padding:9px 13px;font-size:14.5px;font-weight:500;border-radius:8px;color:var(--ink-soft);transition:all .2s}
+.menu a:hover,.menu a.on{color:var(--ink);background:#f1ede4}
+.burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.3s}
+.nav-cta{padding:10px 22px;font-size:14px}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:78vh;display:flex;align-items:center;color:#fff;overflow:hidden;padding:96px 0}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(180deg,#1a2c4a,#152238)}
+.hero svg.scene{position:absolute;inset:auto 0 0 0;width:100%;height:62%;opacity:.5}
+.hero-inner{position:relative;max-width:720px}
+.hero h1{font-size:clamp(34px,5.4vw,58px);margin:18px 0 20px}
+.hero p{font-size:18px;color:#d9dfeb;max-width:560px}
+.hero .btns{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.hero .btn-ghost{border-color:rgba(255,255,255,.6);color:#fff}
+.hero .btn-ghost:hover{background:#fff;color:var(--ink)}
+.strip{background:var(--ink);color:#cfd6e2;padding:18px 0;font-size:14px}
+.strip .wrap{display:flex;gap:32px;justify-content:center;flex-wrap:wrap}
+.strip b{color:var(--gold);font-family:var(--serif)}
+
+/* ============ FEATURED / SPLIT ============ */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.figure{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
+.figure figcaption{font-size:12.5px;color:var(--ink-soft);padding:10px 16px;background:var(--paper);border-top:1px solid var(--line)}
+.sig{font-family:var(--serif);font-size:22px;font-style:italic;margin-top:8px}
+.sig small{display:block;font-style:normal;font-family:var(--sans);font-size:13px;color:var(--ink-soft);letter-spacing:.06em;margin-top:4px}
+
+/* ============ CARDS ============ */
+.card{padding:30px}
+.card .ic{width:48px;height:48px;border-radius:12px;background:#f1ede4;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+.card h3{font-size:19px;margin-bottom:10px}
+.card p{font-size:14.5px;color:var(--ink-soft)}
+.tag{display:inline-block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-deep);border:1px solid #e4d3a6;background:#fbf5e4;border-radius:999px;padding:4px 12px;font-weight:600}
+
+/* ============ GALLERY ============ */
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0}
+.filters button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 20px;font-size:14px;cursor:pointer;font-family:var(--sans);transition:.2s}
+.filters button.on,.filters button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gal figure{cursor:pointer;overflow:hidden;border-radius:12px;position:relative;background:#fff;border:1px solid var(--line)}
+.gal figcaption{padding:12px 16px;font-size:14px;font-weight:500}
+.gal .cap-sub{font-weight:400;font-size:12.5px;color:var(--ink-soft)}
+.lightbox{position:fixed;inset:0;background:rgba(13,20,34,.9);display:none;align-items:center;justify-content:center;z-index:200;padding:24px}
+.lightbox.open{display:flex}
+.lightbox .box{background:#fff;border-radius:16px;max-width:820px;width:100%;padding:24px;position:relative}
+.lightbox .close{position:absolute;top:14px;right:16px;background:none;border:0;font-size:26px;cursor:pointer;color:var(--ink)}
+
+/* ============ FORMS ============ */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field label{display:block;font-size:13.5px;font-weight:600;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;padding:12px 14px;border:1px solid #cfd4dc;border-radius:10px;font-family:var(--sans);font-size:15px;background:#fff;transition:border .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,134,11,.12)}
+.field .err{color:#b3261e;font-size:12.5px;margin-top:5px;display:none}
+.field.bad input,.field.bad select,.field.bad textarea{border-color:#b3261e}
+.field.bad .err{display:block}
+.form-ok{display:none;background:#eaf4ea;border:1px solid #bcd9bd;color:#2c5c2e;border-radius:10px;padding:14px 18px;margin-top:18px}
+.form-ok.show{display:block}
+
+/* ============ EVENTS ============ */
+.event{display:flex;gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
+.event .date{min-width:66px;text-align:center;background:var(--ink);color:#fff;border-radius:12px;padding:10px 6px}
+.event .date b{font-family:var(--serif);font-size:24px;display:block}
+.event .date span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.event h3{font-size:18px}
+.event p{font-size:14px;color:var(--ink-soft)}
+
+/* ============ TESTIMONIALS ============ */
+.quote{background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:28px;font-family:var(--serif);font-size:16.5px;font-style:italic;color:var(--ink-soft)}
+.quote small{display:block;margin-top:14px;font-style:normal;font-family:var(--sans);font-weight:600;color:var(--ink)}
+
+/* ============ CTA + FOOTER ============ */
+.cta{background:var(--ink);color:#fff;text-align:center}
+.cta h2{color:#fff}
+.cta p{color:#c3cbd9;max-width:520px;margin:12px auto 30px}
+footer{background:#0d1626;color:#98a3b5;padding:60px 0 28px;font-size:14px}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:40px;margin-bottom:40px}
+footer h4{color:#fff;font-family:var(--sans);font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:16px}
+footer li{list-style:none;margin-bottom:9px}
+footer a:hover{color:#fff}
+.f-bottom{border-top:1px solid #22304a;padding-top:22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:13px}
+.f-bottom b{color:var(--gold);letter-spacing:.14em}
+
+/* ============ PAGE HEADERS ============ */
+.pagehead{background:linear-gradient(135deg,#1a2c4a,#152238);color:#fff;padding:78px 0}
+.pagehead h1{font-size:clamp(30px,4vw,44px)}
+.pagehead p{color:#c3cbd9;max-width:620px;margin-top:12px}
+.crumbs{font-size:13px;color:var(--gold);margin-bottom:14px;letter-spacing:.08em}
+
+/* ============ MISC ============ */
+.num{font-family:var(--serif);font-size:34px;color:var(--ink)}
+ul.checks{list-style:none}
+ul.checks li{padding-left:30px;position:relative;margin-bottom:12px;color:var(--ink-soft)}
+ul.checks li::before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.tl{border-left:2px solid var(--line);margin-left:8px;padding-left:28px}
+.tl .item{position:relative;padding-bottom:30px}
+.tl .item::before{content:"";position:absolute;left:-34px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+.faq summary{font-weight:600;cursor:pointer;font-size:15.5px}
+.faq p{margin-top:10px;color:var(--ink-soft);font-size:14.5px}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:960px){
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .f-grid{grid-template-columns:1fr 1fr}
+  .menu{position:fixed;top:74px;right:-100%;width:min(320px,85vw);height:calc(100vh - 74px);background:#fff;flex-direction:column;padding:26px;gap:8px;box-shadow:var(--shadow);transition:right .3s ease;border-left:1px solid var(--line)}
+  .menu.open{right:0}
+  .menu a{display:block;font-size:16px;padding:12px}
+  .burger{display:block}
+  .nav-cta{display:none}
+}
+@media(max-width:600px){
+  section{padding:52px 0}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .gal{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .f-grid{grid-template-columns:1fr}
+  .event{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SHARED HEADER ============ -->
+<header>
+  <div class="wrap nav">
+    <a href="#/" class="logo" data-link>
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#152238"/><path d="M24 10 L36 32 H12 Z" fill="none" stroke="#b8860b" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="26" r="3.4" fill="#b8860b"/></svg>
+      <span><b>Meridian International School</b><span>Sengulam · Bengaluru</span></span>
+    </a>
+    <nav>
+      <ul class="menu" id="menu">
+        <li><a href="#/" data-link>Home</a></li>
+        <li><a href="#/about" data-link>About Us</a></li>
+        <li><a href="#/academics" data-link>Academics</a></li>
+        <li><a href="#/admissions" data-link>Admissions</a></li>
+        <li><a href="#/facilities" data-link>Facilities</a></li>
+        <li><a href="#/student-life" data-link>Student Life</a></li>
+        <li><a href="#/gallery" data-link>Gallery</a></li>
+        <li><a href="#/news" data-link>News &amp; Events</a></li>
+        <li><a href="#/contact" data-link>Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#/admissions" class="btn btn-gold nav-cta" data-link>Enquire Now</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ================================================== HOME -->
+<main id="app">
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <svg class="scene" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="none" stroke="#5f7360" stroke-width="2">
+        <path d="M0 300 L0 240 L120 240 L120 180 L200 180 L200 240 L320 240 L320 300"/>
+        <path d="M380 300 L380 150 L480 100 L580 150 L580 300"/>
+        <path d="M440 300 L440 200 L520 200 L520 300"/>
+        <path d="M660 300 L660 190 L760 190 L760 130 L860 130 L860 300"/>
+        <path d="M920 300 L920 220 L1020 160 L1120 220 L1120 300"/>
+      </g>
+      <g fill="#b8860b" opacity=".9"><circle cx="480" cy="88" r="4"/><circle cx="760" cy="118" r="4"/><circle cx="1020" cy="148" r="4"/></g>
+      <path d="M0 300 H1200" stroke="#5f7360" stroke-width="2"/>
+    </svg>
+    <div class="wrap hero-inner">
+      <span class="tag" style="background:rgba(184,134,11,.18);border-color:rgba(184,134,11,.5);color:#e8c96a">Demonstration website concept · Sample content</span>
+      <h1>Where curious minds<br>find their direction.</h1>
+      <p>Meridian International School is a concept design for a premium K-12 institution in Bengaluru — pairing an enquiry-driven CBSE curriculum with world-class campus life.</p>
+      <div class="btns">
+        <a href="#/admissions" class="btn btn-gold" data-link>Admission Enquiry</a>
+        <a href="#/about" class="btn btn-ghost" data-link>Explore the School</a>
+      </div>
+    </div>
+  </div>
+  <div class="strip">
+    <div class="wrap">
+      <span><b>Sample figure</b> · 1:20 class ratio*</span>
+      <span><b>Pre-KG – Grade 12</b> · CBSE curriculum</span>
+      <span><b>Illustrative</b> · 12-acre green campus</span>
+      <span><b>Demo concept</b> · Not a real institution</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="wrap split">
+      <div class="reveal">
+        <div class="eyebrow">Welcome from the Principal</div>
+        <h2 class="sec">“Every child arrives with a question. Our job is to keep it alive.”</h2>
+        <p class="lead">At Meridian, we believe a school should feel less like an institution and more like a workshop of ideas — where teachers know each child by name, and learning stretches well beyond the syllabus.</p>
+        <div class="sig">Dr. Ananya Raghavan<small>Principal — sample profile for demonstration</small></div>
+        <p style="margin-top:22px"><a href="#/about" class="btn btn-ghost" data-link>Read her full message</a></p>
+      </div>
+      <figure class="figure reveal">
+        <svg viewBox="0 0 560 400" role="img" aria-label="Illustration of a principal welcoming students">
+          <rect width="560" height="400" fill="#eef1e9"/>
+          <rect x="60" y="90" width="440" height="260" rx="8" fill="#fdfcf8" stroke="#d9d4c6"/>
+          <rect x="90" y="120" width="180" height="14" rx="7" fill="#152238"/>
+          <rect x="90" y="146" width="240" height="8" rx="4" fill="#c9c3b2"/>
+          <rect x="90" y="162" width="210" height="8" rx="4" fill="#c9c3b2"/>
+          <circle cx="180" cy="270" r="34" fill="#b8860b" opacity=".85"/>
+          <circle cx="280" cy="270" r="34" fill="#152238"/>
+          <circle cx="380" cy="270" r="34" fill="#5f7360"/>
+          <circle cx="180" cy="262" r="10" fill="#fff" opacity=".9"/><circle cx="280" cy="262" r="10" fill="#fff" opacity=".9"/><circle cx="380" cy="262" r="10" fill="#fff" opacity=".9"/>
+        </svg>
+        <figcaption>Concept illustration — replace with campus photography in production.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="eyebrow">About the institution</div>
+      <div class="split">
+        <div class="reveal">
+          <h2 class="sec">A school built around how children actually learn</h2>
+          <p class="lead">Founded as a demonstration concept, Meridian imagines a school where academic rigour and personal growth are given equal weight — small classes, specialist teachers from the primary years, and a timetable that protects time for sport, arts and unstructured play.</p>
+          <ul class="checks" style="margin-top:22px">
+            <li>Enquiry-led CBSE curriculum with international pedagogy</li>
+            <li>Specialist subject teachers from Grade 1 onwards</li>
+            <li>Daily sport and a dedicated arts block on every timetable</li>
+            <li>Pastoral care programme with a full-time counselling team</li>
+          </ul>
+        </div>
+        <div class="grid g2 reveal">
+          <div class="card"><div class="ic">🎒</div><div class="num">Pre-KG–12</div><p>One seamless journey from early years to senior school on a single campus.</p></div>
+          <div class="card"><div class="ic">🧭</div><div class="num">1:20</div><p>Illustrative teacher-student ratio, keeping every classroom personal.</p></div>
+          <div class="card"><div class="ic">🎨</div><div class="num">20+</div><p>Sample count of clubs, ensembles and teams across arts, sport and STEM.</p></div>
+          <div class="card"><div class="ic">🌿</div><div class="num">12 acres</div><p>Conceptual green campus with outdoor learning spaces throughout.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Academic programmes</div>
+      <h2 class="sec">Four schools, one campus</h2>
+      <p class="lead">Each stage has its own building rhythm, teaching team and approach — designed so children are always in an environment shaped for their age.</p>
+      <div class="grid g4" style="margin-top:36px">
+        <a class="card reveal" href="#/academics" data-link><div class="ic">🧩</div><span class="tag">Early Years</span><h3>Pre-KG – UKG</h3><p>Play-based, language-rich foundations in light-filled, self-contained classrooms.</p></a>
+        <a class="card reveal" href="#/academics" data-link><div class="ic">📖</div><span class="tag">Primary</span><h3>Grades 1–5</h3><p>Strong literacy and numeracy core, with specialist art, music, sport and PE.</p></a>
+        <a class="card reveal" href="#/academics" data-link><div class="ic">🔬</div><span class="tag">Middle</span><h3>Grades 6–8</h3><p>Laboratory sciences, second languages and the start of the Meridian Projects programme.</p></a>
+        <a class="card reveal" href="#/academics" data-link><div class="ic">🎓</div><span class="tag">Senior</span><h3>Grades 9–12</h3><p>CBSE board years with structured career guidance and subject-stream counselling.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="eyebrow">Facilities</div>
+      <div class="split">
+        <figure class="figure reveal">
+          <svg viewBox="0 0 560 400" role="img" aria-label="Illustration of campus facilities">
+            <rect width="560" height="400" fill="#e7ecef"/>
+            <rect x="40" y="120" width="220" height="180" rx="6" fill="#fdfcf8" stroke="#c9d2d6"/>
+            <rect x="60" y="150" width="50" height="40" fill="#b8860b" opacity=".8"/><rect x="125" y="150" width="50" height="40" fill="#b8860b" opacity=".8"/><rect x="190" y="150" width="50" height="40" fill="#b8860b" opacity=".8"/>
+            <rect x="60" y="210" width="50" height="60" fill="#5f7360" opacity=".7"/><rect x="190" y="210" width="50" height="60" fill="#5f7360" opacity=".7"/>
+            <ellipse cx="430" cy="290" rx="120" ry="42" fill="#5f7360" opacity=".55"/>
+            <path d="M330 292 Q430 220 530 292" stroke="#fff" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
+          </svg>
+          <figcaption>Concept illustration — athletics field and academic block.</figcaption>
+        </figure>
+        <div class="reveal">
+          <h2 class="sec">Campus designed for the whole day</h2>
+          <p class="lead">A school day is more than lessons. Meridian's concept campus plans for science labs, studios, a library at the heart of the school, and shaded outdoor spaces that stay usable through the Bengaluru year.</p>
+          <div class="grid g2" style="margin-top:26px">
+            <div class="card"><h3>Science &amp; Maker Labs</h3><p>Dedicated physics, chemistry, biology and design labs from Grade 6.</p></div>
+            <div class="card"><h3>Sports Complex</h3><p>Field, indoor courts and a half-Olympic practice pool.</p></div>
+            <div class="card"><h3>Arts Block</h3><p>Music rooms, dance studio, theatre and visual-arts studios.</p></div>
+            <div class="card"><h3>Learning Commons</h3><p>A two-storey library with quiet floors and collaboration zones.</p></div>
+          </div>
+          <p style="margin-top:26px"><a href="#/facilities" class="btn btn-primary" data-link>See all facilities</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Why Meridian</div>
+      <h2 class="sec">What sets this school apart</h2>
+      <div class="grid g3" style="margin-top:32px">
+        <div class="card reveal"><div class="ic">👩‍🏫</div><h3>Teachers who stay</h3><p>A sample staffing model with low attrition, in-house training and mentoring for every new teacher.</p></div>
+        <div class="card reveal"><div class="ic">🧠</div><h3>Thinking over cramming</h3><p>Assessment designed around understanding and application, with board preparation built in — not bolted on.</p></div>
+        <div class="card reveal"><div class="ic">🤝</div><h3>Partnership with parents</h3><p>Structured communication, termly conferences and an open-door leadership team.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="eyebrow">Latest from campus · Sample announcements</div>
+      <h2 class="sec">News &amp; events</h2>
+      <div class="grid g3" style="margin-top:32px">
+        <a href="#/news" class="card reveal" data-link><span class="tag">Event · Jan 2027</span><h3>Annual Day: “Rivers of Light”</h3><p>Concept announcement for a whole-school production across two evenings.</p></a>
+        <a href="#/news" class="card reveal" data-link><span class="tag">Results · Sample</span><h3>Science Fair winners</h3><p>Illustrative story: Grade 9 project on rainwater filtering takes first place.</p></a>
+        <a href="#/news" class="card reveal" data-link><span class="tag">Admissions</span><h3>2027–28 applications open</h3><p>Demonstration notice for the sample admission cycle and campus tour dates.</p></a>
+      </div>
+      <p style="margin-top:28px"><a href="#/news" class="btn btn-ghost" data-link>All news &amp; events</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Parent &amp; student voices · Sample testimonials</div>
+      <h2 class="sec">What our community says</h2>
+      <div class="demo-note">The testimonials below are fictional sample content written for this website concept.</div>
+      <div class="grid g3">
+        <div class="quote reveal">“The teachers noticed my daughter's love for drawing before we did — now it's on the timetable, not just the fridge.”<small>— Meera K., parent of a Grade 3 student (sample)</small></div>
+        <div class="quote reveal">“Projects here aren't extra work. They're how we actually understand what the textbook is trying to say.”<small>— Aditya S., Grade 9 student (sample)</small></div>
+        <div class="quote reveal">“We moved cities mid-year, and the counselling team made the transition almost seamless.”<small>— Rohan &amp; Divya P., parents (sample)</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap reveal">
+      <div class="eyebrow" style="color:#e8c96a">Admissions · 2027–28</div>
+      <h2 class="sec">Come and see the school for yourself</h2>
+      <p>Campus tours run on sample weekday mornings and one Saturday each month. Begin with a short enquiry and our (demonstration) admissions team will respond.</p>
+      <a href="#/admissions" class="btn btn-gold" data-link>Start an Enquiry</a>
+    </div>
+  </section>
+</div>
+
+<!-- ================================================== ABOUT -->
+<div class="page" id="page-about">
+  <div class="pagehead"><div class="wrap"><div class="crumbs">HOME / ABOUT US</div><h1>About Meridian</h1><p>A concept for a school where rigour and warmth are not competing values. (All names, figures and history on this page are fictional sample content.)</p></div></div>
+  <section><div class="wrap split">
+    <div class="reveal"><div class="eyebrow">Our story</div><h2 class="sec">Imagined in 2012, designed for today</h2>
+      <p class="lead">Meridian began as an idea: that a school in Bengaluru could combine the discipline of the CBSE curriculum with the openness of international pedagogy — and that neither should come at the cost of the other.</p>
+      <p class="lead" style="margin-top:16px">The name comes from the meridian line: the moment the sun is highest. It stands for our hope that every child finds their own high point here — in a laboratory, on a stage, on the field, or quietly with a book.</p></div>
+    <div class="reveal">
+      <div class="tl">
+        <div class="item"><b>2012 (sample)</b><p class="lead">The founding group sketches the first campus concept on a whiteboard.</p></div>
+        <div class="item"><b>2015 (sample)</b><p class="lead">Early Years and Primary sections open with 180 students.</p></div>
+        <div class="item"><b>2019 (sample)</b><p class="lead">Senior school block, science wing and arts studios completed.</p></div>
+        <div class="item"><b>2026 (sample)</b><p class="lead">First Grade 12 cohort graduated; campus at full planned capacity.</p></div>
+      </div>
+    </div>
+  </div></section>
+  <section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+    <div class="eyebrow">What guides us</div><h2 class="sec">Values in practice</h2>
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card"><div class="ic">🔍</div><h3>Curiosity first</h3><p>Questions are treated as the beginning of learning, not interruptions to it.</p></div>
+      <div class="card"><div class="ic">⚖️</div><h3>Rigour with kindness</h3><p>High expectations, held alongside genuine care for the individual child.</p></div>
+      <div class="card"><div class="ic">🌍</div><h3>Rooted, open</h3><p>Proudly local in culture and language, open to the world in outlook.</p></div>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="eyebrow">Leadership</div><h2 class="sec">Messages from our leadership</h2>
+    <div class="grid g2" style="margin-top:32px">
+      <div class="card"><div class="sig">Dr. Ananya Raghavan<small>Principal (sample profile)</small></div><p style="margin-top:14px">“A great school is measured less by its walls and more by its conversations — between teachers and children, and between school and home. Those conversations are our first priority.”</p></div>
+      <div class="card"><div class="sig">Mr. Vikram Shetty<small>Head of Senior School (sample profile)</small></div><p style="margin-top:14px">“By Grades 9 to 12, students need both challenge and honesty. We give them real goals, real feedback and a team that refuses to let them coast.”</p></div>
+    </div>
+    <div class="demo-note">All leadership names and messages are fictional sample content for this demonstration website.</div>
+  </div></section>
+  <section class="cta"><div class="wrap"><h2 class="sec">Experience the campus first-hand</h2><p>Book a sample campus tour through our admissions page.</p><a href="#/admissions" class="btn btn-gold" data-link>Book a Tour</a></div></section>
+</div>
+
+<!-- ================================================== ACADEMICS -->
+<div class="page" id="page-academics">
+  <div class="pagehead"><div class="wrap"><div class="crumbs">HOME / ACADEMICS</div><h1>Academics</h1><p>An enquiry-led CBSE programme from Pre-KG to Grade 12, designed stage by stage. (Curriculum details are illustrative sample content.)</p></div></div>
+  <section><div class="wrap">
+    <div class="eyebrow">The Meridian approach</div><h2 class="sec">Curriculum, taught with intent</h2>
+    <p class="lead">We follow the CBSE curriculum — but how it is taught is entirely ours: concept-first lessons, frequent low-stakes assessment, and projects that connect subjects to the world outside the classroom.</p>
+    <div class="grid g3" style="margin-top:36px">
+      <div class="card"><div class="ic">📚</div><h3>Concept before coverage</h3><p>Fewer topics, understood deeply. Teachers plan for mastery, not page-turning.</p></div>
+      <div class="card"><div class="ic">📝</div><h3>Assessment that informs</h3><p>Weekly check-ins and feedback loops; formal exams introduced gradually by Grade 7.</p></div>
+      <div class="card"><div class="ic">🛠️</div><h3>Meridian Projects</h3><p>A signature programme: one sustained, cross-subject project each term from Grade 5.</p></div>
+    </div>
+  </div></section>
+  <section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+    <div class="eyebrow">Stage by stage</div><h2 class="sec">Programmes across the school</h2>
+    <div class="grid g2" style="margin-top:32px">
+      <div class="card"><span class="tag">Early Years · Pre-KG–UKG</span><h3 style="margin-top:14px">Learning through play and language</h3><p>Phonics and early numeracy through stories, songs and structured play. Two adults in every classroom. A sample day includes outdoor time, reading circles and choice-based activity blocks.</p></div>
+      <div class="card"><span class="tag">Primary · Grades 1–5</span><h3 style="margin-top:14px">Strong foundations, broad experiences</h3><p>Core literacy and numeracy with specialist teachers for art, music, PE and second languages from Grade 1. Homework is light by design and reading is nightly.</p></div>
+      <div class="card"><span class="tag">Middle · Grades 6–8</span><h3 style="margin-top:14px">Labs, languages and projects</h3><p>Full laboratory science begins, alongside a third language option and the Meridian Projects programme. Students also begin structured digital-literacy coursework.</p></div>
+      <div class="card"><span class="tag">Senior · Grades 9–12</span><h3 style="margin-top:14px">Board years, well supported</h3><p>CBSE board preparation woven across two years — extra tutorial hours, mock examination cycles, and one-to-one subject-stream and career counselling from Grade 10.</p></div>
+    </div>
+  </div></section>
+  <section><div class="wrap split">
+    <div class="reveal"><div class="eyebrow">Beyond the syllabus</div><h2 class="sec">Subjects and programmes</h2>
+      <ul class="checks" style="margin-top:18px">
+        <li>English, Hindi, Kannada and a third-language option (sample offering)</li>
+        <li>Mathematics, science and social science with lab-based components</li>
+        <li>Computer science and design &amp; technology from Grade 6</li>
+        <li>Visual art, music, dance and theatre every week through Grade 8</li>
+        <li>Physical education and structured games daily</li>
+        <li>Life-skills and counselling curriculum across all grades</li>
+      </ul></div>
+    <figure class="figure reveal">
+      <svg viewBox="0 0 560 380" role="img" aria-label="Illustration of a classroom">
+        <rect width="560" height="380" fill="#f3efe6"/>
+        <rect x="70" y="90" width="420" height="26" rx="4" fill="#152238"/>
+        <rect x="70" y="124" width="300" height="12" rx="6" fill="#c9c3b2"/>
+        <g fill="#fdfcf8" stroke="#c9c3b2">
+          <rect x="80" y="220" width="110" height="46" rx="6"/><rect x="225" y="220" width="110" height="46" rx="6"/><rect x="370" y="220" width="110" height="46" rx="6"/>
+        </g>
+        <circle cx="135" cy="196" r="16" fill="#b8860b"/><circle cx="280" cy="196" r="16" fill="#5f7360"/><circle cx="425" cy="196" r="16" fill="#152238"/>
+      </svg>
+      <figcaption>Concept illustration — a Meridian classroom.</figcaption>
+    </figure>
+  </div></section>
+  <section class="cta"><div class="wrap"><h2 class="sec">See academics in action</h2><p>The best way to understand our classrooms is to visit one.</p><a href="#/admissions" class="btn btn-gold" data-link>Arrange a Visit</a></div></section>
+</div>
+
+<!-- ================================================== ADMISSIONS -->
+<div class="page" id="page-admissions">
+  <div class="pagehead"><div class="wrap"><div class="crumbs">HOME / ADMISSIONS</div><h1>Admissions</h1><p>A clear, human process for joining Meridian. (All dates, fees and criteria below are fictional sample content for this demonstration.)</p></div></div>
+  <section><div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow">The process</div><h2 class="sec">Four simple steps</h2>
+      <div class="tl" style="margin-top:26px">
+        <div class="item"><b>1 · Enquire</b><p>Submit the enquiry form below. Our admissions team responds within two working days (demo).</p></div>
+        <div class="item"><b>2 · Visit</b><p>Join a campus tour with a senior teacher — children are welcome.</p></div>
+        <div class="item"><b>3 · Interaction</b><p>A relaxed interaction for the child and a conversation with parents. No entrance "coaching" needed.</p></div>
+        <div class="item"><b>4 · Offer</b><p>Written offers follow within a week of the interaction, with a clear fee schedule.</p></div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="card" style="padding:34px">
+        <div class="eyebrow">Admission enquiry</div>
+        <h3 style="font-size:24px;margin-bottom:8px">Begin your enquiry</h3>
+        <div class="demo-note">This is a demonstration form. It does not submit anywhere and must not be used to send real student information.</div>
+        <form id="enquiryForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="eParent">Parent / guardian name *</label><input id="eParent" name="parent" type="text" autocomplete="name"><p class="err">Please enter your name.</p></div>
+            <div class="field"><label for="eEmail">Email *</label><input id="eEmail" name="email" type="email" autocomplete="email"><p class="err">Please enter a valid email address.</p></div>
+            <div class="field"><label for="ePhone">Phone *</label><input id="ePhone" name="phone" type="tel" inputmode="tel" autocomplete="tel"><p class="err">Please enter a valid 10-digit phone number.</p></div>
+            <div class="field"><label for="eGrade">Grade sought *</label>
+              <select id="eGrade" name="grade"><option value="">Select grade…</option><option>Pre-KG</option><option>LKG</option><option>UKG</option><option>Grade 1</option><option>Grade 2</option><option>Grade 3</option><option>Grade 4</option><option>Grade 5</option><option>Grade 6</option><option>Grade 7</option><option>Grade 8</option><option>Grade 9</option><option>Grade 11</option></select>
+              <p class="err">Please choose a grade.</p></div>
+            <div class="field" style="grid-column:1/-1"><label for="eMsg">Message (optional)</label><textarea id="eMsg" name="message" rows="3" placeholder="Anything you'd like us to know…"></textarea></div>
+          </div>
+          <p style="margin-top:18px"><button type="submit" class="btn btn-gold" style="width:100%">Submit Enquiry (Demo)</button></p>
+          <p class="form-ok" id="enquiryOk">Thank you! In a live deployment this enquiry would reach the admissions office. This demo form stores nothing.</p>
+        </form>
+      </div>
+    </div>
+  </div></section>
+  <section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+    <div class="eyebrow">Good to know</div><h2 class="sec">Admissions FAQs</h2>
+    <div class="faq" style="margin-top:28px">
+      <details open><summary>When do applications open? (sample)</summary><p>For the 2027–28 academic year, sample applications open in October 2026 and close in January 2027. Mid-year transfers are considered case by case.</p></details>
+      <details><summary>What documents are required? (sample)</summary><p>Birth certificate, previous school records, address proof and four photographs — a full checklist is shared with every enquiry.</p></details>
+      <details><summary>Is there an entrance test?</summary><p>For Pre-KG to Grade 1, an informal interaction only. From Grade 2 upward, a short age-appropriate assessment in English and Mathematics, designed to be stress-free.</p></details>
+      <details><summary>Are transport and meals available? (sample)</summary><p>Concept plans include GPS-tracked bus routes across South Bengaluru and a fresh, vegetarian-forward cafeteria.</p></details>
+    </div>
+  </div></section>
+  <section class="cta"><div class="wrap"><h2 class="sec">Questions before you enquire?</h2><p>Speak with our (demonstration) admissions office.</p><a href="#/contact" class="btn btn-gold" data-link>Contact Us</a></div></section>
+</div>
+
+<!-- ================================================== FACILITIES -->
+<div class="page" id="page-facilities">
+  <div class="pagehead"><div class="wrap"><div class="crumbs">HOME / FACILITIES</div><h1>Facilities</h1><p>A concept campus planned for the whole day — lessons, labs, sport, arts and quiet. (Facility descriptions are illustrative sample content.)</p></div></div>
+  <section><div class="wrap">
+    <div class="eyebrow">Learning spaces</div><h2 class="sec">Where learning happens</h2>
+    <div class="grid g3" style="margin-top:32px">
+      <div class="card reveal"><div class="ic">🧪</div><h3>Science Laboratories</h3><p>Separate physics, chemistry and biology labs, each seating a full class, plus a prep room and safety-first design.</p></div>
+      <div class="card reveal"><div class="ic">🤖</div><h3>Maker &amp; Robotics Lab</h3><p>3D printers, electronics benches and tool walls — the home of Meridian Projects.</p></div>
+      <div class="card reveal"><div class="ic">📚</div><h3>Learning Commons</h3><p>A two-storey library: silent reading floors upstairs, collaboration tables and a children's wing downstairs.</p></div>
+      <div class="card reveal"><div class="ic">💻</div><h3>Computing Studios</h3><p>Two dedicated computing rooms with current hardware and a managed, filtered network.</p></div>
+      <div class="card reveal"><div class="ic">🎭</div><h3>Arts Block</h3><p>Music rooms (Western and Carnatic), a dance studio, a visual-arts studio and a 300-seat multipurpose hall.</p></div>
+      <div class="card reveal"><div class="ic">🍎</div><h3>Dining Hall</h3><p>A light-filled cafeteria with a fresh, dietitian-planned menu and a live kitchen view.</p></div>
+    </div>
+  </div></section>
+  <section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap split">
+    <figure class="figure reveal">
+      <svg viewBox="0 0 560 400" role="img" aria-label="Illustration of a swimming pool">
+        <rect width="560" height="400" fill="#e7ecef"/>
+        <rect x="60" y="120" width="440" height="180" rx="14" fill="#7fa8b8"/>
+        <rect x="60" y="120" width="440" height="40" rx="14" fill="#a9c9d4"/>
+        <path d="M60 200 q40 -12 80 0 t80 0 t80 0 t80 0 t80 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
+        <path d="M60 250 q40 -12 80 0 t80 0 t80 0 t80 0 t80 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/>
+        <rect x="40" y="108" width="480" height="12" rx="6" fill="#fdfcf8" stroke="#c9d2d6"/>
+      </svg>
+      <figcaption>Concept illustration — the practice pool.</figcaption>
+    </figure>
+    <div class="reveal"><div class="eyebrow">Sport</div><h2 class="sec">Built to move, every day</h2>
+      <ul class="checks" style="margin-top:18px">
+        <li>Full-size athletics field with a 200m track (concept)</li>
+        <li>Half-Olympic practice pool with trained lifeguards</li>
+        <li>Indoor courts for basketball, badminton and table tennis</li>
+        <li>Cricket nets and a dedicated football ground</li>
+        <li>Yoga and martial-arts studios</li>
+        <li>Shaded play areas for the Early Years</li>
+      </ul></div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="eyebrow">Care &amp; safety</div><h2 class="sec">Everything else families ask about</h2>
+    <div class="grid g4" style="margin-top:32px">
+      <div class="card"><div class="ic">🚌</div><h3>Transport</h3><p>GPS-tracked buses with an attendant on every route (concept).</p></div>
+      <div class="card"><div class="ic">🩺</div><h3>Health Centre</h3><p>Full-time nurse and a visiting doctor on all school days.</p></div>
+      <div class="card"><div class="ic">🛡️</div><h3>Safety</h3><p>CCTV across common areas, single-point entry and verified staff.</p></div>
+      <div class="card"><div class="ic">🌿</div><h3>Green Campus</h3><p>Rainwater harvesting, solar backup and tree-lined walkways.</p></div>
+    </div>
+  </div></section>
+  <section class="cta"><div class="wrap"><h2 class="sec">Tour the campus</h2><p>See the facilities in person on a guided visit.</p><a href="#/admissions" class="btn btn-gold" data-link>Book a Tour</a></div></section>
+</div>
+
+<!-- ================================================== STUDENT LIFE -->
+<div class="page" id="page-student-life">
+  <div class="pagehead"><div class="wrap"><div class="crumbs">HOME / STUDENT LIFE</div><h1>Student Life</h1><p>Clubs, houses, arts, sport and the everyday rhythm of a Meridian day. (All activities and traditions described are sample content.)</p></div></div>
+  <section><div class="wrap split">
+    <div class="reveal"><div class="eyebrow">A day at Meridian</div><h2 class="sec">Shaped, but never crowded</h2>
+      <p class="lead">A sample Meridian day balances structure with breathing room: a calm morning assembly, focused academic blocks, a protected lunch, and an afternoon that always makes space for one chosen activity.</p>
+      <div class="tl" style="margin-top:24px">
+        <div class="item"><b>8:10 · Assembly &amp; mindfulness</b></div>
+        <div class="item"><b>8:30–12:30 · Academic blocks</b></div>
+        <div class="item"><b>12:30 · Lunch and free play</b></div>
+        <div class="item"><b>1:15–3:15 · Lessons &amp; projects</b></div>
+        <div class="item"><b>3:30–4:30 · Clubs, sport or arts</b></div>
+      </div></div>
+    <figure class="figure reveal">
+      <svg viewBox="0 0 560 400" role="img" aria-label="Illustration of students playing on a field">
+        <rect width="560" height="400" fill="#eef1e9"/>
+        <rect y="260" width="560" height="140" fill="#5f7360" opacity=".5"/>
+        <circle cx="150" cy="300" r="18" fill="#b8860b"/><rect x="140" y="318" width="20" height="40" rx="8" fill="#152238"/>
+        <circle cx="300" cy="280" r="18" fill="#152238"/><rect x="290" y="298" width="20" height="44" rx="8" fill="#b8860b"/>
+        <circle cx="420" cy="310" r="18" fill="#5f7360"/><rect x="410" y="328" width="20" height="40" rx="8" fill="#152238"/>
+        <circle cx="230" cy="350" r="9" fill="#fff" stroke="#152238" stroke-width="2"/>
+      </svg>
+      <figcaption>Concept illustration — afternoon games on the field.</figcaption>
+    </figure>
+  </div></section>
+  <section style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+    <div class="eyebrow">Clubs &amp; activities · Sample offering</div><h2 class="sec">Something for every child</h2>
+    <div class="grid g4" style="margin-top:32px">
+      <div class="card"><div class="ic">🎤</div><h3>Music &amp; Choir</h3><p>Carnatic and Western ensembles, with two recitals a year.</p></div>
+      <div class="card"><div class="ic">🤖</div><h3>Robotics</h3><p>Build, code and compete in inter-school challenges.</p></div>
+      <div class="card"><div class="ic">🌳</div><h3>Eco Club</h3><p>Campus composting, native-plant nursery and audits.</p></div>
+      <div class="card"><div class="ic">🗞️</div><h3>School Media</h3><p>The Meridian Chronicle — student-run print and podcast.</p></div>
+      <div class="card"><div class="ic">♟️</div><h3>Chess &amp; Strategy</h3><p>Weekly ladders and an annual open tournament.</p></div>
+      <div class="card"><div class="ic">🩰</div><h3>Dance &amp; Theatre</h3><p>From classical forms to the annual full-length production.</p></div>
+      <div class="card"><div class="ic">⚽</div><h3>Team Sport</h3><p>Football, basketball, cricket, athletics and swimming squads.</p></div>
+      <div class="card"><div class="ic">🧘</div><h3>Wellness Circle</h3><p>Peer-support, yoga and mindfulness with the counselling team.</p></div>
+    </div>
+  </div></section>
+  <section><div class="wrap">
+    <div class="eyebrow">Houses &amp; traditions</div><h2 class="sec">A community with its own calendar</h2>
+    <div class="grid g4" style="margin-top:32px">
+      <div class="card" style="text-align:center"><div style="font-size:34px">🏔️</div><h3>Netravati</h3><p>House colour: forest green (sample)</p></div>
+      <div class="card" style="text-align:center"><div style="font-size:34px">🌊</div><h3>Kaveri</h3><p>House colour: river blue (sample)</p></div>
+      <div class="card" style="text-align:center"><div style="font-size:34px">☀️</div><h3>Sharavati</h3><p>House colour: morning gold (sample)</p></div>
+      <div class="card" style="text-align:center"><div style="font-size:34px">🌙</div><h3>Ghataprabha</h3><p>House colour: twilight indigo (sample)</p></div>
+    </div>
+    <p class="lead" style="margin-top:26px">Annual fixtures include Sports Day, the Meridian Moot (a student-led debate evening), Science Fair, Annual Day, and the Grade 12 farewell. Every event is organised substantially by students, with staff as mentors.</p>
+  </div></section>
+  <section class="cta"><div class="wrap"><h2 class="sec">See it on a school day</h2><p>Tours run during live school hours, so you see the real rhythm.</p><a href="#/admissions" class="btn btn-gold" data-link>Book a Tour</a></div></section>
+</div>
+
+<!-- ================================================== GALLERY -->
+<div class="page" id="page-gallery">
+  <div class="pagehead"><div class="wrap"><div class="crumbs">HOME / GALLERY</div><h1>Gallery</h1><p>Concept illustrations of campus life, organised by theme. Each opens in a viewer; in production these are replaced by real photography.</p></div></div>
+  <section><div class="wrap">
+    <div class="filters" id="galFilters">
+      <button class="on" data-f="all">All</button>
+      <button data-f="campus">Campus</button>
+      <button data-f="academics">Academics</button>
+      <button data-f="sports">Sports</button>
+      <button data-f="arts">Arts</button>
+    </div>
+    <div class="gal" id="gal"></div>
+    <div class="demo-note">All images on this page are original concept illustrations created for this demonstration website — not photographs of real people or places.</div>
+  </div></section>
+</div>
+
+<!-- ================================================== NEWS -->
+<div class="page" id="page-news">
+  <div class="pagehead"><div class="wrap"><div class="crumbs">HOME / NEWS &amp; EVENTS</div><h1>News &amp; Events</h1><p>Stories from around campus and the term calendar ahead. Every item below is fictional sample content for this demonstration.</p></div></div>
+  <section><div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow">Latest stories</div>
+      <div class="event"><div class="date"><b>12</b><span>Jan</span></div><div><span class="tag">Event</span><h3 style="margin-top:8px">Annual Day: “Rivers of Light”</h3><p>Sample announcement: over 600 students across four performances, staged in the multipurpose hall over two evenings. Tickets via the class teachers.</p></div></div>
+      <div class="event"><div class="date"><b>05</b><span>Dec</span></div><div><span class="tag">Academics</span><h3 style="margin-top:8px">Grade 9 team wins the inter-school Science Fair</h3><p>Illustrative story: a low-cost rainwater filtration prototype took first place among 24 schools at the sample Bengaluru schools fair.</p></div></div>
+      <div class="event"><div class="date"><b>21</b><span>Nov</span></div><div><span class="tag">Sports</span><h3 style="margin-top:8px">Sports Day 2026: Kaveri house takes the cup</h3><p>A full day of track, field and house relays closed with the annual teachers' race — and the traditional tie between staff teams (sample result).</p></div></div>
+      <div class="event"><div class="date"><b>03</b><span>Nov</span></div><div><span class="tag">Community</span><h3 style="margin-top:8px">Eco Club completes campus composting switch</h3><p>Sample story: cafeteria waste now composted on site, feeding the student-run native-plant nursery.</p></div></div>
+    </div>
+    <div class="reveal">
+      <div class="card" style="padding:30px">
+        <div class="eyebrow">Term calendar · Sample</div>
+        <div class="event" style="border:0;padding:14px 0"><div class="date"><b>09</b><span>Feb</span></div><div><h3>Meridian Moot</h3><p>Student debate finals, 5 pm, Multipurpose Hall.</p></div></div>
+        <div class="event" style="border:0;padding:14px 0"><div class="date"><b>27</b><span>Feb</span></div><div><h3>Science Fair</h3><p>Open to parents, 9 am – 2 pm, Science Wing.</p></div></div>
+        <div class="event" style="border:0;padding:14px 0"><div class="date"><b>14</b><span>Mar</span></div><div><h3>Spring Music Recital</h3><p>Choir and instrumental ensembles, 6 pm.</p></div></div>
+        <div class="event" style="border:0;padding:14px 0"><div class="date"><b>01</b><span>Apr</span></div><div><h3>New session begins</h3><p>Sample date for the 2027–28 academic year.</p></div></div>
+      </div>
+      <div class="demo-note">All dates and events shown are fictional samples created for this website concept.</div>
+    </div>
+  </div></section>
+  <section class="cta"><div class="wrap"><h2 class="sec">Never miss an update</h2><p>In a live deployment, families receive a weekly bulletin and calendar invites.</p><a href="#/contact" class="btn btn-gold" data-link>Get in Touch</a></div></section>
+</div>
+
+<!-- ================================================== CONTACT -->
+<div class="page" id="page-contact">
+  <div class="pagehead"><div class="wrap"><div class="crumbs">HOME / CONTACT US</div><h1>Contact Us</h1><p>We'd love to hear from you. (Contact details on this page are fictional sample content.)</p></div></div>
+  <section><div class="wrap split">
+    <div class="reveal">
+      <div class="eyebrow">Visit or write</div><h2 class="sec">Reach the right team</h2>
+      <div class="card" style="margin-top:24px"><h3>Admissions Office</h3><p>admissions@meridian-school.example · +91 80 4000 0000<br>Mon–Sat, 9:00 am – 4:30 pm</p></div>
+      <div class="card" style="margin-top:18px"><h3>School Office</h3><p>office@meridian-school.example · +91 80 4000 0001<br>Mon–Fri, 8:30 am – 5:00 pm</p></div>
+      <div class="card" style="margin-top:18px"><h3>Campus (sample address)</h3><p>#14 Sengulam Main Road, Off Kanakapura Road,<br>Bengaluru, Karnataka 560062 (fictional address)</p></div>
+      <div class="demo-note">This is a demonstration website: the address, phone numbers and email addresses above are fictional and do not belong to a real school.</div>
+    </div>
+    <div class="reveal">
+      <div class="card" style="padding:34px">
+        <div class="eyebrow">Send a message</div>
+        <h3 style="font-size:24px;margin-bottom:8px">Contact form</h3>
+        <div class="demo-note">Demonstration form — nothing is submitted or stored. Please do not enter real personal information.</div>
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="cName">Your name *</label><input id="cName" name="name" type="text"><p class="err">Please enter your name.</p></div>
+            <div class="field"><label for="cEmail">Email *</label><input id="cEmail" name="email" type="email"><p class="err">Please enter a valid email address.</p></div>
+            <div class="field" style="grid-column:1/-1"><label for="cTopic">Topic *</label>
+              <select id="cTopic"><option value="">Choose a topic…</option><option>Admissions enquiry</option><option>Campus tour</option><option>Careers</option><option>General question</option></select>
+              <p class="err">Please choose a topic.</p></div>
+            <div class="field" style="grid-column:1/-1"><label for="cMsg">Message *</label><textarea id="cMsg" rows="4"></textarea><p class="err">Please write a short message (at least 10 characters).</p></div>
+          </div>
+          <p style="margin-top:18px"><button type="submit" class="btn btn-primary" style="width:100%">Send Message (Demo)</button></p>
+          <p class="form-ok" id="contactOk">Thank you! In a live deployment this message would reach the school office. This demo form stores nothing.</p>
+        </form>
+      </div>
+    </div>
+  </div></section>
+  <section style="background:#fff;border-top:1px solid var(--line)"><div class="wrap">
+    <div class="eyebrow">Getting here · Sample map</div>
+    <figure class="figure" style="margin-top:20px">
+      <svg viewBox="0 0 1100 320" role="img" aria-label="Stylised map showing the sample campus location">
+        <rect width="1100" height="320" fill="#eef1e9"/>
+        <path d="M0 210 C250 190 420 250 620 220 S950 160 1100 190" stroke="#c9c3b2" stroke-width="26" fill="none"/>
+        <text x="120" y="176" font-size="15" fill="#3d4c63" font-family="sans-serif">Kanakapura Road (sample)</text>
+        <path d="M540 0 L540 320" stroke="#c9c3b2" stroke-width="16"/>
+        <rect x="600" y="90" width="150" height="90" rx="10" fill="#152238"/>
+        <circle cx="675" cy="90" r="14" fill="#b8860b"/>
+        <text x="612" y="140" font-size="15" fill="#fff" font-family="sans-serif">Meridian Campus</text>
+        <text x="552" y="50" font-size="14" fill="#3d4c63" font-family="sans-serif">Sengulam Main Rd</text>
+      </svg>
+      <figcaption>Stylised location map — the marked campus is fictional.</figcaption>
+    </figure>
+  </div></section>
+</div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="logo" style="margin-bottom:16px">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="#b8860b"/><path d="M24 10 L36 32 H12 Z" fill="none" stroke="#0d1626" stroke-width="2.4" stroke-linejoin="round"/><circle cx="24" cy="26" r="3.4" fill="#0d1626"/></svg>
+          <span><b style="color:#fff">Meridian International School</b><span style="color:#98a3b5">Bengaluru · Pre-KG to Grade 12</span></span>
+        </div>
+        <p>A premium K-12 school concept for Bengaluru, pairing an enquiry-led CBSE curriculum with a full campus life.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="#/about" data-link>About Us</a></li><li><a href="#/academics" data-link>Academics</a></li><li><a href="#/facilities" data-link>Facilities</a></li><li><a href="#/student-life" data-link>Student Life</a></li><li><a href="#/gallery" data-link>Gallery</a></li>
+      </ul></div>
+      <div><h4>Join us</h4><ul>
+        <li><a href="#/admissions" data-link>Admissions</a></li><li><a href="#/news" data-link>News &amp; Events</a></li><li><a href="#/contact" data-link>Contact Us</a></li><li><a href="#/admissions" data-link>Book a Tour</a></li>
+      </ul></div>
+      <div><h4>Contact · sample</h4><ul>
+        <li>#14 Sengulam Main Road, Bengaluru 560062</li><li>office@meridian-school.example</li><li>+91 80 4000 0000</li><li>Mon–Sat · 8:30 am – 4:30 pm</li>
+      </ul></div>
+    </div>
+    <div class="f-bottom">
+      <span>© 2026 Meridian International School — demonstration concept. All names, figures and content are fictional samples.</span>
+      <span>Website concept by <b>ZYVEXStudio</b></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Gallery viewer">
+  <div class="box">
+    <button class="close" id="lbClose" aria-label="Close">×</button>
+    <div id="lbArt"></div>
+    <h3 id="lbTitle" style="margin-top:16px;font-size:20px"></h3>
+    <p id="lbSub" style="color:var(--ink-soft);font-size:14px"></p>
+  </div>
+</div>
+
+<script>
+/* ---------- Router ---------- */
+var TITLES = {
+  'home':   ['Meridian International School | Premium CBSE Education in Bengaluru','Concept school website — academics, admissions, facilities and student life.'],
+  'about':  ['About Us | Meridian International School','Our story, values and leadership — a premium K-12 school concept in Bengaluru.'],
+  'academics':['Academics | Meridian International School','Enquiry-led CBSE programme from Pre-KG to Grade 12, stage by stage.'],
+  'admissions':['Admissions | Meridian International School','A clear four-step admissions process and enquiry form for 2027–28.'],
+  'facilities':['Facilities | Meridian International School','Labs, sports complex, arts block, library and a green concept campus.'],
+  'student-life':['Student Life | Meridian International School','Clubs, houses, arts, sport and a balanced day at Meridian.'],
+  'gallery':['Gallery | Meridian International School','Illustrated tour of campus life, by theme.'],
+  'news':['News & Events | Meridian International School','Campus stories and the sample term calendar.'],
+  'contact':['Contact Us | Meridian International School','Reach the admissions and school office teams.']
+};
+function route(){
+  var h = location.hash.replace('#/','') || 'home';
+  if(!document.getElementById('page-'+h)) h = 'home';
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  var pg = document.getElementById('page-'+h);
+  pg.classList.add('active');
+  document.querySelectorAll('.menu a').forEach(function(a){
+    var href = '#/'+h;
+    if(h === 'home') href = '#/';
+    a.classList.toggle('on', a.getAttribute('href') === href);
+  });
+  var t = TITLES[h] || TITLES.home;
+  document.title = t[0];
+  var d = document.querySelector('meta[name="description"]');
+  if(d) d.setAttribute('content', t[1]);
+  document.getElementById('menu').classList.remove('open');
+  document.getElementById('burger').setAttribute('aria-expanded','false');
+  window.scrollTo({top:0, behavior:'auto'});
+  observeReveals();
+}
+window.addEventListener('hashchange', route);
+document.getElementById('burger').addEventListener('click', function(){
+  var m = document.getElementById('menu');
+  var open = m.classList.toggle('open');
+  this.setAttribute('aria-expanded', open);
+});
+document.addEventListener('click', function(e){
+  var a = e.target.closest('a[data-link]');
+  if(a){ document.getElementById('menu').classList.remove('open'); }
+});
+
+/* ---------- Reveal on scroll ---------- */
+var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+  es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target);} });
+},{threshold:.12}) : null;
+function observeReveals(){
+  document.querySelectorAll('.page.active .reveal:not(.in)').forEach(function(el){
+    if(io) io.observe(el); else el.classList.add('in');
+  });
+}
+
+/* ---------- Forms ---------- */
+function setupForm(id, okId, rules){
+  var f = document.getElementById(id);
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var ok = true, first = null;
+    rules.forEach(function(r){
+      var el = document.getElementById(r.id);
+      var wrap = el.closest('.field');
+      var bad = !r.test(el.value.trim());
+      wrap.classList.toggle('bad', bad);
+      if(bad){ ok = false; if(!first) first = el; }
+    });
+    if(!ok){ first.focus(); return; }
+    document.getElementById(okId).classList.add('show');
+    f.querySelectorAll('input,select,textarea,button').forEach(function(x){ if(x.tagName!=='BUTTON') x.value=''; });
+  });
+}
+var notEmpty = function(v){ return v.length > 0; };
+var emailOk  = function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); };
+var phoneOk  = function(v){ return /^(\+91[\s-]?)?[6-9]\d{9}$/.test(v.replace(/\s+/g,'')); };
+setupForm('enquiryForm','enquiryOk',[
+  {id:'eParent', test:notEmpty},
+  {id:'eEmail',  test:emailOk},
+  {id:'ePhone',  test:phoneOk},
+  {id:'eGrade',  test:notEmpty}
+]);
+setupForm('contactForm','contactOk',[
+  {id:'cName',  test:notEmpty},
+  {id:'cEmail', test:emailOk},
+  {id:'cTopic', test:notEmpty},
+  {id:'cMsg',   test:function(v){return v.length >= 10;}}
+]);
+// clear error state while typing
+document.querySelectorAll('.field input, .field select, .field textarea').forEach(function(el){
+  el.addEventListener('input', function(){ el.closest('.field').classList.remove('bad'); });
+});
+
+/* ---------- Gallery ---------- */
+var GAL = [
+  {f:'campus',   t:'The Central Green',        s:'Tree-lined heart of the campus (concept illustration).',
+   svg:'<rect width="400" height="300" fill="#eef1e9"/><ellipse cx="200" cy="235" rx="180" ry="55" fill="#5f7360" opacity=".5"/><g stroke="#3d4c63" stroke-width="4"><line x1="90" y1="235" x2="90" y2="160"/><line x1="200" y1="245" x2="200" y2="140"/><line x1="310" y1="235" x2="310" y2="170"/></g><circle cx="90" cy="140" r="34" fill="#5f7360"/><circle cx="200" cy="115" r="42" fill="#5f7360"/><circle cx="310" cy="150" r="30" fill="#5f7360"/>'},
+  {f:'campus',   t:'Academic Block',           s:'Sunlit corridors and airy classrooms (concept).',
+   svg:'<rect width="400" height="300" fill="#e7ecef"/><rect x="80" y="80" width="240" height="170" rx="8" fill="#fdfcf8" stroke="#c9d2d6"/><rect x="105" y="105" width="42" height="34" fill="#b8860b" opacity=".85"/><rect x="180" y="105" width="42" height="34" fill="#b8860b" opacity=".85"/><rect x="255" y="105" width="42" height="34" fill="#b8860b" opacity=".85"/><rect x="170" y="185" width="60" height="65" fill="#5f7360" opacity=".7"/><path d="M40 250 H360" stroke="#c9d2d6" stroke-width="6"/>'},
+  {f:'academics',t:'Science Laboratory',       s:'Hands-on physics and chemistry from Grade 6 (concept).',
+   svg:'<rect width="400" height="300" fill="#f3efe6"/><rect x="60" y="190" width="280" height="24" rx="4" fill="#c9c3b2"/><path d="M150 190 v-40 q0 -14 14 -14 t14 14 v40" fill="none" stroke="#152238" stroke-width="5"/><path d="M220 190 l18 -50 h14 l18 50" fill="none" stroke="#b8860b" stroke-width="5"/><circle cx="310" cy="170" r="16" fill="none" stroke="#5f7360" stroke-width="5"/>'},
+  {f:'academics',t:'Learning Commons',         s:'Two-storey library and reading rooms (concept).',
+   svg:'<rect width="400" height="300" fill="#f3efe6"/><g fill="#152238"><rect x="70" y="120" width="18" height="110"/><rect x="95" y="120" width="14" height="110"/><rect x="116" y="120" width="20" height="110"/><rect x="150" y="120" width="12" height="110"/></g><g fill="#b8860b"><rect x="180" y="120" width="16" height="110"/><rect x="204" y="120" width="12" height="110"/><rect x="224" y="120" width="18" height="110"/></g><rect x="70" y="230" width="180" height="12" fill="#5f7360"/><circle cx="320" cy="180" r="34" fill="#5f7360" opacity=".6"/>'},
+  {f:'sports',   t:'Athletics Field',          s:'200m track and full-size field (concept).',
+   svg:'<rect width="400" height="300" fill="#eef1e9"/><ellipse cx="200" cy="160" rx="170" ry="90" fill="#5f7360" opacity=".55"/><ellipse cx="200" cy="160" rx="120" ry="58" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="14 10"/><ellipse cx="200" cy="160" rx="150" ry="74" fill="none" stroke="#b8860b" stroke-width="4"/>'},
+  {f:'sports',   t:'Practice Pool',            s:'Half-Olympic pool with trained lifeguards (concept).',
+   svg:'<rect width="400" height="300" fill="#e7ecef"/><rect x="50" y="90" width="300" height="130" rx="14" fill="#7fa8b8"/><rect x="50" y="90" width="300" height="32" rx="14" fill="#a9c9d4"/><path d="M50 155 q30 -10 60 0 t60 0 t60 0 t60 0 t60 0" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/><rect x="34" y="80" width="332" height="10" rx="5" fill="#fdfcf8" stroke="#c9d2d6"/>'},
+  {f:'arts',     t:'Music & Dance Studios',    s:'Carnatic, Western and a dedicated dance floor (concept).',
+   svg:'<rect width="400" height="300" fill="#f3efe6"/><path d="M150 210 q-40 -50 10 -90 q10 60 40 30 q40 -30 30 60" fill="none" stroke="#152238" stroke-width="6" stroke-linecap="round"/><circle cx="150" cy="210" r="34" fill="none" stroke="#152238" stroke-width="6"/><line x1="235" y1="110" x2="235" y2="230" stroke="#b8860b" stroke-width="6"/><path d="M235 110 q45 18 0 46" fill="#b8860b"/>'},
+  {f:'arts',     t:'Annual Day Stage',         s:'600+ students on the multipurpose-hall stage (concept).',
+   svg:'<rect width="400" height="300" fill="#152238"/><rect x="60" y="200" width="280" height="50" fill="#3d4c63"/><path d="M80 200 L140 120 L200 200 Z" fill="#b8860b" opacity=".85"/><path d="M160 200 L220 100 L280 200 Z" fill="#e8c96a" opacity=".8"/><path d="M240 200 L300 130 L360 200 Z" fill="#b8860b" opacity=".85"/><circle cx="90" cy="60" r="4" fill="#e8c96a"/><circle cx="200" cy="45" r="5" fill="#e8c96a"/><circle cx="310" cy="60" r="4" fill="#e8c96a"/>'},
+  {f:'campus',   t:'Early Years Courtyard',    s:'Shaded, secure play for Pre-KG and KG (concept).',
+   svg:'<rect width="400" height="300" fill="#eef1e9"/><path d="M70 200 q60 -80 130 0" stroke="#b8860b" stroke-width="8" fill="none"/><line x1="70" y1="200" x2="70" y2="245" stroke="#3d4c63" stroke-width="6"/><line x1="200" y1="200" x2="200" y2="245" stroke="#3d4c63" stroke-width="6"/><rect x="240" y="215" width="120" height="10" rx="5" fill="#b8860b"/><line x1="255" y1="225" x2="255" y2="255" stroke="#3d4c63" stroke-width="5"/><line x1="345" y1="225" x2="345" y2="255" stroke="#3d4c63" stroke-width="5"/><rect y="255" width="400" height="45" fill="#5f7360" opacity=".45"/>'}
+];
+var galEl = document.getElementById('gal');
+function artHTML(item){ return '<svg viewBox="0 0 400 300" role="img">'+item.svg+'</svg>'; }
+function renderGallery(f){
+  galEl.innerHTML = '';
+  GAL.filter(function(i){ return f==='all' || i.f===f; }).forEach(function(item){
+    var fig = document.createElement('figure');
+    fig.innerHTML = artHTML(item) + '<figcaption>'+item.t+'<br><span class="cap-sub">'+item.s+'</span></figcaption>';
+    fig.setAttribute('tabindex','0');
+    fig.addEventListener('click', function(){ openLB(item); });
+    fig.addEventListener('keydown', function(e){ if(e.key==='Enter') openLB(item); });
+    galEl.appendChild(fig);
+  });
+}
+function openLB(item){
+  document.getElementById('lbArt').innerHTML = artHTML(item);
+  document.getElementById('lbTitle').textContent = item.t;
+  document.getElementById('lbSub').textContent = item.s + ' Concept illustration — sample content.';
+  document.getElementById('lightbox').classList.add('open');
+}
+document.getElementById('galFilters').addEventListener('click', function(e){
+  if(e.target.tagName !== 'BUTTON') return;
+  this.querySelectorAll('button').forEach(function(b){ b.classList.remove('on'); });
+  e.target.classList.add('on');
+  renderGallery(e.target.getAttribute('data-f'));
+});
+document.getElementById('lbClose').addEventListener('click', function(){
+  document.getElementById('lightbox').classList.remove('open');
+});
+document.getElementById('lightbox').addEventListener('click', function(e){
+  if(e.target === this) this.classList.remove('open');
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') document.getElementById('lightbox').classList.remove('open');
+});
+renderGallery('all');
+route();
+</script>
+</body>
+</html>
