@@ -1,0 +1,2769 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aravalli Crest School — Interactive 9-Page Demo</title>
+  <meta name="description" content="Interactive 9-page school website demonstration by ZYVEXStudio.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+/* ==========================================================================
+   Aravalli Crest School — Design System & Stylesheet
+   Website concept by ZYVEXStudio
+   ========================================================================== */
+
+:root {
+  --bg: #FAF9F6;
+  --bg-alt: #F2EFE9;
+  --surface: #FFFFFF;
+  --navy: #12263A;
+  --navy-deep: #0B1927;
+  --forest: #1E4D3B;
+  --gold: #A67C37;
+  --gold-soft: #F6EFE2;
+  --ink: #1A1F24;
+  --muted: #525B65;
+  --border: #E4E0D8;
+  --danger: #9B2C2C;
+  --danger-bg: #FFF5F5;
+  --success: #1E4D3B;
+  --success-bg: #EEF6F2;
+
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(18, 38, 58, 0.05);
+  --shadow-md: 0 10px 30px rgba(18, 38, 58, 0.08);
+  --shadow-lg: 0 20px 50px rgba(18, 38, 58, 0.14);
+
+  --container: 1200px;
+  --nav-height: 76px;
+  --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reset & Base */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ink);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--navy);
+  line-height: 1.18;
+  margin: 0 0 16px;
+  letter-spacing: -0.015em;
+}
+
+h1 { font-size: clamp(2.25rem, 4.5vw, 3.6rem); }
+h2 { font-size: clamp(1.75rem, 3.2vw, 2.6rem); }
+h3 { font-size: clamp(1.25rem, 2vw, 1.55rem); }
+h4 { font-size: 1.15rem; font-family: var(--font-sans); font-weight: 600; }
+
+p {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--forest);
+  margin-bottom: 12px;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 20px;
+  height: 1.5px;
+  background-color: var(--gold);
+}
+
+.sample-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--gold-soft);
+  color: #7A581B;
+  border: 1px solid rgba(166, 124, 55, 0.25);
+}
+
+/* Top Utility Bar */
+.utility-bar {
+  background: var(--navy-deep);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.78rem;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.utility-bar__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.utility-bar__links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.utility-bar a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+/* Header & Navigation */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  height: var(--nav-height);
+  background: rgba(250, 249, 246, 0.92);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow var(--transition);
+}
+
+.site-header.scrolled {
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.brand__crest {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+}
+
+.brand__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand__name {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: -0.01em;
+}
+
+.brand__sub {
+  font-size: 0.7rem;
+  color: var(--muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links a {
+  display: inline-block;
+  padding: 8px 11px;
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: var(--ink);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background-color var(--transition);
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: var(--navy);
+  background-color: rgba(18, 38, 58, 0.05);
+}
+
+.nav-links a.active {
+  color: var(--navy);
+  font-weight: 600;
+  background-color: var(--bg-alt);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--navy);
+  cursor: pointer;
+}
+
+/* Mobile Drawer */
+.mobile-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(11, 25, 39, 0.45);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition);
+}
+
+.mobile-drawer.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.mobile-drawer__panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(340px, 88vw);
+  background: var(--bg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transform: translateX(100%);
+  transition: transform var(--transition);
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+}
+
+.mobile-drawer.open .mobile-drawer__panel {
+  transform: translateX(0);
+}
+
+.mobile-drawer__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mobile-drawer__close {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--navy);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.mobile-nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobile-nav-list a {
+  display: block;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.mobile-nav-list a.active {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.btn--sm {
+  padding: 9px 18px;
+  font-size: 0.84rem;
+}
+
+.btn--primary {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
+.btn--primary:hover {
+  background: var(--navy-deep);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn--secondary {
+  background: var(--surface);
+  color: var(--navy);
+  border-color: var(--border);
+}
+
+.btn--secondary:hover {
+  border-color: var(--navy);
+  background: var(--bg-alt);
+}
+
+.btn--ghost-light {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+.btn--ghost-light:hover {
+  background: rgba(255, 255, 255, 0.24);
+  border-color: #FFFFFF;
+}
+
+.btn--gold {
+  background: var(--gold);
+  color: #FFFFFF;
+}
+
+.btn--gold:hover {
+  background: #8E682B;
+  transform: translateY(-1px);
+}
+
+/* Sections */
+.section {
+  padding: 84px 0;
+}
+
+.section--alt {
+  background-color: var(--bg-alt);
+}
+
+.section--navy {
+  background-color: var(--navy);
+  color: #FFFFFF;
+}
+
+.section--navy h2,
+.section--navy h3,
+.section--navy p {
+  color: #FFFFFF;
+}
+
+.section--navy p {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.section-header {
+  max-width: 680px;
+  margin-bottom: 48px;
+}
+
+.section-header--center {
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+}
+
+.section-header--center .eyebrow {
+  justify-content: center;
+}
+
+.section-header--split {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  max-width: none;
+  flex-wrap: wrap;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 620px;
+  height: calc(88vh - var(--nav-height));
+  max-height: 780px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: var(--navy-deep);
+}
+
+.hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(11, 25, 39, 0.88) 0%,
+    rgba(11, 25, 39, 0.45) 48%,
+    rgba(11, 25, 39, 0.16) 100%
+  );
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  padding: 56px 0 64px;
+  max-width: 740px;
+  color: #FFFFFF;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #FFFFFF;
+  margin-bottom: 18px;
+}
+
+.hero__title {
+  color: #FFFFFF;
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  margin-bottom: 14px;
+}
+
+.hero__subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  max-width: 580px;
+  margin-bottom: 28px;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+/* Page Header (Subpages) */
+.page-hero {
+  background: var(--navy);
+  color: #FFFFFF;
+  padding: 64px 0 56px;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-hero::after {
+  content: '';
+  position: absolute;
+  right: -80px;
+  top: -80px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(166, 124, 55, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 16px;
+}
+
+.breadcrumbs a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.page-hero h1 {
+  color: #FFFFFF;
+  margin-bottom: 12px;
+}
+
+.page-hero p {
+  color: rgba(255, 255, 255, 0.84);
+  max-width: 660px;
+  font-size: 1.08rem;
+  margin: 0;
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+  align-items: center;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Principal Welcome */
+.principal-card {
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.principal-card__media {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  background: var(--bg-alt);
+}
+
+.principal-card__media img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+.principal-card__quote {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  line-height: 1.45;
+  color: var(--navy);
+  border-left: 3px solid var(--gold);
+  padding-left: 20px;
+  margin: 20px 0 24px;
+}
+
+.principal-card__sig {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.principal-card__sig strong {
+  display: block;
+  color: var(--navy);
+  font-size: 1.02rem;
+}
+
+.principal-card__sig span {
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: rgba(18, 38, 58, 0.18);
+}
+
+.card__media {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--bg-alt);
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .card__media img {
+  transform: scale(1.04);
+}
+
+.card__body {
+  padding: 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.card__meta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--forest);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.card__title {
+  margin-bottom: 10px;
+}
+
+.card__text {
+  font-size: 0.94rem;
+  margin-bottom: 18px;
+  flex: 1;
+}
+
+.card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.card__link:hover {
+  color: var(--forest);
+}
+
+/* Icon Feature Box */
+.feature-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.feature-box:hover {
+  border-color: rgba(18, 38, 58, 0.2);
+  box-shadow: var(--shadow-sm);
+}
+
+.feature-box__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--bg-alt);
+  color: var(--navy);
+  display: grid;
+  place-items: center;
+  margin-bottom: 18px;
+}
+
+/* Photo Mosaic */
+.mosaic {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+}
+
+.mosaic__side {
+  display: grid;
+  gap: 20px;
+}
+
+.mosaic__item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--navy-deep);
+}
+
+.mosaic__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.mosaic__item:hover img {
+  transform: scale(1.03);
+}
+
+.mosaic__caption {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 24px 20px 18px;
+  background: linear-gradient(to top, rgba(11, 25, 39, 0.85), transparent);
+  color: #FFFFFF;
+}
+
+.mosaic__caption strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.mosaic__caption span {
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+/* Testimonials */
+.testimonial {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.testimonial__quote {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.55;
+  color: var(--navy);
+  margin: 0;
+}
+
+.testimonial__author strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
+
+.testimonial__author span {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* Tabs & Filters */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 32px;
+}
+
+.filter-btn {
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.filter-btn:hover {
+  border-color: var(--navy);
+  color: var(--navy);
+}
+
+.filter-btn.active {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: #FFFFFF;
+}
+
+/* Forms */
+.demo-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--gold-soft);
+  border: 1px solid rgba(166, 124, 55, 0.35);
+  color: #6B4D16;
+  font-size: 0.88rem;
+  margin-bottom: 24px;
+}
+
+.form-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px;
+  box-shadow: var(--shadow-sm);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group--full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color var(--transition), background-color var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--navy);
+  background: var(--surface);
+}
+
+.form-group.has-error input,
+.form-group.has-error select,
+.form-group.has-error textarea {
+  border-color: var(--danger);
+  background: var(--danger-bg);
+}
+
+.field-error {
+  font-size: 0.78rem;
+  color: var(--danger);
+  min-height: 18px;
+}
+
+.form-success {
+  display: none;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  background: var(--success-bg);
+  border: 1px solid rgba(30, 77, 59, 0.25);
+  color: var(--forest);
+  margin-top: 20px;
+}
+
+.form-success.visible {
+  display: block;
+}
+
+/* Gallery Grid */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  padding: 0;
+  text-align: left;
+}
+
+.gallery-item img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.45s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.04);
+}
+
+.gallery-item__info {
+  padding: 14px 18px;
+}
+
+.gallery-item__info strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--navy);
+}
+
+.gallery-item__info span {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Modal / Lightbox */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: rgba(11, 25, 39, 0.78);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.modal-backdrop.open {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  max-width: 780px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+
+.modal-box__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--navy);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.modal-box__img {
+  width: 100%;
+  max-height: 62vh;
+  object-fit: cover;
+}
+
+.modal-box__body {
+  padding: 24px 28px;
+}
+
+/* Footer */
+.site-footer {
+  background: var(--navy-deep);
+  color: rgba(255, 255, 255, 0.8);
+  padding: 68px 0 28px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1.1fr;
+  gap: 40px;
+  padding-bottom: 44px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-heading {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #FFFFFF;
+  margin-bottom: 16px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+  color: #FFFFFF;
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.footer-credit {
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 500;
+}
+
+/* Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 1120px) {
+  .nav-links {
+    display: none;
+  }
+  .hamburger {
+    display: inline-flex;
+  }
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .section {
+    padding: 60px 0;
+  }
+  .principal-card,
+  .grid-2,
+  .mosaic {
+    grid-template-columns: 1fr;
+  }
+  .grid-3,
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .utility-bar {
+    display: none;
+  }
+  .grid-3,
+  .grid-4,
+  .gallery-grid,
+  .form-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-card {
+    padding: 24px 20px;
+  }
+  .hero {
+    min-height: 540px;
+    height: auto;
+  }
+  .hero__content {
+    padding: 96px 0 44px;
+  }
+}
+
+  </style>
+</head>
+
+  <div class="utility-bar">
+    <div class="container utility-bar__inner">
+      <span>Sample School Profile — Interactive Website Demonstration</span>
+      <div class="utility-bar__links">
+        <a href="#admissions" data-route="admissions">Admissions Enquiry (Demo)</a>
+        <a href="#news" data-route="news">Academic Calendar</a>
+        <a href="#contact" data-route="contact">Visit Campus</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#home" data-route="home" class="brand" aria-label="Aravalli Crest School Home">
+        <svg class="brand__crest" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M24 3L41 10V23C41 33.8 33.6 41.7 24 45C14.4 41.7 7 33.8 7 23V10L24 3Z" fill="#12263A" stroke="#A67C37" stroke-width="2"/>
+  <path d="M15 31L24 16L33 31H15Z" stroke="#FAF9F6" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="24" cy="25.5" r="2.2" fill="#A67C37"/>
+</svg>
+        <span class="brand__text">
+          <span class="brand__name">Aravalli Crest School</span>
+          <span class="brand__sub">Sample K–12 Campus · India</span>
+        </span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+        <li><a href="#home" data-route="home" class="active">Home</a></li>
+        <li><a href="#about" data-route="about" class="">About Us</a></li>
+        <li><a href="#academics" data-route="academics" class="">Academics</a></li>
+        <li><a href="#admissions" data-route="admissions" class="">Admissions</a></li>
+        <li><a href="#facilities" data-route="facilities" class="">Facilities</a></li>
+        <li><a href="#student-life" data-route="student-life" class="">Student Life</a></li>
+        <li><a href="#gallery" data-route="gallery" class="">Gallery</a></li>
+        <li><a href="#news" data-route="news" class="">News & Events</a></li>
+        <li><a href="#contact" data-route="contact" class="">Contact Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#admissions" data-route="admissions" class="btn btn--primary btn--sm">Enquire</a>
+        <button class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" data-menu-open>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" data-mobile-drawer aria-hidden="true">
+    <div class="mobile-drawer__panel" role="dialog" aria-label="Mobile Navigation">
+      <div class="mobile-drawer__header">
+        <span class="brand__name">Aravalli Crest School</span>
+        <button class="mobile-drawer__close" type="button" aria-label="Close menu" data-menu-close>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="#home" data-route="home" class="active">Home</a></li>
+        <li><a href="#about" data-route="about" class="">About Us</a></li>
+        <li><a href="#academics" data-route="academics" class="">Academics</a></li>
+        <li><a href="#admissions" data-route="admissions" class="">Admissions</a></li>
+        <li><a href="#facilities" data-route="facilities" class="">Facilities</a></li>
+        <li><a href="#student-life" data-route="student-life" class="">Student Life</a></li>
+        <li><a href="#gallery" data-route="gallery" class="">Gallery</a></li>
+        <li><a href="#news" data-route="news" class="">News & Events</a></li>
+        <li><a href="#contact" data-route="contact" class="">Contact Us</a></li>
+      </ul>
+      <a href="#admissions" data-route="admissions" class="btn btn--primary" style="margin-top:8px;">Admission Enquiry</a>
+    </div>
+  </div>
+<main>
+<div class="spa-view" data-view="home" style="display:block;">
+  <section class="hero">
+    <img class="hero__img" src="assets/images/generated-01.jpg" alt="Sunlit brick and stone courtyard at Aravalli Crest School surrounded by neem trees">
+    <div class="hero__scrim"></div>
+    <div class="container hero__content">
+      <div class="hero__badge">Sample School Profile · K–12 Co-Educational Campus</div>
+      <h1 class="hero__title">Where Curiosity Meets Character.</h1>
+      <p class="hero__subtitle">
+        A calm, intellectually rigorous learning community in India—designed to nurture thoughtful inquiry, ethical leadership, and joyful discovery from Foundational Years through Senior Secondary.
+      </p>
+      <div class="hero__actions">
+        <a href="#admissions" data-route="admissions" class="btn btn--gold">Admission Enquiry</a>
+        <a href="#about" data-route="about" class="btn btn--ghost-light">Explore the School</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="welcome">
+    <div class="container">
+      <div class="principal-card reveal">
+        <div class="principal-card__media">
+          <img src="assets/images/generated-02.jpg" alt="Portrait of Dr. Meera Deshmukh in the school library">
+        </div>
+        <div>
+          <span class="eyebrow">Welcome from the Principal</span>
+          <h2>Education that honours both rigour and childhood.</h2>
+          <blockquote class="principal-card__quote">
+            “A great school is felt the moment you walk into a classroom—in the quality of questions students ask, the patience of their teachers, and the quiet confidence of children who know they belong.”
+          </blockquote>
+          <p>
+            At Aravalli Crest School, we believe academic excellence and emotional wellbeing are inseparable. Rather than rushing students through memorised syllabi, our faculty create space for deep reading, hands-on scientific inquiry, dialogue, and creative expression.
+          </p>
+          <p>
+            Whether your child is stepping into our Foundational Years or preparing for Senior Secondary pathways, our commitment remains constant: to know every learner by name, listen closely, and challenge them with warmth.
+          </p>
+          <div class="principal-card__sig">
+            <strong>Dr. Meera Deshmukh <span class="sample-tag" style="margin-left:8px;">Sample Profile</span></strong>
+            <span>Principal, Aravalli Crest School</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="grid-2 reveal">
+        <div>
+          <span class="eyebrow">About the Institution</span>
+          <h2>Rooted in Indian values, open to the wider world.</h2>
+          <p>
+            Designed around sunlit brick courtyards and shaded walkways, Aravalli Crest School brings together contemporary pedagogy, bilingual fluency, and a deep respect for arts, athletics, and community stewardship.
+          </p>
+          <p>
+            Our sample institutional model pairs structured national curriculum foundations with interdisciplinary project studios, ensuring students build both conceptual clarity and real-world judgement.
+          </p>
+          <a href="#about" data-route="about" class="btn btn--secondary" style="margin-top:8px;">Read Our Story &amp; Philosophy</a>
+        </div>
+        <div class="grid-2" style="gap:18px; align-items:stretch;">
+          <div class="feature-box">
+            <div class="feature-box__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h4>Thoughtful Inquiry</h4>
+            <p style="font-size:0.88rem; margin:0;">Concept-driven learning that values understanding over rote recall.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-box__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+            </div>
+            <h4>Unrushed Rhythm</h4>
+            <p style="font-size:0.88rem; margin:0;">Balanced daily schedules integrating academics, sport, and quiet reading.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-box__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h4>Close Mentorship</h4>
+            <p style="font-size:0.88rem; margin:0;">Dedicated faculty advisors guiding each student’s academic and personal growth.</p>
+          </div>
+          <div class="feature-box">
+            <div class="feature-box__icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4>Ethical Grounding</h4>
+            <p style="font-size:0.88rem; margin:0;">Empathy, civic responsibility, and environmental care woven into school life.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header section-header--split reveal">
+        <div>
+          <span class="eyebrow">Academic Programmes</span>
+          <h2>A coherent journey from Kindergarten to Grade XII.</h2>
+        </div>
+        <a href="#academics" data-route="academics" class="btn btn--secondary">Explore Full Curriculum</a>
+      </div>
+
+      <div class="grid-4 reveal">
+        <article class="feature-box">
+          <div class="card__meta">Grades K – II</div>
+          <h3>Foundational Years</h3>
+          <p style="font-size:0.9rem;">Play-based literacy, numeracy, sensory exploration, storytelling, and joyful social habits.</p>
+          <a href="#academics" data-route="academics" class="card__link">View Stage &rarr;</a>
+        </article>
+        <article class="feature-box">
+          <div class="card__meta">Grades III – V</div>
+          <h3>Preparatory Stage</h3>
+          <p style="font-size:0.9rem;">Structured language fluency, hands-on mathematics, environmental studies, and studio arts.</p>
+          <a href="#academics" data-route="academics" class="card__link">View Stage &rarr;</a>
+        </article>
+        <article class="feature-box">
+          <div class="card__meta">Grades VI – VIII</div>
+          <h3>Middle School</h3>
+          <p style="font-size:0.9rem;">Laboratory sciences, humanities seminars, coding, debate, and independent research habits.</p>
+          <a href="#academics" data-route="academics" class="card__link">View Stage &rarr;</a>
+        </article>
+        <article class="feature-box">
+          <div class="card__meta">Grades IX – XII</div>
+          <h3>Senior Secondary</h3>
+          <p style="font-size:0.9rem;">Focused Science, Commerce, and Humanities pathways with university and career guidance.</p>
+          <a href="#academics" data-route="academics" class="card__link">View Stage &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header section-header--split reveal">
+        <div>
+          <span class="eyebrow">Campus &amp; Facilities</span>
+          <h2>Spaces designed to invite focus, experimentation, and movement.</h2>
+        </div>
+        <a href="#facilities" data-route="facilities" class="btn btn--secondary">Tour All Facilities</a>
+      </div>
+
+      <div class="grid-3 reveal">
+        <article class="card">
+          <div class="card__media">
+            <img src="assets/images/generated-03.jpg" alt="Students working on a robotics and science experiment in a sunlit laboratory">
+          </div>
+          <div class="card__body">
+            <div class="card__meta">STEM &amp; Innovation</div>
+            <h3 class="card__title">Science &amp; Robotics Labs</h3>
+            <p class="card__text">Dedicated Physics, Chemistry, Biology, and Maker studios equipped for collaborative experiments.</p>
+            <a href="#facilities" data-route="facilities" class="card__link">Explore Labs &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img src="assets/images/generated-04.jpg" alt="Students reading in a bright timber-lined school library">
+          </div>
+          <div class="card__body">
+            <div class="card__meta">Research &amp; Reading</div>
+            <h3 class="card__title">Central Learning Commons</h3>
+            <p class="card__text">A sunlit two-tier library housing curated fiction, reference archives, and quiet seminar tables.</p>
+            <a href="#facilities" data-route="facilities" class="card__link">Explore Library &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card__media">
+            <img src="assets/images/generated-05.jpg" alt="Green school sports field and athletics track in morning light">
+          </div>
+          <div class="card__body">
+            <div class="card__meta">Athletics &amp; Wellbeing</div>
+            <h3 class="card__title">Sports Complex &amp; Grounds</h3>
+            <p class="card__text">Regulation athletics track, football turf, basketball courts, and shaded outdoor spaces.</p>
+            <a href="#facilities" data-route="facilities" class="card__link">Explore Sports &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header section-header--center reveal">
+        <span class="eyebrow">Why Choose Aravalli Crest</span>
+        <h2>Designed around what matters most to families.</h2>
+      </div>
+      <div class="grid-4 reveal">
+        <div class="feature-box">
+          <h4>Small-Group Attention</h4>
+          <p style="font-size:0.9rem; margin:0;">Classrooms sized so teachers notice how each student thinks, participates, and progresses.</p>
+        </div>
+        <div class="feature-box">
+          <h4>Transparent Parent Partnership</h4>
+          <p style="font-size:0.9rem; margin:0;">Narrative progress reflections, regular conferences, and clear communication channels.</p>
+        </div>
+        <div class="feature-box">
+          <h4>Arts &amp; Sport Every Week</h4>
+          <p style="font-size:0.9rem; margin:0;">Music, visual arts, theatre, and athletics treated as core education—not afterthoughts.</p>
+        </div>
+        <div class="feature-box">
+          <h4>Calm, Safe Campus</h4>
+          <p style="font-size:0.9rem; margin:0;">Thoughtful campus architecture, trained wellness staff, and supervised transport routes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header section-header--split reveal">
+        <div>
+          <span class="eyebrow">Student Life &amp; Campus Culture</span>
+          <h2>Learning extends far beyond the classroom desk.</h2>
+        </div>
+        <a href="#student-life" data-route="student-life" class="btn btn--secondary">Explore Student Life</a>
+      </div>
+
+      <div class="mosaic reveal">
+        <a href="#gallery" data-route="gallery" class="mosaic__item" style="min-height:420px;">
+          <img src="assets/images/generated-06.jpg" alt="Students painting and playing acoustic music in an open-air campus studio">
+          <div class="mosaic__caption">
+            <strong>Visual &amp; Performing Arts Studios</strong>
+            <span>Classical music, fine arts, pottery, and theatre ensembles</span>
+          </div>
+        </a>
+        <div class="mosaic__side">
+          <a href="#student-life" data-route="student-life" class="mosaic__item" style="min-height:200px;">
+            <img src="assets/images/generated-07.jpg" alt="Students collaborating at library tables">
+            <div class="mosaic__caption">
+              <strong>Literary &amp; Debate Guilds</strong>
+              <span>Student-led publications and Model UN</span>
+            </div>
+          </a>
+          <a href="#student-life" data-route="student-life" class="mosaic__item" style="min-height:200px;">
+            <img src="assets/images/generated-08.jpg" alt="Students playing football on the campus ground">
+            <div class="mosaic__caption">
+              <strong>House Athletics &amp; Morning Sport</strong>
+              <span>Teamwork, resilience, and sportsmanship</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header section-header--split reveal">
+        <div>
+          <span class="eyebrow">Latest News &amp; Events</span>
+          <h2>Campus announcements &amp; upcoming gatherings.</h2>
+        </div>
+        <a href="#news" data-route="news" class="btn btn--secondary">All News &amp; Events</a>
+      </div>
+
+      <div class="grid-3 reveal">
+        <article class="card">
+          <div class="card__body">
+            <div class="card__meta">Announcement · Sample Cycle</div>
+            <h3 class="card__title">Admissions Open for Upcoming Academic Session</h3>
+            <p class="card__text">Prospective families are invited to submit an online enquiry and schedule a guided Saturday campus walk.</p>
+            <a href="#admissions" data-route="admissions" class="card__link">Enquire Now &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__body">
+            <div class="card__meta">Campus Event · January</div>
+            <h3 class="card__title">Annual Science &amp; Maker Exhibition</h3>
+            <p class="card__text">Middle and Senior School students present working prototypes in sustainable water systems and robotics.</p>
+            <a href="#news" data-route="news" class="card__link">Read Details &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__body">
+            <div class="card__meta">Arts &amp; Culture · February</div>
+            <h3 class="card__title">Winter Courtyard Music &amp; Theatre Evening</h3>
+            <p class="card__text">An open-air showcase of Hindustani classical ensembles, choir performances, and student drama.</p>
+            <a href="#news" data-route="news" class="card__link">Read Details &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header section-header--center reveal">
+        <span class="eyebrow">Community Voices</span>
+        <h2>Reflections from our school community.</h2>
+        <p style="font-size:0.9rem;">The quotes below are clearly labelled fictional samples illustrating how parent and student stories appear on a live school site.</p>
+      </div>
+
+      <div class="grid-3 reveal">
+        <div class="testimonial">
+          <div>
+            <span class="sample-tag" style="margin-bottom:14px;">Sample Parent Testimonial</span>
+            <p class="testimonial__quote">“What drew us in was the calm atmosphere on campus. Our daughter comes home curious about what she discussed in class rather than stressed about homework.”</p>
+          </div>
+          <div class="testimonial__author">
+            <strong>Ananya &amp; Rohan Kulkarni</strong>
+            <span>Sample Parents · Grade V</span>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div>
+            <span class="sample-tag" style="margin-bottom:14px;">Sample Student Reflection</span>
+            <p class="testimonial__quote">“Our teachers treat questions seriously. Whether we are building a sensor in the robotics lab or debating history, we are encouraged to test our own ideas.”</p>
+          </div>
+          <div class="testimonial__author">
+            <strong>Kabir Mehta</strong>
+            <span>Sample Student · Grade XI</span>
+          </div>
+        </div>
+
+        <div class="testimonial">
+          <div>
+            <span class="sample-tag" style="margin-bottom:14px;">Sample Parent Testimonial</span>
+            <p class="testimonial__quote">“The balance between academics, morning sports, and music has helped our son grow in confidence without losing the joy of learning.”</p>
+          </div>
+          <div class="testimonial__author">
+            <strong>Priya Nair</strong>
+            <span>Sample Parent · Grade VIII</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--navy">
+    <div class="container" style="text-align:center; max-width:740px;">
+      <span class="eyebrow" style="color:#E7C98B; justify-content:center;">Admissions &amp; Campus Visits</span>
+      <h2>Experience Aravalli Crest School in person.</h2>
+      <p style="margin-bottom:28px;">
+        Explore our demonstration admissions workflow or get in touch to see how a bespoke digital presence elevates parent trust and school communications.
+      </p>
+      <div class="hero__actions" style="justify-content:center;">
+        <a href="#admissions" data-route="admissions" class="btn btn--gold">Begin Admission Enquiry</a>
+        <a href="#contact" data-route="contact" class="btn btn--ghost-light">Contact Admissions Desk</a>
+      </div>
+    </div>
+  </section>
+</div><div class="spa-view" data-view="about" style="display:none;">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="#home" data-route="home">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>About Us</span>
+      </nav>
+      <h1>A learning community built on warmth, rigour, and purpose.</h1>
+      <p>Aravalli Crest School is a sample K–12 institution profile demonstrating how a modern Indian school communicates its heritage, leadership, and educational ethos.</p>
+    </div>
+  </section>  <section class="section">
+    <div class="container">
+      <div class="grid-2 reveal">
+        <div>
+          <span class="eyebrow">Our Vision &amp; Ethos</span>
+          <h2>Preparing young people for a thoughtful life, not just examinations.</h2>
+          <p>
+            Founded as a model campus concept, Aravalli Crest School brings together architectural serenity and contemporary educational practice. Our classrooms open onto shaded courtyards, encouraging a natural connection with the outdoors.
+          </p>
+          <p>
+            We believe that genuine confidence comes from competence paired with humility. Students learn to read deeply, write clearly, reason quantitatively, and collaborate respectfully across differences.
+          </p>
+        </div>
+        <div style="border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-md);">
+          <img src="assets/images/generated-09.jpg" alt="Aravalli Crest School courtyard architecture">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Guiding Principles</span>
+        <h2>Three pillars that shape every school day.</h2>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="feature-box">
+          <div class="card__meta">Pillar 01</div>
+          <h3>Intellectual Curiosity</h3>
+          <p style="margin:0;">Inquiry-led lessons, primary-source reading, and laboratory investigation that reward asking why.</p>
+        </div>
+        <div class="feature-box">
+          <div class="card__meta">Pillar 02</div>
+          <h3>Character &amp; Empathy</h3>
+          <p style="margin:0;">Daily habits of honesty, listening, peer mentorship, and active service within the local community.</p>
+        </div>
+        <div class="feature-box">
+          <div class="card__meta">Pillar 03</div>
+          <h3>Whole-Child Balance</h3>
+          <p style="margin:0;">Equal respect for scholarship, athletics, visual arts, classical and contemporary music, and rest.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Academic Leadership</span>
+        <h2>Guided by experienced educators.</h2>
+        <p>All leadership profiles below are fictional sample entries created for this website demonstration.</p>
+      </div>
+      <div class="grid-3 reveal">
+        <article class="card">
+          <div class="card__media">
+            <img src="assets/images/generated-10.jpg" alt="Dr. Meera Deshmukh sample portrait" style="object-position:top;">
+          </div>
+          <div class="card__body">
+            <span class="sample-tag" style="align-self:flex-start; margin-bottom:10px;">Sample Profile</span>
+            <h3 class="card__title">Dr. Meera Deshmukh</h3>
+            <div class="card__meta">Principal &amp; Head of School</div>
+            <p class="card__text">Curriculum architect and humanities educator focused on inquiry-based pedagogy and faculty mentorship.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__body">
+            <span class="sample-tag" style="align-self:flex-start; margin-bottom:10px;">Sample Profile</span>
+            <h3 class="card__title">Prof. Arvind Subramanian</h3>
+            <div class="card__meta">Dean of Academics &amp; STEM</div>
+            <p class="card__text">Leads interdisciplinary science, mathematics, and Senior Secondary university readiness programmes.</p>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card__body">
+            <span class="sample-tag" style="align-self:flex-start; margin-bottom:10px;">Sample Profile</span>
+            <h3 class="card__title">Ms. Nandini Verma</h3>
+            <div class="card__meta">Director of Student Wellbeing &amp; Arts</div>
+            <p class="card__text">Oversees pastoral care, house life, visual and performing arts, and parent-school partnership.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div><div class="spa-view" data-view="academics" style="display:none;">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="#home" data-route="home">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Academics</span>
+      </nav>
+      <h1>Structured scholarship, joyful inquiry.</h1>
+      <p>Explore our sample K–12 academic progression designed around developmental readiness, conceptual mastery, and real-world application.</p>
+    </div>
+  </section>  <section class="section">
+    <div class="container" data-tabs>
+      <div class="section-header reveal">
+        <span class="eyebrow">Curriculum Stages (Sample Framework)</span>
+        <h2>Select a learning stage to explore.</h2>
+      </div>
+
+      <div class="filter-bar" role="tablist" aria-label="Academic Stages">
+        <button class="filter-btn active" type="button" role="tab" aria-selected="true" data-tab-target="foundational">Foundational (K–II)</button>
+        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-tab-target="preparatory">Preparatory (III–V)</button>
+        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-tab-target="middle">Middle School (VI–VIII)</button>
+        <button class="filter-btn" type="button" role="tab" aria-selected="false" data-tab-target="senior">Senior Secondary (IX–XII)</button>
+      </div>
+
+      <div data-tab-panel="foundational" class="form-card" style="display:block;">
+        <div class="grid-2">
+          <div>
+            <div class="card__meta">Ages 5 – 8 · Grades K – II</div>
+            <h3>Foundational Years: Wonder &amp; Fluency</h3>
+            <p>Our Foundational Years nurture language confidence, early number sense, motor coordination, and emotional security through storytelling, nature walks, and tactile manipulatives.</p>
+            <ul style="padding-left:20px; color:var(--muted);">
+              <li>Phonics, bilingual read-alouds, and expressive speaking</li>
+              <li>Hands-on numeracy with concrete Montessori-inspired tools</li>
+              <li>Outdoor courtyard play, music, clay, and movement</li>
+            </ul>
+          </div>
+          <div style="border-radius:var(--radius-md); overflow:hidden;">
+            <img src="assets/images/generated-11.jpg" alt="Young learners engaged in creative studio work">
+          </div>
+        </div>
+      </div>
+
+      <div data-tab-panel="preparatory" class="form-card" style="display:none;">
+        <div class="grid-2">
+          <div>
+            <div class="card__meta">Ages 8 – 11 · Grades III – V</div>
+            <h3>Preparatory Stage: Building Habits of Mind</h3>
+            <p>Students transition into structured reading, independent writing, foundational mathematics, and thematic projects connecting science with local geography and culture.</p>
+            <ul style="padding-left:20px; color:var(--muted);">
+              <li>English, Hindi, and introductory third-language exposure</li>
+              <li>Conceptual mathematics and everyday problem-solving</li>
+              <li>Environmental science, coding basics, and library research</li>
+            </ul>
+          </div>
+          <div style="border-radius:var(--radius-md); overflow:hidden;">
+            <img src="assets/images/generated-12.jpg" alt="Preparatory students reading together in the school library">
+          </div>
+        </div>
+      </div>
+
+      <div data-tab-panel="middle" class="form-card" style="display:none;">
+        <div class="grid-2">
+          <div>
+            <div class="card__meta">Ages 11 – 14 · Grades VI – VIII</div>
+            <h3>Middle School: Laboratory &amp; Seminar Inquiry</h3>
+            <p>Middle School introduces specialist subject faculty, formal laboratory experimentation, Socratic humanities discussions, and structured debate.</p>
+            <ul style="padding-left:20px; color:var(--muted);">
+              <li>Dedicated Physics, Chemistry, and Biology lab sessions</li>
+              <li>Algebra, geometry, and computational thinking</li>
+              <li>World &amp; Indian history, civics, and persuasive writing</li>
+            </ul>
+          </div>
+          <div style="border-radius:var(--radius-md); overflow:hidden;">
+            <img src="assets/images/generated-13.jpg" alt="Middle and high school students conducting experiments in the science lab">
+          </div>
+        </div>
+      </div>
+
+      <div data-tab-panel="senior" class="form-card" style="display:none;">
+        <div class="grid-2">
+          <div>
+            <div class="card__meta">Ages 14 – 18 · Grades IX – XII</div>
+            <h3>Senior Secondary: Depth &amp; Future Readiness</h3>
+            <p>Students pursue specialised academic streams—Sciences, Commerce &amp; Economics, or Humanities—supported by seminar mentorship and university counselling.</p>
+            <ul style="padding-left:20px; color:var(--muted);">
+              <li>Flexible subject combinations across STEM, Commerce, and Humanities</li>
+              <li>Extended research projects and academic writing workshops</li>
+              <li>Individualised career and university application guidance</li>
+            </ul>
+          </div>
+          <div style="border-radius:var(--radius-md); overflow:hidden;">
+            <img src="assets/images/generated-14.jpg" alt="Senior secondary students collaborating in the innovation laboratory">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Pedagogy &amp; Assessment</span>
+        <h2>Feedback that helps students grow.</h2>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="feature-box">
+          <h4>Continuous Formative Feedback</h4>
+          <p style="margin:0;">Regular low-stakes check-ins, lab notebooks, and writing portfolios replace last-minute cramming.</p>
+        </div>
+        <div class="feature-box">
+          <h4>Interdisciplinary Studios</h4>
+          <p style="margin:0;">Term-end capstones connect mathematics, science, design, and communication around real community themes.</p>
+        </div>
+        <div class="feature-box">
+          <h4>Parent-Teacher Conferences</h4>
+          <p style="margin:0;">Scheduled one-on-one dialogues each term reviewing both academic progress and personal wellbeing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><div class="spa-view" data-view="admissions" style="display:none;">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="#home" data-route="home">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Admissions</span>
+      </nav>
+      <h1>A welcoming, transparent admissions journey.</h1>
+      <p>Review our sample admissions process and test the interactive enquiry form below.</p>
+    </div>
+  </section>  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Four-Step Process (Sample)</span>
+        <h2>How families join Aravalli Crest School.</h2>
+      </div>
+      <div class="grid-4 reveal">
+        <div class="feature-box">
+          <div class="card__meta">Step 01</div>
+          <h4>Online Enquiry</h4>
+          <p style="font-size:0.9rem; margin:0;">Submit your family’s basic details and preferred grade level to receive the sample prospectus.</p>
+        </div>
+        <div class="feature-box">
+          <div class="card__meta">Step 02</div>
+          <h4>Campus Visit</h4>
+          <p style="font-size:0.9rem; margin:0;">Walk the classrooms, laboratories, and sports grounds with our admissions coordinator.</p>
+        </div>
+        <div class="feature-box">
+          <div class="card__meta">Step 03</div>
+          <h4>Student Interaction</h4>
+          <p style="font-size:0.9rem; margin:0;">An age-appropriate, relaxed conversation and readiness check—never a high-pressure test.</p>
+        </div>
+        <div class="feature-box">
+          <div class="card__meta">Step 04</div>
+          <h4>Enrolment</h4>
+          <p style="font-size:0.9rem; margin:0;">Complete documentation and welcome orientation ahead of the new academic term.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="grid-2" style="align-items:start;">
+        <div>
+          <span class="eyebrow">Admission Enquiry Form</span>
+          <h2>Request a Campus Visit or Prospectus</h2>
+          <p>
+            This interactive form validates inputs in real time to demonstrate a frictionless parent enquiry experience.
+          </p>
+          <div class="feature-box" style="margin-top:24px;">
+            <h4>Sample Documents Checklist</h4>
+            <ul style="padding-left:20px; color:var(--muted); margin-bottom:0;">
+              <li>Student birth certificate copy</li>
+              <li>Previous two years’ academic progress reports (Grade II onwards)</li>
+              <li>Transfer Certificate (at the time of final enrolment)</li>
+              <li>Passport-size photographs of student and parents</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="demo-banner" role="note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div>
+              <strong>Demonstration Form:</strong> For website preview only. Please do not submit real student or personal information.
+            </div>
+          </div>
+
+          <form data-demo-form data-success-target="#admission-success" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="adm-parent">Parent / Guardian Name *</label>
+                <input id="adm-parent" name="parentName" type="text" placeholder="e.g., Sample Parent Name" required minlength="2">
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="adm-student">Student First Name (Sample) *</label>
+                <input id="adm-student" name="studentName" type="text" placeholder="e.g., Aarav (Sample)" required minlength="2">
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="adm-email">Email Address *</label>
+                <input id="adm-email" name="email" type="email" placeholder="parent@example.com" required>
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="adm-phone">Phone Number *</label>
+                <input id="adm-phone" name="phone" type="tel" placeholder="9876543210" required>
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="adm-grade">Applying for Grade *</label>
+                <select id="adm-grade" name="grade" required>
+                  <option value="">Select Grade</option>
+                  <option value="Kindergarten">Kindergarten (KG)</option>
+                  <option value="Primary (I-V)">Primary (Grades I – V)</option>
+                  <option value="Middle (VI-VIII)">Middle School (Grades VI – VIII)</option>
+                  <option value="Senior (IX-XII)">Senior Secondary (Grades IX – XII)</option>
+                </select>
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="adm-mode">Boarding Preference</label>
+                <select id="adm-mode" name="mode">
+                  <option value="Day Scholar">Day Scholar</option>
+                  <option value="Weekly Boarding">Weekly Boarding (Sample)</option>
+                  <option value="Full Residential">Full Residential (Sample)</option>
+                </select>
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group form-group--full">
+                <label for="adm-notes">Questions or Preferred Visit Day</label>
+                <textarea id="adm-notes" name="notes" rows="3" placeholder="Optional note (e.g., Interested in Saturday campus tour)"></textarea>
+                <span class="field-error"></span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--primary" style="margin-top:8px; width:100%;">Submit Demonstration Enquiry</button>
+          </form>
+
+          <div id="admission-success" class="form-success" role="status" aria-live="polite">
+            <strong>Demonstration Enquiry Recorded</strong>
+            <p style="margin:6px 0 0; color:var(--forest);">
+              Thank you! In a live school deployment, this submission routes directly to the Admissions Office and sends an automated campus tour confirmation. No data was stored or transmitted in this preview.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><div class="spa-view" data-view="facilities" style="display:none;">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="#home" data-route="home">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Facilities</span>
+      </nav>
+      <h1>Purpose-built spaces for science, reading, arts, and athletics.</h1>
+      <p>Every corner of our sample campus is designed with natural daylight, acoustic comfort, and student safety in mind.</p>
+    </div>
+  </section>  <section class="section">
+    <div class="container">
+      <div class="grid-2 reveal" style="margin-bottom:64px;">
+        <div style="border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-md);">
+          <img src="assets/images/generated-15.jpg" alt="Modern science and robotics laboratory">
+        </div>
+        <div>
+          <span class="eyebrow">STEM &amp; Maker Spaces</span>
+          <h2>Science, Robotics &amp; Design Laboratories</h2>
+          <p>
+            Natural-lit laboratories for Physics, Chemistry, Biology, and Robotics encourage hands-on hypothesis testing. Dedicated fabrication benches allow students to prototype electronics, sensors, and sustainable design models safely under faculty supervision.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal" style="margin-bottom:64px;">
+        <div>
+          <span class="eyebrow">Learning Commons</span>
+          <h2>Central Library &amp; Quiet Reading Rooms</h2>
+          <p>
+            Warm oak shelving, sunlit window seats, and collaborative seminar tables anchor our Central Learning Commons. Students have access to curated English and Indian-language literature, periodicals, and guided research support.
+          </p>
+        </div>
+        <div style="border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-md);">
+          <img src="assets/images/generated-16.jpg" alt="Sunlit school library with wooden tables">
+        </div>
+      </div>
+
+      <div class="grid-2 reveal" style="margin-bottom:64px;">
+        <div style="border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-md);">
+          <img src="assets/images/generated-17.jpg" alt="Open-air arts and music studio">
+        </div>
+        <div>
+          <span class="eyebrow">Creative Expression</span>
+          <h2>Visual Arts, Pottery &amp; Music Studios</h2>
+          <p>
+            Open-air brick and glass studios host painting, sculpture, Hindustani classical vocal and instrumental music, acoustic ensembles, and theatre rehearsals.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid-2 reveal">
+        <div>
+          <span class="eyebrow">Athletics &amp; Wellness</span>
+          <h2>Sports Grounds, Track &amp; Medical Infirmary</h2>
+          <p>
+            Our expansive green sports complex features a running track, football pitch, basketball and badminton courts, alongside an on-campus wellness infirmary staffed by qualified nurses during all school hours.
+          </p>
+        </div>
+        <div style="border-radius:var(--radius-lg); overflow:hidden; box-shadow:var(--shadow-md);">
+          <img src="assets/images/generated-18.jpg" alt="Expansive green sports field and athletics track">
+        </div>
+      </div>
+    </div>
+  </section>
+</div><div class="spa-view" data-view="student-life" style="display:none;">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="#home" data-route="home">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Student Life</span>
+      </nav>
+      <h1>Belonging, leadership, and joyful discovery.</h1>
+      <p>Through our house system, clubs, outdoor expeditions, and community service, students learn to lead with empathy.</p>
+    </div>
+  </section>  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">The House System (Sample)</span>
+        <h2>Four houses fostering camaraderie across grades.</h2>
+        <p>Every student belongs to one of four vertically integrated houses, building friendships between younger and older learners through inter-house debates, music, and athletics.</p>
+      </div>
+      <div class="grid-4 reveal">
+        <div class="feature-box">
+          <div class="card__meta" style="color:var(--navy);">House 01</div>
+          <h3>Aravalli House</h3>
+          <p style="font-size:0.9rem; margin:0;">Symbolising steadiness and quiet resilience.</p>
+        </div>
+        <div class="feature-box">
+          <div class="card__meta" style="color:var(--forest);">House 02</div>
+          <h3>Nilgiri House</h3>
+          <p style="font-size:0.9rem; margin:0;">Symbolising ecological stewardship and curiosity.</p>
+        </div>
+        <div class="feature-box">
+          <div class="card__meta" style="color:var(--gold);">House 03</div>
+          <h3>Vindhya House</h3>
+          <p style="font-size:0.9rem; margin:0;">Symbolising creative courage and dialogue.</p>
+        </div>
+        <div class="feature-box">
+          <div class="card__meta" style="color:#7A3B2E;">House 04</div>
+          <h3>Satpura House</h3>
+          <p style="font-size:0.9rem; margin:0;">Symbolising teamwork and service to others.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Clubs &amp; Co-Curriculars</span>
+        <h2>Student-led societies &amp; weekend workshops.</h2>
+      </div>
+      <div class="grid-3 reveal">
+        <div class="feature-box">
+          <h4>Robotics &amp; Maker Guild</h4>
+          <p style="margin:0;">Weekly engineering challenges, coding circles, and environmental sensor projects.</p>
+        </div>
+        <div class="feature-box">
+          <h4>Literary &amp; Debate Society</h4>
+          <p style="margin:0;">Parliamentary debate, creative writing journals, and bilingual poetry evenings.</p>
+        </div>
+        <div class="feature-box">
+          <h4>Eco &amp; Gardening Collective</h4>
+          <p style="margin:0;">Campus composting, native tree care, and seasonal kitchen-garden harvests.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><div class="spa-view" data-view="gallery" style="display:none;">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="#home" data-route="home">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Campus Gallery</span>
+      </nav>
+      <h1>Moments across our classrooms, studios, and grounds.</h1>
+      <p>Filter by category and click any photograph to inspect it in full view.</p>
+    </div>
+  </section>  <section class="section">
+    <div class="container">
+      <div class="filter-bar" data-filter-group="#gallery-grid" role="group" aria-label="Filter gallery by category">
+        <button class="filter-btn active" type="button" aria-pressed="true" data-filter="all">All Photographs</button>
+        <button class="filter-btn" type="button" aria-pressed="false" data-filter="campus">Campus Architecture</button>
+        <button class="filter-btn" type="button" aria-pressed="false" data-filter="academics">Academics &amp; Labs</button>
+        <button class="filter-btn" type="button" aria-pressed="false" data-filter="arts">Arts &amp; Culture</button>
+        <button class="filter-btn" type="button" aria-pressed="false" data-filter="sports">Sports &amp; Grounds</button>
+      </div>
+
+      <div id="gallery-grid" class="gallery-grid">
+        <button class="gallery-item" type="button" data-category="campus" data-modal-trigger
+          data-img="assets/images/generated-19.jpg"
+          data-meta="Campus Architecture"
+          data-title="Main Academic Courtyard"
+          data-text="Sunlit red-brick corridors and neem-shaded stone seating at the heart of the campus.">
+          <img src="assets/images/generated-20.jpg" alt="Main Academic Courtyard">
+          <div class="gallery-item__info">
+            <strong>Main Academic Courtyard</strong>
+            <span>Campus Architecture</span>
+          </div>
+        </button>
+
+        <button class="gallery-item" type="button" data-category="academics" data-modal-trigger
+          data-img="assets/images/generated-21.jpg"
+          data-meta="Academics &amp; Labs"
+          data-title="Robotics &amp; Physics Workshop"
+          data-text="Senior students testing microcontroller circuits and mechanical prototypes in the glass-walled lab.">
+          <img src="assets/images/generated-22.jpg" alt="Robotics &amp; Physics Workshop">
+          <div class="gallery-item__info">
+            <strong>Robotics &amp; Physics Workshop</strong>
+            <span>Academics &amp; Labs</span>
+          </div>
+        </button>
+
+        <button class="gallery-item" type="button" data-category="academics" data-modal-trigger
+          data-img="assets/images/generated-23.jpg"
+          data-meta="Academics &amp; Labs"
+          data-title="Central Learning Commons"
+          data-text="Middle School students collaborating on research projects in the sunlit timber library.">
+          <img src="assets/images/generated-24.jpg" alt="Central Learning Commons">
+          <div class="gallery-item__info">
+            <strong>Central Learning Commons</strong>
+            <span>Academics &amp; Labs</span>
+          </div>
+        </button>
+
+        <button class="gallery-item" type="button" data-category="arts" data-modal-trigger
+          data-img="assets/images/generated-25.jpg"
+          data-meta="Arts &amp; Culture"
+          data-title="Open-Air Arts &amp; Music Studio"
+          data-text="Watercolour painting, acoustic guitar, and Hindustani classical music practice.">
+          <img src="assets/images/generated-26.jpg" alt="Open-Air Arts &amp; Music Studio">
+          <div class="gallery-item__info">
+            <strong>Open-Air Arts &amp; Music Studio</strong>
+            <span>Arts &amp; Culture</span>
+          </div>
+        </button>
+
+        <button class="gallery-item" type="button" data-category="sports" data-modal-trigger
+          data-img="assets/images/generated-27.jpg"
+          data-meta="Sports &amp; Grounds"
+          data-title="Athletics Track &amp; Football Pitch"
+          data-text="Morning football practice and track conditioning surrounded by campus greenery.">
+          <img src="assets/images/generated-28.jpg" alt="Athletics Track &amp; Football Pitch">
+          <div class="gallery-item__info">
+            <strong>Athletics Track &amp; Football Pitch</strong>
+            <span>Sports &amp; Grounds</span>
+          </div>
+        </button>
+
+        <button class="gallery-item" type="button" data-category="campus" data-modal-trigger
+          data-img="assets/images/generated-29.jpg"
+          data-meta="Leadership · Sample Profile"
+          data-title="Principal in the Library"
+          data-text="Dr. Meera Deshmukh (Sample Principal Profile) in the Central Learning Commons.">
+          <img src="assets/images/generated-30.jpg" alt="Principal in the Library" style="object-position:top;">
+          <div class="gallery-item__info">
+            <strong>Principal in the Library</strong>
+            <span>Campus Leadership (Sample)</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+</div><div class="spa-view" data-view="news" style="display:none;">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="#home" data-route="home">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>News & Events</span>
+      </nav>
+      <h1>Campus announcements, exhibitions, and calendar highlights.</h1>
+      <p>Browse sample school notices and click any card to read the full announcement.</p>
+    </div>
+  </section>  <section class="section">
+    <div class="container">
+      <div class="filter-bar" data-filter-group="#news-grid" role="group" aria-label="Filter news and events">
+        <button class="filter-btn active" type="button" aria-pressed="true" data-filter="all">All Updates</button>
+        <button class="filter-btn" type="button" aria-pressed="false" data-filter="announcement">Announcements</button>
+        <button class="filter-btn" type="button" aria-pressed="false" data-filter="event">Events</button>
+        <button class="filter-btn" type="button" aria-pressed="false" data-filter="calendar">Academic Calendar</button>
+      </div>
+
+      <div id="news-grid" class="grid-3">
+        <article class="card" data-category="announcement">
+          <div class="card__body">
+            <div class="card__meta">Announcement · Sample Notice</div>
+            <h3 class="card__title">Admissions Open for Upcoming Academic Session</h3>
+            <p class="card__text">Families interested in Kindergarten through Grade XI are invited to submit an online enquiry and book a Saturday campus walk.</p>
+            <button class="card__link" type="button" style="background:none;border:0;padding:0;cursor:pointer;" data-modal-trigger
+              data-meta="Announcement · Sample Notice"
+              data-title="Admissions Open for Upcoming Academic Session"
+              data-text="This is a sample school announcement demonstrating how admissions timelines, age criteria, and campus tour dates are communicated clearly to prospective parents. Visit the Admissions page to test the interactive enquiry form.">Read Full Notice &rarr;</button>
+          </div>
+        </article>
+
+        <article class="card" data-category="event">
+          <div class="card__body">
+            <div class="card__meta">Event · January (Sample)</div>
+            <h3 class="card__title">Annual Science &amp; Maker Exhibition</h3>
+            <p class="card__text">Students from Grades VI to XI present working prototypes in rainwater harvesting, robotics, and clean energy.</p>
+            <button class="card__link" type="button" style="background:none;border:0;padding:0;cursor:pointer;" data-modal-trigger
+              data-img="assets/images/generated-31.jpg"
+              data-meta="Event · January (Sample)"
+              data-title="Annual Science &amp; Maker Exhibition"
+              data-text="Parents and visiting educators are invited to explore student-built prototypes across our Physics, Chemistry, and Robotics laboratories. Student teams will demonstrate how classroom theory translates into practical engineering.">Read Full Notice &rarr;</button>
+          </div>
+        </article>
+
+        <article class="card" data-category="event">
+          <div class="card__body">
+            <div class="card__meta">Event · February (Sample)</div>
+            <h3 class="card__title">Winter Courtyard Music &amp; Theatre Evening</h3>
+            <p class="card__text">An open-air evening celebrating classical ensembles, acoustic choir performances, and student theatre.</p>
+            <button class="card__link" type="button" style="background:none;border:0;padding:0;cursor:pointer;" data-modal-trigger
+              data-img="assets/images/generated-32.jpg"
+              data-meta="Event · February (Sample)"
+              data-title="Winter Courtyard Music &amp; Theatre Evening"
+              data-text="Held in the Main Academic Courtyard at dusk, the Winter Arts Showcase brings together student ensembles, pottery and painting exhibitions, and a one-act play directed by Senior School students.">Read Full Notice &rarr;</button>
+          </div>
+        </article>
+
+        <article class="card" data-category="calendar">
+          <div class="card__body">
+            <div class="card__meta">Academic Calendar · Sample</div>
+            <h3 class="card__title">Parent-Teacher Dialogue Week</h3>
+            <p class="card__text">Individual 20-minute conferences to review student learning portfolios and term goals.</p>
+            <button class="card__link" type="button" style="background:none;border:0;padding:0;cursor:pointer;" data-modal-trigger
+              data-meta="Academic Calendar · Sample"
+              data-title="Parent-Teacher Dialogue Week"
+              data-text="Scheduled conferences allow class advisors and subject teachers to share narrative observations alongside student work samples, ensuring parents have a clear picture of both academic progress and wellbeing.">Read Full Notice &rarr;</button>
+          </div>
+        </article>
+
+        <article class="card" data-category="event">
+          <div class="card__body">
+            <div class="card__meta">Sports · March (Sample)</div>
+            <h3 class="card__title">Inter-House Athletics &amp; Field Day</h3>
+            <p class="card__text">Track events, relay races, and friendly football fixtures across Aravalli, Nilgiri, Vindhya, and Satpura houses.</p>
+            <button class="card__link" type="button" style="background:none;border:0;padding:0;cursor:pointer;" data-modal-trigger
+              data-img="assets/images/generated-33.jpg"
+              data-meta="Sports · March (Sample)"
+              data-title="Inter-House Athletics &amp; Field Day"
+              data-text="Every student participates in morning track and field events designed to celebrate personal bests, house spirit, and fair play on our main athletics ground.">Read Full Notice &rarr;</button>
+          </div>
+        </article>
+
+        <article class="card" data-category="announcement">
+          <div class="card__body">
+            <div class="card__meta">Announcement · Sample</div>
+            <h3 class="card__title">Summer Reading Lists Published</h3>
+            <p class="card__text">Curated fiction and non-fiction recommendations from our Central Learning Commons librarians.</p>
+            <button class="card__link" type="button" style="background:none;border:0;padding:0;cursor:pointer;" data-modal-trigger
+              data-img="assets/images/generated-34.jpg"
+              data-meta="Announcement · Sample"
+              data-title="Summer Reading Lists Published"
+              data-text="Our library team has compiled grade-wise reading lists spanning Indian and world literature, natural history, and graphic novels to keep curiosity alive over the break.">Read Full Notice &rarr;</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+</div><div class="spa-view" data-view="contact" style="display:none;">
+  <section class="page-hero">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="#home" data-route="home">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Contact Us</span>
+      </nav>
+      <h1>We would love to welcome you to campus.</h1>
+      <p>Reach our sample admissions or general office desk, or test the interactive contact form below.</p>
+    </div>
+  </section>  <section class="section">
+    <div class="container">
+      <div class="grid-2" style="align-items:start;">
+        <div>
+          <span class="eyebrow">Campus Directory (Sample)</span>
+          <h2>Visit or Write to Us</h2>
+          <div class="feature-box" style="margin-bottom:20px;">
+            <h4>Campus Address</h4>
+            <p style="margin:0;">
+              Aravalli Crest School (Sample Institution)<br>
+              Aravalli Foothills Road, Sector 42<br>
+              Gurugram, Haryana 122002, India
+            </p>
+          </div>
+          <div class="feature-box" style="margin-bottom:20px;">
+            <h4>Office &amp; Visiting Hours</h4>
+            <p style="margin:0;">
+              Monday – Friday: 8:30 AM – 4:00 PM<br>
+              Saturday (Guided Tours by Appointment): 9:30 AM – 1:00 PM
+            </p>
+          </div>
+          <div class="feature-box">
+            <h4>Department Contacts (Sample)</h4>
+            <p style="margin:0;">
+              <strong>Admissions Desk:</strong> admissions@example-aravallicrest.edu.in<br>
+              <strong>General Office:</strong> office@example-aravallicrest.edu.in<br>
+              <strong>Sample Phone:</strong> +91 124 000 0100 (Demo)
+            </p>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="demo-banner" role="note">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+            <div>
+              <strong>Demonstration Form:</strong> For website preview only. Please do not submit real student or personal information.
+            </div>
+          </div>
+
+          <form data-demo-form data-success-target="#contact-success" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="cnt-name">Your Name *</label>
+                <input id="cnt-name" name="name" type="text" placeholder="e.g., Sample Visitor Name" required minlength="2">
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="cnt-email">Email Address *</label>
+                <input id="cnt-email" name="email" type="email" placeholder="visitor@example.com" required>
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="cnt-phone">Phone Number</label>
+                <input id="cnt-phone" name="phone" type="tel" placeholder="Optional 10-digit number">
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group">
+                <label for="cnt-topic">Department *</label>
+                <select id="cnt-topic" name="topic" required>
+                  <option value="">Select Department</option>
+                  <option value="Admissions">Admissions &amp; Campus Tours</option>
+                  <option value="Academics">Academic Office</option>
+                  <option value="Transport">Transport &amp; Logistics</option>
+                  <option value="General">General Enquiry</option>
+                </select>
+                <span class="field-error"></span>
+              </div>
+              <div class="form-group form-group--full">
+                <label for="cnt-msg">Message *</label>
+                <textarea id="cnt-msg" name="message" rows="4" placeholder="How can we assist you?" required minlength="10"></textarea>
+                <span class="field-error"></span>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--primary" style="margin-top:8px; width:100%;">Send Demonstration Message</button>
+          </form>
+
+          <div id="contact-success" class="form-success" role="status" aria-live="polite">
+            <strong>Demonstration Message Sent</strong>
+            <p style="margin:6px 0 0; color:var(--forest);">
+              Thank you for testing the contact form. In production, this message is routed to the selected school department. No data was stored or transmitted in this preview.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+  <div class="modal-backdrop" data-modal aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-box__close" type="button" aria-label="Close dialog" data-modal-close>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <img class="modal-box__img" data-modal-img src="" alt="" style="display:none;">
+      <div class="modal-box__body">
+        <div class="card__meta" data-modal-meta></div>
+        <h3 id="modal-title" data-modal-title></h3>
+        <p data-modal-text style="margin-bottom:0;"></p>
+      </div>
+    </div>
+  </div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:16px;">
+            <svg class="brand__crest" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <path d="M24 3L41 10V23C41 33.8 33.6 41.7 24 45C14.4 41.7 7 33.8 7 23V10L24 3Z" fill="#12263A" stroke="#A67C37" stroke-width="2"/>
+  <path d="M15 31L24 16L33 31H15Z" stroke="#FAF9F6" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="24" cy="25.5" r="2.2" fill="#A67C37"/>
+</svg>
+            <span class="brand__text">
+              <span class="brand__name" style="color:#FFFFFF;">Aravalli Crest School</span>
+              <span class="brand__sub" style="color:rgba(255,255,255,0.68);">Where Curiosity Meets Character</span>
+            </span>
+          </div>
+          <p style="font-size:0.9rem; color:rgba(255,255,255,0.75); max-width:300px;">
+            A fictional K–12 educational institution profile created to demonstrate modern, trustworthy school web architecture.
+          </p>
+        </div>
+
+        <div>
+          <div class="footer-heading">Explore</div>
+          <ul class="footer-links">
+            <li><a href="#about" data-route="about">About Us</a></li>
+            <li><a href="#academics" data-route="academics">Academic Programmes</a></li>
+            <li><a href="#facilities" data-route="facilities">Campus Facilities</a></li>
+            <li><a href="#student-life" data-route="student-life">Student Life</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Community</div>
+          <ul class="footer-links">
+            <li><a href="#admissions" data-route="admissions">Admissions Process</a></li>
+            <li><a href="#gallery" data-route="gallery">Campus Gallery</a></li>
+            <li><a href="#news" data-route="news">News &amp; Events</a></li>
+            <li><a href="#contact" data-route="contact">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="footer-heading">Sample Campus Desk</div>
+          <p style="font-size:0.88rem; color:rgba(255,255,255,0.75); margin-bottom:10px;">
+            Aravalli Foothills Road, Sector 42<br>
+            Gurugram, Haryana (Sample Address)
+          </p>
+          <p style="font-size:0.88rem; color:rgba(255,255,255,0.75); margin-bottom:10px;">
+            admissions@example-aravallicrest.edu.in<br>
+            Mon – Sat · 8:30 AM – 4:00 PM
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Aravalli Crest School (Sample Demonstration Profile). All demonstration content.</span>
+        <span class="footer-credit">Website concept by ZYVEXStudio</span>
+      </div>
+    </div>
+  </footer>
+  <script>
+/* ==========================================================================
+   Aravalli Crest School — Interactive Functionality
+   Website concept by ZYVEXStudio
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  // 1. Sticky Header Shadow
+  const header = document.querySelector('.site-header');
+  if (header) {
+    const onScroll = () => {
+      header.classList.toggle('scrolled', window.scrollY > 12);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // 2. Mobile Navigation Drawer
+  const hamburger = document.querySelector('[data-menu-open]');
+  const drawer = document.querySelector('[data-mobile-drawer]');
+  const closeBtn = document.querySelector('[data-menu-close]');
+
+  function openDrawer() {
+    if (!drawer) return;
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    if (hamburger) hamburger.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    if (!drawer) return;
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+  }
+
+  if (hamburger && drawer) {
+    hamburger.addEventListener('click', openDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+    drawer.addEventListener('click', (e) => {
+      if (e.target === drawer) closeDrawer();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer.classList.contains('open')) {
+        closeDrawer();
+      }
+    });
+  }
+
+  // 3. Subtle Scroll Reveal
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && reveals.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+    );
+    reveals.forEach((el) => observer.observe(el));
+  } else {
+    reveals.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  // 4. Filterable Grids (Gallery & News)
+  document.querySelectorAll('[data-filter-group]').forEach((group) => {
+    const buttons = group.querySelectorAll('[data-filter]');
+    const targetSelector = group.getAttribute('data-filter-group');
+    const items = document.querySelectorAll(`${targetSelector} [data-category]`);
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const val = btn.getAttribute('data-filter');
+        buttons.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-pressed', 'true');
+
+        items.forEach((item) => {
+          const cats = (item.getAttribute('data-category') || '').split(',');
+          const match = val === 'all' || cats.includes(val);
+          item.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  });
+
+  // 5. Academics Stage Tabs
+  const tabContainers = document.querySelectorAll('[data-tabs]');
+  tabContainers.forEach((container) => {
+    const tabBtns = container.querySelectorAll('[data-tab-target]');
+    const panels = container.querySelectorAll('[data-tab-panel]');
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-tab-target');
+        tabBtns.forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+
+        panels.forEach((panel) => {
+          const isMatch = panel.getAttribute('data-tab-panel') === target;
+          panel.style.display = isMatch ? 'block' : 'none';
+        });
+      });
+    });
+  });
+
+  // 6. Gallery Lightbox & News Detail Modal
+  const modal = document.querySelector('[data-modal]');
+  if (modal) {
+    const modalImg = modal.querySelector('[data-modal-img]');
+    const modalMeta = modal.querySelector('[data-modal-meta]');
+    const modalTitle = modal.querySelector('[data-modal-title]');
+    const modalText = modal.querySelector('[data-modal-text]');
+    const modalClose = modal.querySelector('[data-modal-close]');
+
+    function openModal({ img, alt, meta, title, text }) {
+      if (modalImg) {
+        if (img) {
+          modalImg.src = img;
+          modalImg.alt = alt || title || '';
+          modalImg.style.display = 'block';
+        } else {
+          modalImg.style.display = 'none';
+        }
+      }
+      if (modalMeta) modalMeta.textContent = meta || '';
+      if (modalTitle) modalTitle.textContent = title || '';
+      if (modalText) modalText.textContent = text || '';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    document.querySelectorAll('[data-modal-trigger]').forEach((trigger) => {
+      trigger.addEventListener('click', () => {
+        openModal({
+          img: trigger.getAttribute('data-img'),
+          alt: trigger.getAttribute('data-alt'),
+          meta: trigger.getAttribute('data-meta'),
+          title: trigger.getAttribute('data-title'),
+          text: trigger.getAttribute('data-text'),
+        });
+      });
+    });
+
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        closeModal();
+      }
+    });
+  }
+
+  // 7. Form Validation (Admission Enquiry & Contact Forms)
+  function validateField(field) {
+    const group = field.closest('.form-group');
+    const errorEl = group ? group.querySelector('.field-error') : null;
+    const value = field.value.trim();
+    let error = '';
+
+    if (field.hasAttribute('required') && !value) {
+      error = 'This field is required for the demonstration.';
+    } else if (value && field.type === 'email') {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(value)) {
+        error = 'Please enter a valid email address (e.g., name@example.com).';
+      }
+    } else if (value && field.type === 'tel') {
+      const digits = value.replace(/\D/g, '');
+      if (digits.length < 10 || digits.length > 13) {
+        error = 'Please enter a valid 10-digit phone number.';
+      }
+    } else if (value && field.hasAttribute('minlength')) {
+      const min = parseInt(field.getAttribute('minlength'), 10);
+      if (value.length < min) {
+        error = `Please enter at least ${min} characters.`;
+      }
+    }
+
+    if (group) group.classList.toggle('has-error', Boolean(error));
+    if (errorEl) errorEl.textContent = error;
+    return !error;
+  }
+
+  document.querySelectorAll('[data-demo-form]').forEach((form) => {
+    const inputs = form.querySelectorAll('input, select, textarea');
+    const successBox = document.querySelector(form.getAttribute('data-success-target'));
+
+    inputs.forEach((input) => {
+      input.addEventListener('blur', () => validateField(input));
+      input.addEventListener('input', () => {
+        if (input.closest('.form-group')?.classList.contains('has-error')) {
+          validateField(input);
+        }
+      });
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let isValid = true;
+      inputs.forEach((input) => {
+        if (!validateField(input)) isValid = false;
+      });
+
+      if (!isValid) {
+        const firstInvalid = form.querySelector('.has-error input, .has-error select, .has-error textarea');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      if (successBox) {
+        successBox.classList.add('visible');
+        successBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+      form.reset();
+      inputs.forEach((i) => i.closest('.form-group')?.classList.remove('has-error'));
+    });
+  });
+})();
+
+
+(function() {
+  const views = document.querySelectorAll('.spa-view');
+  const navLinks = document.querySelectorAll('[data-route]');
+  function showRoute(slug) {
+    const valid = Array.from(views).some(v => v.getAttribute('data-view') === slug);
+    const target = valid ? slug : 'home';
+    views.forEach(v => {
+      v.style.display = v.getAttribute('data-view') === target ? 'block' : 'none';
+    });
+    navLinks.forEach(a => {
+      if (a.closest('.nav-links') || a.closest('.mobile-nav-list')) {
+        a.classList.toggle('active', a.getAttribute('data-route') === target);
+      }
+    });
+    const drawer = document.querySelector('[data-mobile-drawer]');
+    if (drawer && drawer.classList.contains('open')) {
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('is-visible'));
+  }
+  window.addEventListener('hashchange', () => {
+    showRoute((location.hash || '#home').replace('#', ''));
+  });
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[data-route]');
+    if (link) {
+      e.preventDefault();
+      const r = link.getAttribute('data-route');
+      if (location.hash !== '#' + r) {
+        location.hash = '#' + r;
+      } else {
+        showRoute(r);
+      }
+    }
+  });
+  showRoute((location.hash || '#home').replace('#', ''));
+})();
+
+</script>
+</body>
+</html>
