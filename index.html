@@ -25,6 +25,27 @@
     .contact{padding:88px 0 96px}.contact-panel{border-radius:20px;background:#252621;color:#fff;padding:54px;position:relative;overflow:hidden}.contact-panel:after{content:"";position:absolute;width:360px;height:360px;border-radius:50%;border:1px solid rgba(255,255,255,.1);right:-85px;top:-120px;box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 70px rgba(255,255,255,.02)}.contact-content{position:relative;z-index:1;max-width:650px}.contact .eyebrow{color:#e7a58f}.contact .eyebrow:before{background:#e7a58f}.contact h2{font:600 clamp(38px,5vw,58px)/1.08 var(--display);letter-spacing:-.065em;margin:15px 0}.contact h2 em{font:500 1em var(--serif);color:#e7a58f}.contact p{color:#c7c5bd;font-size:14px;max-width:470px;margin-bottom:26px}.contact-actions{display:flex;gap:12px;flex-wrap:wrap}.contact .btn-primary{background:#e17b59;color:#211f1c}.contact .btn-primary:hover{background:#f09270}.contact .btn-secondary{border-color:#55564f;color:#fff;background:transparent}.contact .btn-secondary:hover{background:#383a33}
     footer{border-top:1px solid var(--line);padding:22px 0 28px}.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px;color:#8a857b;font-size:11px}.footer-links{display:flex;gap:18px}.footer-links a:hover{color:var(--accent)}
     .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}.reveal.visible{opacity:1;transform:none}
+
+    .starter-price{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:28px 30px;background:#fffefa;border:1px solid var(--line);border-radius:16px;margin:0 0 18px}
+    .price-kicker{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark)}
+    .price-amount{font:800 clamp(34px,5vw,48px)/1 var(--display);letter-spacing:-.07em;margin:8px 0}
+    .price-amount small{font:500 13px var(--sans);letter-spacing:0;color:#77736b}
+    .price-note{font-size:12px;color:#77736b;max-width:620px;margin:0}
+    .included-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+    .included{padding:17px;border:1px solid var(--line);border-radius:12px;background:#f8f5ef}
+    .included strong{display:block;font:700 13px var(--display);margin-bottom:6px}
+    .included p{font-size:11px;color:#77736b;margin:0;line-height:1.65}
+    .usecase-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+    .usecase{padding:19px;border:1px solid var(--line);border-radius:13px;background:rgba(255,254,250,.58)}
+    .usecase-icon{font-size:20px;color:var(--accent);margin-bottom:9px}
+    .usecase h3{font:700 15px var(--display);margin:0 0 5px}
+    .usecase p{font-size:11px;color:#77736b;margin:0}
+    .contact-details{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .contact-detail{font-size:12px;color:#f3d6ca;border:1px solid #55564f;border-radius:999px;padding:9px 13px}
+    .contact-detail:hover{background:#383a33;color:#fff}
+    .fine-print{font-size:11px;color:#89847a;margin-top:14px}
+    @media(max-width:680px){.starter-price{grid-template-columns:1fr;gap:14px;padding:23px}.included-grid,.usecase-grid{grid-template-columns:1fr}.contact-details{flex-direction:column;align-items:flex-start}}
+
     @media(max-width:900px){.hero-grid{gap:25px}.visual{min-height:360px}.visual-orbit{width:310px;height:310px}.services-grid{grid-template-columns:repeat(2,1fr)}.process-grid{gap:35px}.about-grid{gap:35px}}
     @media(max-width:680px){.wrap{width:min(100% - 34px,540px)}.nav{height:66px}.navlinks{display:none;position:absolute;top:66px;left:0;right:0;background:var(--paper);padding:18px 24px 22px;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:16px}.navlinks.open{display:flex}.navlinks a{padding:4px 0}.nav-cta{display:none}.menu-btn{display:block}.hero{padding:58px 0 48px}.hero-grid{grid-template-columns:1fr;gap:10px}.hero h1{font-size:clamp(45px,13vw,64px)}.hero-copy{font-size:15px}.visual{min-height:330px;margin:0 -5px}.visual-orbit{width:290px;height:290px}.browser{width:min(390px,92%)}.tag-one{right:0;top:20px}.tag-two{left:0;bottom:10px}.trust-inner{align-items:flex-start;flex-direction:column}.trust-items{gap:12px 20px}section{padding:66px 0}.section-head{display:block}.section-intro{margin-top:15px}.project-grid{grid-template-columns:1fr;gap:16px}.project-preview{height:205px}.services-grid{grid-template-columns:1fr 1fr;gap:10px}.service{padding:17px 14px;min-height:195px}.process-grid,.about-grid{grid-template-columns:1fr;gap:28px}.about-card{min-height:240px}.quote-panel{align-items:flex-start;flex-direction:column;padding:24px}.contact{padding:65px 0}.contact-panel{padding:34px 24px}.footer-inner{align-items:flex-start;flex-direction:column}.footer-links{flex-wrap:wrap}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -90,6 +111,12 @@
           <article class="service reveal"><div class="service-icon">↗</div><h3>Landing pages</h3><p>Focused pages for a service, event, campaign or new idea—with one clear next step.</p></article>
           <article class="service reveal"><div class="service-icon">✳</div><h3>Website refresh</h3><p>Improve layout, mobile usability, navigation and the way important information is presented.</p></article>
         </div>
+        <div class="section-head reveal" style="margin:38px 0 18px"><div><span class="eyebrow">More than school websites</span><h2>Built around what <em>your customers need.</em></h2></div><p class="section-intro">Different businesses need different things. Here are examples of the kinds of focused pages I can create—not claimed client projects.</p></div>
+        <div class="usecase-grid">
+          <article class="usecase reveal"><div class="usecase-icon">☕</div><h3>Cafés & restaurants</h3><p>Menu, opening hours, location, photo highlights and an easy call or WhatsApp action.</p></article>
+          <article class="usecase reveal"><div class="usecase-icon">✦</div><h3>Gyms & fitness studios</h3><p>Programs, membership information, schedules, facilities and enquiry links.</p></article>
+          <article class="usecase reveal"><div class="usecase-icon">✿</div><h3>Salons & local services</h3><p>Services, starting rates, work gallery, business hours and booking enquiries.</p></article>
+        </div>
       </div>
     </section>
     <section class="process" id="process">
@@ -109,19 +136,29 @@
         <div class="about-copy reveal"><span class="eyebrow">A little about me</span><h2>Thoughtful work, with a <em>human touch.</em></h2><p>I'm Tanmay, a young web creator who enjoys turning ideas into useful digital experiences. I care about the small things that make a website feel right: clear words, considered layouts, easy navigation and a smooth experience on phones.</p><p>I’m always learning, building and improving. If you have an idea for a website, I’d be happy to hear what you’re working on and see whether I can help.</p><div class="about-points"><span>Mobile-first thinking</span><span>Clear communication</span><span>Careful details</span><span>Always improving</span></div></div>
       </div>
     </section>
-    <section class="pricing">
+    <section class="pricing" id="pricing">
       <div class="wrap">
-        <div class="section-head reveal"><div><span class="eyebrow">Straightforward pricing</span><h2>A clear quote, before <em>we begin.</em></h2></div><p class="section-intro">Every website has a different scope. Rather than show a one-size-fits-all price, I’ll first understand what you need and share a clear quote.</p></div>
-        <div class="quote-panel reveal"><div><h3>Have a project in mind?</h3><p>Tell me the type of website, the pages you need and any features you have in mind. I’ll help you work out a practical scope and estimate.</p></div><a class="btn btn-primary" href="#contact">Request a quote <span>↗</span></a></div>
+        <div class="section-head reveal"><div><span class="eyebrow">Simple starting point</span><h2>Start small. Build <em>what you need.</em></h2></div><p class="section-intro">A clear starting price helps you plan. The final quote depends on the work your website actually needs.</p></div>
+        <div class="starter-price reveal">
+          <div><span class="price-kicker">Starter one-page website</span><div class="price-amount">From ₹1,000</div><p class="price-note">For a simple, mobile-friendly landing page or business profile. The final price will increase based on the quality and level of finish requested, number of sections/pages, features, complexity, and the amount of work and time required. You’ll receive the agreed quote before work begins.</p></div>
+          <a class="btn btn-primary" href="#contact">Ask about a starter page ↗</a>
+        </div>
+        <div class="included-grid">
+          <article class="included"><strong>What the starter can include</strong><p>One responsive page, key business information, service details, and a clear contact or enquiry action.</p></article>
+          <article class="included"><strong>Feedback & revisions</strong><p>Two reasonable revision rounds within the agreed scope. New sections or features may change the quote.</p></article>
+          <article class="included"><strong>What you provide</strong><p>Your business name, logo if available, text, photos, contact details and any required links.</p></article>
+        </div>
+        <p class="fine-print">Domain name and hosting are separate third-party costs unless specifically included in your written quote. A simple one-page project may take around 5–7 working days after content and scope are confirmed; larger websites take longer. Timelines are estimates and will be agreed before starting.</p>
+        <div class="quote-panel reveal" style="margin-top:25px"><div><h3>Need something more advanced?</h3><p>Multi-page websites, booking or enquiry flows, custom sections, content setup and website refreshes are quoted individually. I’ll explain what’s included, the timeline and any extra costs before work begins.</p></div><a class="btn btn-primary" href="#contact">Request a clear quote <span>↗</span></a></div>
       </div>
     </section>
     <section class="contact" id="contact">
       <div class="wrap">
-        <div class="contact-panel reveal"><div class="contact-content"><span class="eyebrow">Have something in mind?</span><h2>Let's make your idea <em>feel at home online.</em></h2><p>Whether you need a school website, a business page or a fresh start for an existing site, tell me a little about it. We can take it from there.</p><div class="contact-actions"><a class="btn btn-primary" href="https://www.linkedin.com/in/tanmay-debnath-474a2b456" target="_blank" rel="noopener">Message me on LinkedIn ↗</a><a class="btn btn-secondary" href="https://github.com/tanmaydebnathyt-dotcom" target="_blank" rel="noopener">Explore my GitHub</a></div></div></div>
+        <div class="contact-panel reveal"><div class="contact-content"><span class="eyebrow">Have something in mind?</span><h2>Let's make your idea <em>feel at home online.</em></h2><p>Whether you need a school website, a business page or a fresh start for an existing site, tell me a little about it. We can take it from there.</p><div class="contact-actions"><a class="btn btn-primary" href="mailto:tanmaydebnathyt@gmail.com?subject=Website%20enquiry">Email me ↗</a><a class="btn btn-secondary" href="https://wa.me/919101633590?text=Hi%20Tanmay%2C%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Chat on WhatsApp ↗</a></div><div class="contact-details"><a class="contact-detail" href="mailto:tanmaydebnathyt@gmail.com">tanmaydebnathyt@gmail.com</a><a class="contact-detail" href="https://www.linkedin.com/in/tanmay-debnath-474a2b456" target="_blank" rel="noopener">LinkedIn profile ↗</a><a class="contact-detail" href="https://wa.me/919101633590" target="_blank" rel="noopener">WhatsApp: +91 91016 33590</a></div><p class="fine-print" style="color:#aaa79f">Share a short description of your project, what kind of website you need and your preferred timeline. I’ll reply with the next steps.</p></div></div>
       </div>
     </section>
   </main>
-  <footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> TANMAY. Made with care.</span><div class="footer-links"><a href="#home">Back to top ↑</a><a href="https://github.com/tanmaydebnathyt-dotcom" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/tanmay-debnath-474a2b456" target="_blank" rel="noopener">LinkedIn</a></div></div></footer>
+  <footer><div class="wrap footer-inner"><span>© <span id="year">2026</span> TANMAY. Made with care.</span><div class="footer-links"><a href="#home">Back to top ↑</a><a href="mailto:tanmaydebnathyt@gmail.com">Email</a><a href="https://wa.me/919101633590" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/tanmay-debnath-474a2b456" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/tanmaydebnathyt-dotcom" target="_blank" rel="noopener">GitHub</a></div></div></footer>
   <script>
     const menuBtn=document.getElementById('menuBtn');
     const navlinks=document.getElementById('navlinks');
