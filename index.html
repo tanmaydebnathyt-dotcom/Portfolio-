@@ -44,6 +44,16 @@
     .contact-detail{font-size:12px;color:#f3d6ca;border:1px solid #55564f;border-radius:999px;padding:9px 13px}
     .contact-detail:hover{background:#383a33;color:#fff}
     .fine-print{font-size:11px;color:#89847a;margin-top:14px}
+
+    .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px;max-width:620px}
+    .contact-form label{display:grid;gap:6px;color:#e5e1d8;font-size:11px;font-weight:700}
+    .contact-form input,.contact-form textarea,.contact-form select{width:100%;border:1px solid #55564f;border-radius:9px;background:#30312b;color:#fff;padding:12px;font:13px var(--sans)}
+    .contact-form textarea{min-height:95px;resize:vertical;grid-column:1/-1}
+    .contact-form .wide{grid-column:1/-1}
+    .contact-form select option{background:#30312b;color:#fff}
+    .contact-form .form-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;grid-column:1/-1}
+    .contact-form .form-note{font-size:10px;color:#aaa79f;margin:0}
+    @media(max-width:680px){.contact-form{grid-template-columns:1fr}.contact-form textarea,.contact-form .wide,.contact-form .form-actions{grid-column:1}}
     @media(max-width:680px){.starter-price{grid-template-columns:1fr;gap:14px;padding:23px}.included-grid,.usecase-grid{grid-template-columns:1fr}.contact-details{flex-direction:column;align-items:flex-start}}
 
     @media(max-width:900px){.hero-grid{gap:25px}.visual{min-height:360px}.visual-orbit{width:310px;height:310px}.services-grid{grid-template-columns:repeat(2,1fr)}.process-grid{gap:35px}.about-grid{gap:35px}}
@@ -154,7 +164,18 @@
     </section>
     <section class="contact" id="contact">
       <div class="wrap">
-        <div class="contact-panel reveal"><div class="contact-content"><span class="eyebrow">Have something in mind?</span><h2>Let's make your idea <em>feel at home online.</em></h2><p>Whether you need a school website, a business page or a fresh start for an existing site, tell me a little about it. We can take it from there.</p><div class="contact-actions"><a class="btn btn-primary" href="mailto:tanmaydebnathyt@gmail.com?subject=Website%20enquiry">Email me ↗</a><a class="btn btn-secondary" href="https://wa.me/919101633590?text=Hi%20Tanmay%2C%20I%27m%20interested%20in%20a%20website." target="_blank" rel="noopener">Chat on WhatsApp ↗</a></div><div class="contact-details"><a class="contact-detail" href="mailto:tanmaydebnathyt@gmail.com">tanmaydebnathyt@gmail.com</a><a class="contact-detail" href="https://www.linkedin.com/in/tanmay-debnath-474a2b456" target="_blank" rel="noopener">LinkedIn profile ↗</a><a class="contact-detail" href="https://wa.me/919101633590" target="_blank" rel="noopener">WhatsApp: +91 91016 33590</a></div><p class="fine-print" style="color:#aaa79f">Share a short description of your project, what kind of website you need and your preferred timeline. I’ll reply with the next steps.</p></div></div>
+        <div class="contact-panel reveal"><div class="contact-content"><span class="eyebrow">Have something in mind?</span><h2>Let's make your idea <em>feel at home online.</em></h2><p>Whether you need a school website, a business page or a fresh start for an existing site, tell me a little about it. We can take it from there.</p><div class="contact-actions"><a class="btn btn-primary" href="mailto:tanmaydebnathyt@gmail.com?subject=Website%20enquiry">Email me — primary contact ↗</a><a class="btn btn-secondary" href="https://www.linkedin.com/in/tanmay-debnath-474a2b456" target="_blank" rel="noopener">View LinkedIn profile ↗</a></div>
+          <form class="contact-form" id="contactForm">
+            <label>Your name<input name="name" autocomplete="name" required placeholder="Your name"></label>
+            <label>Your email<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+            <label class="wide">What do you need?<textarea name="project" required placeholder="Tell me briefly about your website or project."></textarea></label>
+            <label class="wide">Preferred reply method
+              <select name="method" id="replyMethod"><option value="email" selected>Email (recommended)</option><option value="whatsapp">WhatsApp (parent-managed; a parent may see the message)</option></select>
+            </label>
+            <div class="form-actions"><button class="btn btn-primary" type="submit">Send enquiry ↗</button><p class="form-note">WhatsApp is only opened if you choose it above. Email stays the default.</p></div>
+          </form>
+          <div class="contact-details"><a class="contact-detail" href="mailto:tanmaydebnathyt@gmail.com">tanmaydebnathyt@gmail.com</a><a class="contact-detail" href="https://www.linkedin.com/in/tanmay-debnath-474a2b456" target="_blank" rel="noopener">LinkedIn profile ↗</a></div>
+          <p class="fine-print" style="color:#aaa79f">For safety and clear communication, project enquiries and any agreements or payments should be handled with a parent or guardian involved. WhatsApp is optional and parent-managed.</p></div></div>
       </div>
     </section>
   </main>
@@ -165,6 +186,21 @@
     menuBtn.addEventListener('click',()=>{const open=navlinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.setAttribute('aria-label',open?'Close navigation':'Open navigation');menuBtn.textContent=open?'×':'☰';});
     navlinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navlinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open navigation');menuBtn.textContent='☰';}));
     document.getElementById('year').textContent=new Date().getFullYear();
+    const contactForm=document.getElementById('contactForm');
+    contactForm.addEventListener('submit',event=>{
+      event.preventDefault();
+      const data=new FormData(contactForm);
+      const name=String(data.get('name')||'').trim();
+      const email=String(data.get('email')||'').trim();
+      const project=String(data.get('project')||'').trim();
+      const body='Name: '+name+'%0D%0AEmail: '+email+'%0D%0AProject: '+project;
+      if(data.get('method')==='whatsapp'){
+        const message=encodeURIComponent('Hi, I have a website enquiry.%0AName: '+name+'%0AEmail: '+email+'%0AProject: '+project);
+        window.open('https://wa.me/919101633590?text='+message,'_blank','noopener');
+      }else{
+        window.location.href='mailto:tanmaydebnathyt@gmail.com?subject=Website%20enquiry&body='+body;
+      }
+    });
     if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'));}
   </script>
 </body>
