@@ -1,0 +1,1886 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRONCORE FITNESS — Built Through Discipline.</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0A0A0B',
+            charcoal: '#121214',
+            surface: '#18181B',
+            borderdark: '#27272B',
+            bone: '#F3F1EC',
+            boneMuted: '#E5E1D8',
+            ink: '#111113',
+            orange: {
+              accent: '#FF5500',
+              hover: '#FF6A1F',
+              dim: 'rgba(255, 85, 0, 0.14)',
+            }
+          },
+          fontFamily: {
+            display: ['"Barlow Condensed"', 'Impact', 'sans-serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-obsidian: #0A0A0B;
+      --bg-charcoal: #121214;
+      --accent: #FF5500;
+      --bone: #F3F1EC;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: var(--bone);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural grid texture for dark surfaces */
+    .grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(243, 241, 236, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(243, 241, 236, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .grid-bg-light {
+      background-image:
+        linear-gradient(to right, rgba(17, 17, 19, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 17, 19, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom button clip */
+    .btn-primary {
+      background-color: #FF5500;
+      color: #0A0A0B;
+      transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.25s ease;
+    }
+    .btn-primary:hover {
+      background-color: #FF6A1F;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px -8px rgba(255, 85, 0, 0.55);
+    }
+
+    .btn-outline-light {
+      border: 1px solid rgba(243, 241, 236, 0.3);
+      color: #F3F1EC;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+    .btn-outline-light:hover {
+      border-color: #FF5500;
+      color: #FF5500;
+      background-color: rgba(255, 85, 0, 0.06);
+    }
+
+    /* Active navbar link underline */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background-color: #FF5500;
+      transition: width 0.25s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+    .nav-link.active {
+      color: #F3F1EC;
+    }
+
+    /* Smooth image zoom */
+    .img-zoom-wrap img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .img-zoom-wrap:hover img {
+      transform: scale(1.05);
+    }
+
+    /* Custom form inputs */
+    .ic-input {
+      background-color: #0F0F12;
+      border: 1px solid #2C2C32;
+      color: #F3F1EC;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ic-input:focus {
+      outline: none;
+      border-color: #FF5500;
+      box-shadow: 0 0 0 3px rgba(255, 85, 0, 0.14);
+    }
+    .ic-input.error {
+      border-color: #EF4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+    }
+
+    /* Marquee ribbon */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Hide scrollbar on filter strips */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Modal backdrop */
+    .modal-open {
+      overflow: hidden;
+    }
+
+    /* Subtle orange glow divider */
+    .orange-rule {
+      width: 44px;
+      height: 3px;
+      background: #FF5500;
+    }
+
+    /* Selection tint */
+    ::selection {
+      background-color: #FF5500;
+      color: #0A0A0B;
+    }
+
+    /* Architectural city block graphic for location card */
+    .location-grid-art {
+      background:
+        linear-gradient(115deg, rgba(255,85,0,0.08) 0%, transparent 45%),
+        repeating-linear-gradient(0deg, transparent, transparent 29px, rgba(243,241,236,0.06) 30px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(243,241,236,0.06) 40px),
+        #0E0E10;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-bone antialiased">
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header id="site-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 border-b border-transparent bg-obsidian/70 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 h-20 flex items-center justify-between gap-4">
+      <!-- Original Brand Mark + Wordmark -->
+      <a href="#hero" class="flex items-center gap-3 shrink-0 group focus:outline-none">
+        <svg class="w-9 h-9 shrink-0" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#121214" stroke="#F3F1EC" stroke-width="2" />
+          <polygon points="20,7 31,13.5 31,26.5 20,33 9,26.5 9,13.5" fill="none" stroke="#2D2D33" stroke-width="1.2" />
+          <rect x="13" y="13" width="4" height="14" fill="#F3F1EC" />
+          <rect x="23" y="13" width="4" height="14" fill="#F3F1EC" />
+          <rect x="11" y="18.2" width="18" height="3.6" fill="#FF5500" />
+        </svg>
+        <div class="flex flex-col leading-none">
+          <span class="font-display text-2xl font-black tracking-[0.06em] text-bone uppercase">IRON<span class="text-orange-accent">CORE</span></span>
+          <span class="font-mono text-[9px] tracking-[0.34em] text-zinc-400 uppercase mt-0.5">FITNESS</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-medium tracking-[0.14em] uppercase text-zinc-300" aria-label="Primary">
+        <a href="#about" class="nav-link transition-colors hover:text-bone">About</a>
+        <a href="#programs" class="nav-link transition-colors hover:text-bone">Programs</a>
+        <a href="#plans" class="nav-link transition-colors hover:text-bone">Plans</a>
+        <a href="#trainers" class="nav-link transition-colors hover:text-bone">Trainers</a>
+        <a href="#facilities" class="nav-link transition-colors hover:text-bone">Facilities</a>
+        <a href="#community" class="nav-link transition-colors hover:text-bone">Community</a>
+        <a href="#contact" class="nav-link transition-colors hover:text-bone">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#enquiry" class="hidden sm:inline-flex items-center gap-2 btn-primary px-5 py-2.5 text-xs font-bold uppercase tracking-[0.14em] rounded-sm whitespace-nowrap">
+          Join Now
+          <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+        </a>
+        <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm border border-zinc-700 text-bone hover:border-orange-accent hover:text-orange-accent transition-colors" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-drawer" class="lg:hidden hidden bg-charcoal border-t border-borderdark">
+      <nav class="px-6 py-6 flex flex-col gap-4 text-sm font-semibold uppercase tracking-[0.14em] text-zinc-200" aria-label="Mobile">
+        <a href="#about" class="mobile-nav-link py-2 border-b border-zinc-800 hover:text-orange-accent">About</a>
+        <a href="#programs" class="mobile-nav-link py-2 border-b border-zinc-800 hover:text-orange-accent">Programs</a>
+        <a href="#plans" class="mobile-nav-link py-2 border-b border-zinc-800 hover:text-orange-accent">Membership Plans</a>
+        <a href="#trainers" class="mobile-nav-link py-2 border-b border-zinc-800 hover:text-orange-accent">Trainers</a>
+        <a href="#facilities" class="mobile-nav-link py-2 border-b border-zinc-800 hover:text-orange-accent">Facilities</a>
+        <a href="#community" class="mobile-nav-link py-2 border-b border-zinc-800 hover:text-orange-accent">Community</a>
+        <a href="#testimonials" class="mobile-nav-link py-2 border-b border-zinc-800 hover:text-orange-accent">Testimonials</a>
+        <a href="#contact" class="mobile-nav-link py-2 border-b border-zinc-800 hover:text-orange-accent">Location & Contact</a>
+        <a href="#enquiry" class="mobile-nav-link mt-2 btn-primary text-center py-3.5 rounded-sm font-bold text-xs tracking-[0.16em]">Claim Your Membership</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== 1. HERO ===================== -->
+    <section id="hero" class="relative min-h-[96vh] flex flex-col justify-end pt-28 pb-12 sm:pb-16 overflow-hidden">
+      <!-- Background Image -->
+      <div class="absolute inset-0 z-0">
+        <img
+          src="assets/ironcore-asset-1.jpg"
+          alt="IronCore Fitness strength floor with matte black power racks and electric orange architectural lighting"
+          class="w-full h-full object-cover object-center"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/70 to-obsidian/45"></div>
+        <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/45 to-transparent"></div>
+      </div>
+
+      <!-- Subtle side index -->
+      <div class="hidden xl:flex flex-col items-center gap-4 absolute right-8 top-1/2 -translate-y-1/2 z-10 text-[10px] font-mono tracking-[0.28em] text-zinc-400">
+        <span class="rotate-90 origin-center whitespace-nowrap mb-8">26.1542° N · 91.7745° E</span>
+        <span class="w-px h-16 bg-zinc-700"></span>
+        <span class="w-1.5 h-1.5 rounded-full bg-orange-accent"></span>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 w-full">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-sm bg-obsidian/80 border border-zinc-700/80 backdrop-blur-sm mb-6">
+            <span class="w-2 h-2 rounded-full bg-orange-accent animate-pulse"></span>
+            <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-200">Flagship Strength &amp; Conditioning Club</span>
+          </div>
+
+          <h1 class="font-display text-6xl sm:text-7xl md:text-8xl lg:text-[7.2rem] font-black uppercase leading-[0.88] tracking-[-0.015em] text-bone">
+            Built Through<br />
+            <span class="text-orange-accent">Discipline.</span>
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-zinc-300 leading-relaxed max-w-xl">
+            No gimmicks. No crowded machines. IronCore Fitness is an engineered training sanctuary built for serious lifters, everyday athletes, and anyone committed to measurable physical progress.
+          </p>
+
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="#enquiry" class="btn-primary inline-flex items-center gap-2.5 px-7 py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.14em] rounded-sm">
+              Start Membership Enquiry
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#programs" class="btn-outline-light inline-flex items-center gap-2.5 px-7 py-4 text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] rounded-sm">
+              Explore Programs
+            </a>
+          </div>
+        </div>
+
+        <!-- Bottom Spec Strip -->
+        <div class="mt-12 sm:mt-16 pt-6 border-t border-zinc-800/90 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
+          <div>
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-bone leading-none">14,000 <span class="text-orange-accent text-xl">SQ FT</span></p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400 mt-1.5">Engineered Floor Space</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-bone leading-none">12 <span class="text-orange-accent text-xl">STATIONS</span></p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400 mt-1.5">Competition Power Racks</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-bone leading-none">CAP <span class="text-orange-accent text-xl">350</span></p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400 mt-1.5">Active Member Limit</p>
+          </div>
+          <div>
+            <p class="font-display text-3xl sm:text-4xl font-extrabold text-bone leading-none">5 AM – 11 PM</p>
+            <p class="font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400 mt-1.5">Mon–Sat · Sun 7 AM–8 PM</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BRAND RIBBON ===================== -->
+    <div class="marquee-wrap bg-orange-accent text-obsidian border-y border-orange-600 py-3 overflow-hidden select-none" aria-hidden="true">
+      <div class="marquee-track flex items-center gap-10 font-display text-xl sm:text-2xl font-black uppercase tracking-[0.1em]">
+        <span>STRENGTH ARCHITECTURE</span><span>◆</span>
+        <span>BARBELL MASTERY</span><span>◆</span>
+        <span>CONDITIONING TURF</span><span>◆</span>
+        <span>RECOVERY PRECISION</span><span>◆</span>
+        <span>ZERO EGO FLOOR</span><span>◆</span>
+        <span>BUILT THROUGH DISCIPLINE</span><span>◆</span>
+        <span>STRENGTH ARCHITECTURE</span><span>◆</span>
+        <span>BARBELL MASTERY</span><span>◆</span>
+        <span>CONDITIONING TURF</span><span>◆</span>
+        <span>RECOVERY PRECISION</span><span>◆</span>
+        <span>ZERO EGO FLOOR</span><span>◆</span>
+        <span>BUILT THROUGH DISCIPLINE</span><span>◆</span>
+      </div>
+    </div>
+
+    <!-- ===================== 2. ABOUT THE GYM (Off-white editorial contrast) ===================== -->
+    <section id="about" class="bg-bone text-ink grid-bg-light py-20 sm:py-28">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-6 reveal">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-orange-accent">01 / About IronCore</span>
+              <span class="h-px w-10 bg-ink/25"></span>
+            </div>
+            <h2 class="font-display text-5xl sm:text-6xl font-black uppercase leading-[0.94] tracking-[-0.01em] text-ink">
+              A gym designed for people who show up.
+            </h2>
+            <p class="mt-6 text-base sm:text-lg text-zinc-700 leading-relaxed">
+              Most gyms optimize for overselling memberships and filling rooms with treadmills. We engineered IronCore from the slab up around barbell mechanics, acoustic calm, air quality, and coaching that tracks every training cycle.
+            </p>
+
+            <!-- Interactive Ethos Tabs -->
+            <div class="mt-8 border border-ink/15 bg-white/70 rounded-sm overflow-hidden">
+              <div class="grid grid-cols-3 border-b border-ink/15 text-[11px] sm:text-xs font-mono uppercase tracking-[0.1em]" role="tablist" aria-label="IronCore standards">
+                <button type="button" class="about-tab py-3.5 px-2 font-semibold bg-ink text-bone transition-colors" data-tab="floor" role="tab" aria-selected="true">01 Floor</button>
+                <button type="button" class="about-tab py-3.5 px-2 font-semibold text-zinc-600 hover:text-ink transition-colors border-x border-ink/15" data-tab="coaching" role="tab" aria-selected="false">02 Coaching</button>
+                <button type="button" class="about-tab py-3.5 px-2 font-semibold text-zinc-600 hover:text-ink transition-colors" data-tab="culture" role="tab" aria-selected="false">03 Culture</button>
+              </div>
+              <div id="about-tab-content" class="p-5 sm:p-6 min-h-[120px]">
+                <p class="font-display text-2xl font-bold uppercase text-ink">Uncrowded by Contract</p>
+                <p class="mt-2 text-sm text-zinc-700 leading-relaxed">We cap total active membership at 350 athletes so peak evening hours never turn into a wait for a squat rack or a matched pair of dumbbells. Chalk bowls, calibrated plates, and shock-absorbing oak platforms are standard at every station.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Visual -->
+          <div class="lg:col-span-6 reveal">
+            <div class="relative">
+              <div class="img-zoom-wrap overflow-hidden rounded-sm border-2 border-ink shadow-2xl">
+                <img
+                  src="assets/ironcore-asset-2.jpg"
+                  alt="IronCore Fitness dumbbell hall with knurled steel dumbbells and architectural concrete walls"
+                  class="w-full h-auto aspect-[16/10] object-cover"
+                />
+              </div>
+              <!-- Architectural Accent Block -->
+              <div class="mt-5 grid grid-cols-3 gap-3 sm:gap-4">
+                <div class="bg-ink text-bone p-4 rounded-sm">
+                  <p class="font-display text-2xl sm:text-3xl font-extrabold text-orange-accent leading-none">5–50 KG</p>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400 mt-1.5">Knurled Dumbbells</p>
+                </div>
+                <div class="bg-ink text-bone p-4 rounded-sm">
+                  <p class="font-display text-2xl sm:text-3xl font-extrabold text-bone leading-none">HEPA</p>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400 mt-1.5">Air Filtration</p>
+                </div>
+                <div class="bg-ink text-bone p-4 rounded-sm">
+                  <p class="font-display text-2xl sm:text-3xl font-extrabold text-bone leading-none">360°</p>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-400 mt-1.5">Form Feedback</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 3. TRAINING PROGRAMS ===================== -->
+    <section id="programs" class="bg-obsidian grid-bg py-20 sm:py-28 border-t border-borderdark">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <!-- Header & Filter Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-orange-accent">02 / Training Programs</span>
+              <span class="h-px w-10 bg-zinc-700"></span>
+            </div>
+            <h2 class="font-display text-5xl sm:text-6xl font-black uppercase leading-[0.94] text-bone">
+              Structured Cycles.<br />Zero Random Workouts.
+            </h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filter training programs">
+            <button type="button" class="program-filter active px-4 py-2 text-xs font-mono uppercase tracking-[0.12em] rounded-sm bg-orange-accent text-obsidian font-semibold transition-colors" data-filter="all">All</button>
+            <button type="button" class="program-filter px-4 py-2 text-xs font-mono uppercase tracking-[0.12em] rounded-sm border border-zinc-700 text-zinc-300 hover:border-orange-accent hover:text-bone transition-colors" data-filter="strength">Strength</button>
+            <button type="button" class="program-filter px-4 py-2 text-xs font-mono uppercase tracking-[0.12em] rounded-sm border border-zinc-700 text-zinc-300 hover:border-orange-accent hover:text-bone transition-colors" data-filter="conditioning">Conditioning</button>
+            <button type="button" class="program-filter px-4 py-2 text-xs font-mono uppercase tracking-[0.12em] rounded-sm border border-zinc-700 text-zinc-300 hover:border-orange-accent hover:text-bone transition-colors" data-filter="mobility">Mobility &amp; Private</button>
+          </div>
+        </div>
+
+        <!-- Program Feature Banner -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch mb-10 reveal">
+          <div class="lg:col-span-5 img-zoom-wrap overflow-hidden rounded-sm border border-borderdark">
+            <img
+              src="assets/ironcore-asset-3.jpg"
+              alt="Chalked hands gripping a knurled steel barbell before a heavy deadlift"
+              class="w-full h-full min-h-[260px] object-cover"
+            />
+          </div>
+          <div class="lg:col-span-7 bg-charcoal border border-borderdark rounded-sm p-7 sm:p-9 flex flex-col justify-between">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                <span id="featured-program-tag" class="font-mono text-[11px] uppercase tracking-[0.16em] text-orange-accent bg-orange-dim px-3 py-1 rounded-sm">Selected Track · Strength</span>
+                <span id="featured-program-duration" class="font-mono text-xs text-zinc-400">12-Week Block · 4 Days / Week</span>
+              </div>
+              <h3 id="featured-program-title" class="font-display text-4xl sm:text-5xl font-black uppercase text-bone leading-none">Iron Foundation</h3>
+              <p id="featured-program-desc" class="mt-4 text-sm sm:text-base text-zinc-300 leading-relaxed max-w-2xl">
+                Our flagship progressive-overload track built around squat, hinge, horizontal press, vertical pull, and loaded carries. Designed for beginners building real base strength and returning lifters rebuilding clean mechanics.
+              </p>
+              <div id="featured-program-specs" class="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t border-zinc-800 pt-5">
+                <div>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Focus</p>
+                  <p class="text-sm font-semibold text-bone mt-1">Compound Strength</p>
+                </div>
+                <div>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Group Cap</p>
+                  <p class="text-sm font-semibold text-bone mt-1">Max 6 Lifters</p>
+                </div>
+                <div>
+                  <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Session Length</p>
+                  <p class="text-sm font-semibold text-bone mt-1">65 Minutes</p>
+                </div>
+              </div>
+            </div>
+            <div class="mt-7 flex flex-wrap items-center gap-4">
+              <button type="button" id="apply-featured-program-btn" class="btn-primary inline-flex items-center gap-2 px-6 py-3 text-xs font-bold uppercase tracking-[0.14em] rounded-sm">
+                Enquire for This Program
+                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+              </button>
+              <span class="font-mono text-[11px] text-zinc-400">Click any card below to preview &amp; pre-select.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Program Cards Grid -->
+        <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 reveal">
+          <!-- Populated dynamically via JS so selection/filtering stays 100% synced -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 4. MEMBERSHIP PLANS (INR) ===================== -->
+    <section id="plans" class="bg-charcoal py-20 sm:py-28 border-t border-borderdark">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-orange-accent">03 / Membership Plans</span>
+              <span class="h-px w-10 bg-zinc-700"></span>
+            </div>
+            <h2 class="font-display text-5xl sm:text-6xl font-black uppercase leading-[0.94] text-bone">
+              Transparent INR Pricing.<br />No Hidden Fees.
+            </h2>
+          </div>
+
+          <!-- Billing Cycle Toggle -->
+          <div class="inline-flex bg-obsidian p-1 rounded-sm border border-zinc-800 self-start md:self-auto" role="group" aria-label="Billing cycle">
+            <button type="button" class="billing-toggle active px-4 py-2 text-xs font-mono uppercase tracking-[0.1em] rounded-sm bg-bone text-obsidian font-semibold transition-colors" data-cycle="monthly">Monthly</button>
+            <button type="button" class="billing-toggle px-4 py-2 text-xs font-mono uppercase tracking-[0.1em] rounded-sm text-zinc-400 hover:text-bone transition-colors" data-cycle="quarterly">Quarterly <span class="text-orange-accent ml-0.5">-10%</span></button>
+            <button type="button" class="billing-toggle px-4 py-2 text-xs font-mono uppercase tracking-[0.1em] rounded-sm text-zinc-400 hover:text-bone transition-colors" data-cycle="annual">Annual <span class="text-orange-accent ml-0.5">-20%</span></button>
+          </div>
+        </div>
+
+        <!-- Pricing Cards -->
+        <div id="plans-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch reveal">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <p class="mt-7 font-mono text-xs text-zinc-500 text-center">
+          Prices shown in Indian Rupees (INR), exclusive of 18% GST. Zero joining fee on quarterly &amp; annual commitments. One-time onboarding assessment included in all plans.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== 5. TRAINERS & FICTIONAL PROFILES ===================== -->
+    <section id="trainers" class="bg-obsidian py-20 sm:py-28 border-t border-borderdark">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-orange-accent">04 / Coaching Roster</span>
+              <span class="h-px w-10 bg-zinc-700"></span>
+            </div>
+            <h2 class="font-display text-5xl sm:text-6xl font-black uppercase leading-[0.94] text-bone">
+              Coached by Specialists,<br />Not Floor Monitors.
+            </h2>
+          </div>
+          <p class="text-sm text-zinc-400 max-w-sm leading-relaxed">
+            Every coach on our roster holds formal strength credentials and actively programs for athletes and working professionals. <span class="text-zinc-500">(Fictional demo profiles.)</span>
+          </p>
+        </div>
+
+        <div id="trainers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-7 reveal">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 6. FACILITIES & EQUIPMENT ===================== -->
+    <section id="facilities" class="bg-charcoal py-20 sm:py-28 border-t border-borderdark">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-orange-accent">05 / Facilities &amp; Equipment</span>
+              <span class="h-px w-10 bg-zinc-700"></span>
+            </div>
+            <h2 class="font-display text-5xl sm:text-6xl font-black uppercase leading-[0.94] text-bone">
+              Built to Competition Spec.
+            </h2>
+          </div>
+          <p class="text-sm text-zinc-400 max-w-md leading-relaxed">
+            Four distinct acoustic zones — heavy lifting, performance turf, conditioning engines, and private recovery — so your session flows without friction.
+          </p>
+        </div>
+
+        <!-- Bento Photo Gallery -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 reveal">
+          <!-- Turf Lane -->
+          <div class="lg:col-span-6 group relative img-zoom-wrap overflow-hidden rounded-sm border border-borderdark">
+            <img
+              src="assets/ironcore-asset-4.jpg"
+              alt="Dark conditioning turf lane with prowler sled, kettlebells, and battle ropes"
+              class="w-full h-full min-h-[300px] sm:min-h-[360px] object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/20 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-orange-accent">Zone 02 · Performance Turf</span>
+              <h3 class="font-display text-3xl font-black uppercase text-bone mt-1">30-Meter Sled &amp; Carry Lane</h3>
+              <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 max-w-md">Prowler sleds, cast-iron kettlebells (8–40 kg), climbing ropes, sandbags, and acceleration timing gates.</p>
+            </div>
+          </div>
+
+          <!-- Cardio & Recovery Studio -->
+          <div class="lg:col-span-6 group relative img-zoom-wrap overflow-hidden rounded-sm border border-borderdark">
+            <img
+              src="assets/ironcore-asset-5.jpg"
+              alt="Curved treadmills and air assault bikes inside IronCore Fitness conditioning studio"
+              class="w-full h-full min-h-[300px] sm:min-h-[360px] object-cover"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/95 via-obsidian/20 to-transparent"></div>
+            <div class="absolute bottom-0 left-0 right-0 p-6">
+              <span class="font-mono text-[10px] uppercase tracking-[0.2em] text-orange-accent">Zone 03 · Conditioning Bay</span>
+              <h3 class="font-display text-3xl font-black uppercase text-bone mt-1">Non-Motorized Erg Deck</h3>
+              <p class="text-xs sm:text-sm text-zinc-300 mt-1.5 max-w-md">Curved manual treadmills, air assault bikes, rowing ergometers, and ski ergs set beside daylight glass walls.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Equipment Inventory Grid -->
+        <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+          <div class="bg-obsidian border border-borderdark p-6 rounded-sm hover:border-orange-accent/60 transition-colors">
+            <i data-lucide="dumbbell" class="w-5 h-5 text-orange-accent mb-4"></i>
+            <h4 class="font-display text-2xl font-bold uppercase text-bone">Free Weights</h4>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Stainless steel knurled dumbbells (5–50 kg), calibrated steel plates in 0.5–25 kg increments, and competition 20 kg / 15 kg barbells.</p>
+          </div>
+          <div class="bg-obsidian border border-borderdark p-6 rounded-sm hover:border-orange-accent/60 transition-colors">
+            <i data-lucide="layers" class="w-5 h-5 text-orange-accent mb-4"></i>
+            <h4 class="font-display text-2xl font-bold uppercase text-bone">Power &amp; Specialty</h4>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">12 heavy-gauge half/full racks, integrated oak deadlift platforms, safety squat bars, trap bars, Swiss bars, and belt squat station.</p>
+          </div>
+          <div class="bg-obsidian border border-borderdark p-6 rounded-sm hover:border-orange-accent/60 transition-colors">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5 text-orange-accent mb-4"></i>
+            <h4 class="font-display text-2xl font-bold uppercase text-bone">Biomechanics Line</h4>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Plate-loaded pendulum squat, chest-supported T-bar row, dual adjustable cable towers, hamstring curl/extension, and hip thrust bay.</p>
+          </div>
+          <div class="bg-obsidian border border-borderdark p-6 rounded-sm hover:border-orange-accent/60 transition-colors">
+            <i data-lucide="droplets" class="w-5 h-5 text-orange-accent mb-4"></i>
+            <h4 class="font-display text-2xl font-bold uppercase text-bone">Recovery &amp; Locker</h4>
+            <p class="text-xs text-zinc-400 mt-2 leading-relaxed">Guided mobility mats, compression recovery boots, dry cedar sauna, rainfall showers, filtered cold water, and biometric day lockers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 7. COMMUNITY & HONEST PROGRESSION ===================== -->
+    <section id="community" class="bg-obsidian grid-bg py-20 sm:py-28 border-t border-borderdark">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-orange-accent">06 / Progression &amp; Community</span>
+              <span class="h-px w-10 bg-zinc-700"></span>
+            </div>
+            <h2 class="font-display text-5xl sm:text-6xl font-black uppercase leading-[0.94] text-bone">
+              Real Consistency.<br />Zero Shortcut Claims.
+            </h2>
+          </div>
+          <p class="text-xs sm:text-sm text-zinc-400 max-w-md leading-relaxed">
+            We do not advertise crash-diet transformations or guaranteed timelines. Progress at IronCore is measured in repeatable strength, pain-free movement, and weeks spent showing up.
+          </p>
+        </div>
+
+        <!-- 3 Honest Progression Case Logs -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <article class="bg-charcoal border border-borderdark rounded-sm p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-orange-accent border border-orange-accent/40 px-2.5 py-1 rounded-sm">9 Months Logged</span>
+                <span class="font-mono text-xs text-zinc-500">4x / Week</span>
+              </div>
+              <h3 class="font-display text-3xl font-black uppercase text-bone leading-tight">First Unassisted Pull-Ups &amp; Clean Hinge</h3>
+              <p class="mt-3 text-sm text-zinc-300 leading-relaxed">
+                Started with zero barbell experience and recurring desk-related shoulder stiffness. Focused on scapular control, goblet squats, and progressive trap-bar deadlifts before graduating to full barbell work.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-zinc-800 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-bone">Illustrative Journey · Desk Professional</p>
+                <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500 mt-0.5">Program: Iron Foundation</p>
+              </div>
+              <i data-lucide="trending-up" class="w-4 h-4 text-orange-accent shrink-0"></i>
+            </div>
+          </article>
+
+          <article class="bg-charcoal border border-borderdark rounded-sm p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-orange-accent border border-orange-accent/40 px-2.5 py-1 rounded-sm">12 Months Logged</span>
+                <span class="font-mono text-xs text-zinc-500">3–4x / Week</span>
+              </div>
+              <h3 class="font-display text-3xl font-black uppercase text-bone leading-tight">Half-Marathon Prep Without Losing Muscle</h3>
+              <p class="mt-3 text-sm text-zinc-300 leading-relaxed">
+                Combined two structured heavy lower-body strength sessions per week with controlled Zone-2 aerobic work and ankle mobility drills—finishing a first local half marathon feeling resilient.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-zinc-800 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-bone">Illustrative Journey · Recreational Runner</p>
+                <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500 mt-0.5">Program: Metabolic Engine</p>
+              </div>
+              <i data-lucide="activity" class="w-4 h-4 text-orange-accent shrink-0"></i>
+            </div>
+          </article>
+
+          <article class="bg-charcoal border border-borderdark rounded-sm p-6 sm:p-7 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-5">
+                <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-orange-accent border border-orange-accent/40 px-2.5 py-1 rounded-sm">6 Months Logged</span>
+                <span class="font-mono text-xs text-zinc-500">4x / Week</span>
+              </div>
+              <h3 class="font-display text-3xl font-black uppercase text-bone leading-tight">Rebuilding Squat Confidence Post-Layoff</h3>
+              <p class="mt-3 text-sm text-zinc-300 leading-relaxed">
+                Returned after a 3-year break from lifting. Replaced ego-lifting with strict tempo squats, video feedback, and conservative 2.5 kg weekly jumps across two full training blocks.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-zinc-800 flex items-center justify-between">
+              <div>
+                <p class="text-xs font-semibold text-bone">Illustrative Journey · Returning Lifter</p>
+                <p class="font-mono text-[10px] uppercase tracking-[0.12em] text-zinc-500 mt-0.5">Program: Barbell Architecture</p>
+              </div>
+              <i data-lucide="shield-check" class="w-4 h-4 text-orange-accent shrink-0"></i>
+            </div>
+          </article>
+        </div>
+
+        <!-- Community Events Bar -->
+        <div class="mt-8 bg-surface border border-borderdark rounded-sm p-6 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 reveal">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded-sm bg-orange-dim border border-orange-accent/40 flex items-center justify-center shrink-0">
+              <i data-lucide="users" class="w-5 h-5 text-orange-accent"></i>
+            </div>
+            <div>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold uppercase text-bone">Sunday Community Barbell Club</h3>
+              <p class="text-sm text-zinc-400 mt-1">Open partner deadlift clinics, mobility roundtables, and cold-brew mornings every Sunday at 8:00 AM. Free for active members.</p>
+            </div>
+          </div>
+          <a href="#enquiry" class="btn-outline-light shrink-0 px-5 py-3 text-xs font-mono uppercase tracking-[0.14em] rounded-sm whitespace-nowrap">Book a Trial Visit</a>
+        </div>
+
+        <p class="mt-4 font-mono text-[11px] text-zinc-500">
+          Note: Member journeys above are illustrative demo examples. Individual outcomes depend on training consistency, nutrition, sleep, genetics, and starting point.
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== 8. TESTIMONIALS (FICTIONAL DEMO) ===================== -->
+    <section id="testimonials" class="bg-bone text-ink py-20 sm:py-24 border-t border-ink/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-orange-accent">07 / Member Voices</span>
+              <span class="h-px w-10 bg-ink/25"></span>
+            </div>
+            <h2 class="font-display text-5xl sm:text-6xl font-black uppercase leading-[0.94] text-ink">
+              What Members Say.
+            </h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="test-prev" class="w-10 h-10 rounded-sm border border-ink/25 flex items-center justify-center hover:bg-ink hover:text-bone transition-colors" aria-label="Previous testimonial">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button type="button" id="test-next" class="w-10 h-10 rounded-sm border border-ink/25 flex items-center justify-center hover:bg-ink hover:text-bone transition-colors" aria-label="Next testimonial">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+          <!-- Populated via JS -->
+        </div>
+
+        <p class="mt-6 font-mono text-[11px] text-zinc-600">Demo testimonials written for showcase purposes.</p>
+      </div>
+    </section>
+
+    <!-- ===================== 9. LOCATION, HOURS, CONTACT & ENQUIRY FORM ===================== -->
+    <section id="contact" class="bg-obsidian py-20 sm:py-28 border-t border-borderdark">
+      <div id="enquiry" class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10 scroll-mt-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+
+          <!-- Left: Location, Hours & Contact -->
+          <div class="lg:col-span-5 reveal">
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-orange-accent">08 / Location &amp; Contact</span>
+              <span class="h-px w-10 bg-zinc-700"></span>
+            </div>
+            <h2 class="font-display text-5xl sm:text-6xl font-black uppercase leading-[0.94] text-bone">
+              Step Inside<br />The Floor.
+            </h2>
+            <p class="mt-4 text-sm sm:text-base text-zinc-400 leading-relaxed">
+              Schedule a guided 20-minute facility walkthrough, meet a coach, and test the floor before you commit.
+            </p>
+
+            <!-- Live Status + Stylized Location Card -->
+            <div class="mt-8 location-grid-art border border-borderdark rounded-sm p-6 relative overflow-hidden">
+              <div class="flex items-center justify-between gap-3 mb-5">
+                <span class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-bone">
+                  <span id="live-status-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                  <span id="live-status-text">Checking Hours...</span>
+                </span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Demo Address</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-9 h-9 rounded-sm bg-orange-accent text-obsidian flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="map-pin" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <p class="font-display text-2xl font-bold uppercase text-bone">IronCore Flagship</p>
+                  <p class="text-sm text-zinc-300 mt-1 leading-relaxed">
+                    Level 2, 42B GS Road, Christian Basti<br />
+                    Guwahati, Assam 781005, India
+                  </p>
+                  <p class="font-mono text-[11px] text-zinc-500 mt-2">Dedicated basement parking · Elevator access</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hours Table -->
+            <div class="mt-6 bg-charcoal border border-borderdark rounded-sm p-6">
+              <div class="flex items-center gap-2 mb-4">
+                <i data-lucide="clock" class="w-4 h-4 text-orange-accent"></i>
+                <h3 class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-bone">Opening Hours</h3>
+              </div>
+              <dl class="space-y-3 text-sm">
+                <div class="flex justify-between border-b border-zinc-800 pb-2.5">
+                  <dt class="text-zinc-400">Monday – Friday</dt>
+                  <dd class="font-mono text-bone">05:00 AM – 11:00 PM</dd>
+                </div>
+                <div class="flex justify-between border-b border-zinc-800 pb-2.5">
+                  <dt class="text-zinc-400">Saturday</dt>
+                  <dd class="font-mono text-bone">06:00 AM – 10:00 PM</dd>
+                </div>
+                <div class="flex justify-between">
+                  <dt class="text-zinc-400">Sunday &amp; Holidays</dt>
+                  <dd class="font-mono text-bone">07:00 AM – 08:00 PM</dd>
+                </div>
+              </dl>
+            </div>
+
+            <!-- Direct Contact -->
+            <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <a href="tel:+919800001240" class="flex items-center gap-3 bg-charcoal border border-borderdark rounded-sm p-4 hover:border-orange-accent transition-colors">
+                <i data-lucide="phone" class="w-4 h-4 text-orange-accent shrink-0"></i>
+                <div class="min-w-0">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Front Desk</p>
+                  <p class="text-xs sm:text-sm font-medium text-bone truncate">+91 98000 01240</p>
+                </div>
+              </a>
+              <a href="mailto:hello@ironcorefitness.in" class="flex items-center gap-3 bg-charcoal border border-borderdark rounded-sm p-4 hover:border-orange-accent transition-colors">
+                <i data-lucide="mail" class="w-4 h-4 text-orange-accent shrink-0"></i>
+                <div class="min-w-0">
+                  <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Email</p>
+                  <p class="text-xs sm:text-sm font-medium text-bone truncate">hello@ironcorefitness.in</p>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: Membership Enquiry Form -->
+          <div class="lg:col-span-7 reveal">
+            <div class="bg-charcoal border border-borderdark rounded-sm p-6 sm:p-10 relative">
+              <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-5 border-b border-zinc-800">
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-orange-accent">Membership Enquiry</span>
+                  <h3 class="font-display text-3xl sm:text-4xl font-black uppercase text-bone mt-1">Reserve Your Walkthrough</h3>
+                </div>
+                <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500 border border-zinc-700 px-2.5 py-1 rounded-sm">Response &lt; 24 hrs</span>
+              </div>
+
+              <!-- Selection Summary Banner (shows when user clicks a program/plan/trainer) -->
+              <div id="selection-banner" class="hidden mb-6 bg-orange-dim border border-orange-accent/50 rounded-sm p-4 flex items-center justify-between gap-4">
+                <div class="text-xs text-bone">
+                  <span class="font-mono uppercase tracking-[0.12em] text-orange-accent block mb-0.5">Active Pre-Selection</span>
+                  <span id="selection-banner-text" class="font-medium"></span>
+                </div>
+                <button type="button" id="clear-selection-btn" class="text-[11px] font-mono uppercase tracking-[0.12em] text-zinc-300 hover:text-bone underline shrink-0">Clear</button>
+              </div>
+
+              <form id="enquiry-form" novalidate class="space-y-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="fullName" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-300 mb-2">Full Name <span class="text-orange-accent">*</span></label>
+                    <input type="text" id="fullName" name="fullName" placeholder="e.g., Arjun Mehta" class="ic-input w-full px-4 py-3 text-sm rounded-sm" autocomplete="name" />
+                    <p id="err-fullName" class="hidden mt-1.5 text-xs text-red-400"></p>
+                  </div>
+                  <div>
+                    <label for="phone" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-300 mb-2">Phone (India) <span class="text-orange-accent">*</span></label>
+                    <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" class="ic-input w-full px-4 py-3 text-sm rounded-sm" autocomplete="tel" />
+                    <p id="err-phone" class="hidden mt-1.5 text-xs text-red-400"></p>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="email" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-300 mb-2">Email Address <span class="text-orange-accent">*</span></label>
+                  <input type="email" id="email" name="email" placeholder="you@example.com" class="ic-input w-full px-4 py-3 text-sm rounded-sm" autocomplete="email" />
+                  <p id="err-email" class="hidden mt-1.5 text-xs text-red-400"></p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="planSelect" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-300 mb-2">Membership Plan <span class="text-orange-accent">*</span></label>
+                    <select id="planSelect" name="planSelect" class="ic-input w-full px-4 py-3 text-sm rounded-sm">
+                      <option value="">Select a plan</option>
+                      <option value="Core Floor">Core Floor — from ₹3,600/mo</option>
+                      <option value="Performance">Performance — from ₹6,000/mo</option>
+                      <option value="Black Card">Black Card — from ₹11,900/mo</option>
+                    </select>
+                    <p id="err-planSelect" class="hidden mt-1.5 text-xs text-red-400"></p>
+                  </div>
+                  <div>
+                    <label for="programSelect" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-300 mb-2">Training Program <span class="text-orange-accent">*</span></label>
+                    <select id="programSelect" name="programSelect" class="ic-input w-full px-4 py-3 text-sm rounded-sm">
+                      <option value="">Select a program</option>
+                      <option value="Iron Foundation">Iron Foundation</option>
+                      <option value="Barbell Architecture">Barbell Architecture</option>
+                      <option value="Metabolic Engine">Metabolic Engine</option>
+                      <option value="Hypertrophy Lab">Hypertrophy Lab</option>
+                      <option value="Athletic Durability">Athletic Durability</option>
+                      <option value="1-on-1 Coaching">1-on-1 Coaching</option>
+                    </select>
+                    <p id="err-programSelect" class="hidden mt-1.5 text-xs text-red-400"></p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="trainerSelect" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-300 mb-2">Preferred Coach (Optional)</label>
+                    <select id="trainerSelect" name="trainerSelect" class="ic-input w-full px-4 py-3 text-sm rounded-sm">
+                      <option value="No preference">No preference — assign best fit</option>
+                      <option value="Rohan Kulkarni">Rohan Kulkarni (Strength)</option>
+                      <option value="Ananya Das">Ananya Das (Conditioning &amp; Mobility)</option>
+                      <option value="Vikramjit Baruah">Vikramjit Baruah (Powerlifting)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="timeSlot" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-300 mb-2">Preferred Training Window</label>
+                    <select id="timeSlot" name="timeSlot" class="ic-input w-full px-4 py-3 text-sm rounded-sm">
+                      <option value="Early Morning (5 AM – 8 AM)">Early Morning (5 AM – 8 AM)</option>
+                      <option value="Mid-Morning (8 AM – 12 PM)">Mid-Morning (8 AM – 12 PM)</option>
+                      <option value="Afternoon (12 PM – 5 PM)">Afternoon (12 PM – 5 PM)</option>
+                      <option value="Evening (5 PM – 10 PM)">Evening (5 PM – 10 PM)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="goals" class="block font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-300 mb-2">Training Background or Goals (Optional)</label>
+                  <textarea id="goals" name="goals" rows="3" placeholder="Tell us about your lifting experience, schedule constraints, or past injuries we should know about." class="ic-input w-full px-4 py-3 text-sm rounded-sm resize-none"></textarea>
+                </div>
+
+                <div>
+                  <label class="flex items-start gap-3 cursor-pointer select-none">
+                    <input type="checkbox" id="consent" name="consent" class="mt-1 w-4 h-4 accent-[#FF5500] shrink-0" />
+                    <span class="text-xs text-zinc-400 leading-relaxed">
+                      I agree to be contacted by IronCore Fitness regarding membership availability and facility tours. <span class="text-orange-accent">*</span>
+                    </span>
+                  </label>
+                  <p id="err-consent" class="hidden mt-1.5 text-xs text-red-400"></p>
+                </div>
+
+                <button type="submit" class="w-full btn-primary py-4 text-xs sm:text-sm font-bold uppercase tracking-[0.16em] rounded-sm inline-flex items-center justify-center gap-2">
+                  Submit Membership Enquiry
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+              </form>
+
+              <!-- Form Confirmation State (Hidden initially) -->
+              <div id="enquiry-success" class="hidden text-center py-6">
+                <div class="w-14 h-14 rounded-full bg-orange-dim border border-orange-accent flex items-center justify-center mx-auto mb-5">
+                  <i data-lucide="check" class="w-7 h-7 text-orange-accent"></i>
+                </div>
+                <span class="font-mono text-[11px] uppercase tracking-[0.2em] text-orange-accent">Demo Submission Received</span>
+                <h4 class="font-display text-4xl font-black uppercase text-bone mt-2">You're on the Roster.</h4>
+                <p id="success-message" class="mt-3 text-sm text-zinc-300 max-w-md mx-auto leading-relaxed"></p>
+                <div id="success-receipt" class="mt-6 bg-obsidian border border-zinc-800 rounded-sm p-5 text-left text-xs font-mono space-y-2 max-w-md mx-auto"></div>
+                <p class="mt-4 text-[11px] text-zinc-500">Demo mode: No external message was transmitted. This receipt validates the live front-end workflow.</p>
+                <button type="button" id="reset-form-btn" class="mt-6 btn-outline-light px-6 py-2.5 text-xs font-mono uppercase tracking-[0.14em] rounded-sm">Submit Another Enquiry</button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== 10. FOOTER ===================== -->
+  <footer class="bg-charcoal border-t border-borderdark pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-14 border-b border-zinc-800">
+        <!-- Brand Column -->
+        <div class="lg:col-span-4">
+          <a href="#hero" class="inline-flex items-center gap-3">
+            <svg class="w-9 h-9" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <polygon points="20,2 36,11 36,29 20,38 4,29 4,11" fill="#0A0A0B" stroke="#F3F1EC" stroke-width="2" />
+              <rect x="13" y="13" width="4" height="14" fill="#F3F1EC" />
+              <rect x="23" y="13" width="4" height="14" fill="#F3F1EC" />
+              <rect x="11" y="18.2" width="18" height="3.6" fill="#FF5500" />
+            </svg>
+            <div class="flex flex-col leading-none">
+              <span class="font-display text-2xl font-black tracking-[0.06em] text-bone uppercase">IRON<span class="text-orange-accent">CORE</span></span>
+              <span class="font-mono text-[9px] tracking-[0.34em] text-zinc-400 uppercase mt-0.5">FITNESS</span>
+            </div>
+          </a>
+          <p class="mt-4 text-sm text-zinc-400 leading-relaxed max-w-xs">
+            Built Through Discipline. A premium strength and conditioning club engineered for serious focus, measurable progress, and zero distractions.
+          </p>
+          <div class="mt-5 flex items-center gap-3">
+            <a href="#contact" class="w-9 h-9 rounded-sm border border-zinc-700 flex items-center justify-center text-zinc-400 hover:border-orange-accent hover:text-orange-accent transition-colors" aria-label="Instagram placeholder link">
+              <i data-lucide="instagram" class="w-4 h-4"></i>
+            </a>
+            <a href="#contact" class="w-9 h-9 rounded-sm border border-zinc-700 flex items-center justify-center text-zinc-400 hover:border-orange-accent hover:text-orange-accent transition-colors" aria-label="YouTube placeholder link">
+              <i data-lucide="youtube" class="w-4 h-4"></i>
+            </a>
+            <a href="mailto:hello@ironcorefitness.in" class="w-9 h-9 rounded-sm border border-zinc-700 flex items-center justify-center text-zinc-400 hover:border-orange-accent hover:text-orange-accent transition-colors" aria-label="Email IronCore">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="lg:col-span-2">
+          <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-sm text-zinc-300">
+            <li><a href="#about" class="hover:text-orange-accent transition-colors">About Us</a></li>
+            <li><a href="#programs" class="hover:text-orange-accent transition-colors">Programs</a></li>
+            <li><a href="#plans" class="hover:text-orange-accent transition-colors">Membership Plans</a></li>
+            <li><a href="#trainers" class="hover:text-orange-accent transition-colors">Coaching Roster</a></li>
+            <li><a href="#facilities" class="hover:text-orange-accent transition-colors">Facilities</a></li>
+          </ul>
+        </div>
+
+        <!-- Club -->
+        <div class="lg:col-span-2">
+          <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 mb-4">The Club</h4>
+          <ul class="space-y-2.5 text-sm text-zinc-300">
+            <li><a href="#community" class="hover:text-orange-accent transition-colors">Community Club</a></li>
+            <li><a href="#testimonials" class="hover:text-orange-accent transition-colors">Member Voices</a></li>
+            <li><a href="#contact" class="hover:text-orange-accent transition-colors">Location &amp; Hours</a></li>
+            <li><a href="#enquiry" class="hover:text-orange-accent transition-colors">Book Walkthrough</a></li>
+          </ul>
+        </div>
+
+        <!-- Dispatch Newsletter -->
+        <div class="lg:col-span-4">
+          <h4 class="font-mono text-[11px] uppercase tracking-[0.18em] text-zinc-500 mb-4">Monthly Training Dispatch</h4>
+          <p class="text-xs text-zinc-400 leading-relaxed mb-4">Strength notes, mobility drills, and Sunday Barbell Club schedules. One email a month, zero spam.</p>
+          <form id="newsletter-form" class="flex gap-2" novalidate>
+            <input type="email" id="newsletter-email" placeholder="you@example.com" class="ic-input flex-1 min-w-0 px-3.5 py-2.5 text-sm rounded-sm" />
+            <button type="submit" class="btn-primary px-4 py-2.5 text-xs font-bold uppercase tracking-[0.12em] rounded-sm shrink-0">Join</button>
+          </form>
+          <p id="newsletter-feedback" class="hidden mt-2 text-xs"></p>
+        </div>
+      </div>
+
+      <!-- Bottom Wordmark Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono text-zinc-500">
+        <p>© 2026 IRONCORE FITNESS. Original demo brand concept with fictional trainer profiles &amp; sample testimonials.</p>
+        <a href="#hero" class="inline-flex items-center gap-1.5 text-zinc-400 hover:text-orange-accent transition-colors uppercase tracking-[0.14em]">
+          Back to top
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================== TRAINER DOSSIER MODAL ===================== -->
+  <div id="trainer-modal" class="fixed inset-0 z-[70] hidden items-center justify-center p-4 bg-obsidian/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-trainer-name">
+    <div class="bg-charcoal border border-zinc-700 rounded-sm max-w-2xl w-full overflow-hidden shadow-2xl max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-800 shrink-0">
+        <span class="font-mono text-[11px] uppercase tracking-[0.18em] text-orange-accent">Coach Dossier · Fictional Demo Profile</span>
+        <button type="button" id="close-trainer-modal" class="w-8 h-8 rounded-sm border border-zinc-700 flex items-center justify-center text-zinc-400 hover:border-orange-accent hover:text-bone transition-colors" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="trainer-modal-body" class="p-6 overflow-y-auto">
+        <!-- Filled via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div id="toast" class="fixed bottom-5 right-5 z-[80] hidden max-w-sm bg-surface border border-orange-accent/70 text-bone px-4 py-3 rounded-sm shadow-2xl flex items-center gap-3 text-xs">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-orange-accent shrink-0"></i>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- ===================== APPLICATION SCRIPT ===================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- DATA ----------
+      const ABOUT_TABS = {
+        floor: {
+          title: 'Uncrowded by Contract',
+          body: 'We cap total active membership at 350 athletes so peak evening hours never turn into a wait for a squat rack or a matched pair of dumbbells. Chalk bowls, calibrated plates, and shock-absorbing oak platforms are standard at every station.'
+        },
+        coaching: {
+          title: 'Periodized, Never Random',
+          body: 'Every program moves through structured 4-to-12 week training blocks. Loads, tempos, and rest periods are logged systematically so progress compounds safely instead of chasing daily exhaustion.'
+        },
+        culture: {
+          title: 'Quiet Focus Over Noise',
+          body: 'No blinding strobe lights, no blasting club speakers, no ego-lifting. IronCore attracts engineers, founders, doctors, students, and competitive lifters who value discipline and mutual respect on the platform.'
+        }
+      };
+
+      const PROGRAMS = [
+        {
+          id: 'iron-foundation',
+          name: 'Iron Foundation',
+          category: 'strength',
+          tag: 'Strength',
+          duration: '12-Week Block · 4 Days / Week',
+          focus: 'Compound Strength',
+          cap: 'Max 6 Lifters',
+          length: '65 Minutes',
+          short: 'Master the squat, hinge, press, and pull with disciplined progressive overload.',
+          desc: 'Our flagship progressive-overload track built around squat, hinge, horizontal press, vertical pull, and loaded carries. Designed for beginners building real base strength and returning lifters rebuilding clean mechanics.'
+        },
+        {
+          id: 'barbell-architecture',
+          name: 'Barbell Architecture',
+          category: 'strength',
+          tag: 'Strength',
+          duration: '8-Week Peak · 4 Days / Week',
+          focus: 'Squat, Bench & Deadlift',
+          cap: 'Max 4 Lifters',
+          length: '75 Minutes',
+          short: 'Technical barbell coaching for lifters chasing cleaner mechanics and heavier totals.',
+          desc: 'Focused strictly on the three classic competition lifts plus targeted accessories. Includes bar-path video reviews, pause work, tempo blocks, and smart taper weeks for measurable, injury-resilient PR attempts.'
+        },
+        {
+          id: 'metabolic-engine',
+          name: 'Metabolic Engine',
+          category: 'conditioning',
+          tag: 'Conditioning',
+          duration: 'Ongoing · 3 Days / Week',
+          focus: 'Work Capacity & Turf',
+          cap: 'Max 8 Athletes',
+          length: '50 Minutes',
+          short: 'Prowler sleds, erg intervals, and kettlebell complexes engineered for real stamina.',
+          desc: 'Build a bigger aerobic base and repeatable anaerobic output without grinding joints on endless high-impact circuits. Rotates between threshold erg blocks, loaded turf carries, and Zone-2 recovery days.'
+        },
+        {
+          id: 'hypertrophy-lab',
+          name: 'Hypertrophy Lab',
+          category: 'strength',
+          tag: 'Strength',
+          duration: '10-Week Cycle · 4–5 Days / Week',
+          focus: 'Muscle Density & Symmetry',
+          cap: 'Max 6 Lifters',
+          length: '60 Minutes',
+          short: 'High-precision machine and free-weight volume structured for lean muscle gain.',
+          desc: 'Combines heavy compound anchors with biomechanical isolation work across strict rep ranges and controlled eccentrics. Ideal for lifters optimizing physique balance, weak-point correction, and joint comfort.'
+        },
+        {
+          id: 'athletic-durability',
+          name: 'Athletic Durability',
+          category: 'mobility',
+          tag: 'Mobility & Prep',
+          duration: '6-Week Reset · 2–3 Days / Week',
+          focus: 'Joint Range & Resilience',
+          cap: 'Max 8 Lifters',
+          length: '45 Minutes',
+          short: 'End-range mobility, loaded stretching, and core stability for pain-free movement.',
+          desc: 'Designed for desk-bound professionals and heavy lifters alike. Restores hip rotation, thoracic extension, ankle dorsiflexion, and shoulder stability using active control drills rather than passive foam rolling.'
+        },
+        {
+          id: 'one-on-one',
+          name: '1-on-1 Coaching',
+          category: 'mobility',
+          tag: 'Private',
+          duration: 'Custom Block · Flexible',
+          focus: 'Tailored Programming',
+          cap: '1-on-1 Private',
+          length: '60 Minutes',
+          short: 'Dedicated coach, custom programming, recovery tracking, and direct check-ins.',
+          desc: 'Full individualized assessment, custom weekly training split synced to your travel or work calendar, form correction on every working set, and bi-weekly nutrition habit reviews.'
+        }
+      ];
+
+      const PLANS = [
+        {
+          id: 'core-floor',
+          name: 'Core Floor',
+          tagline: 'Unrestricted access to our engineered lifting & conditioning floor.',
+          popular: false,
+          prices: { monthly: 4500, quarterly: 4050, annual: 3600 },
+          totalNote: { monthly: 'Billed monthly', quarterly: '₹12,150 billed quarterly', annual: '₹43,200 billed annually' },
+          features: [
+            'Full access to all 4 training zones',
+            'Movement screening on day one',
+            'Biometric locker & sauna access',
+            'Sunday Community Barbell Club',
+            'Zero peak-hour restrictions'
+          ]
+        },
+        {
+          id: 'performance',
+          name: 'Performance',
+          tagline: 'Floor membership plus structured small-group coaching blocks.',
+          popular: true,
+          prices: { monthly: 7500, quarterly: 6750, annual: 6000 },
+          totalNote: { monthly: 'Billed monthly', quarterly: '₹20,250 billed quarterly', annual: '₹72,000 billed annually' },
+          features: [
+            'Everything in Core Floor',
+            '3 coached small-group sessions / week',
+            'Full 12-week progressive logbook',
+            'Monthly lift technique video check',
+            'Access to mobility & recovery classes'
+          ]
+        },
+        {
+          id: 'black-card',
+          name: 'Black Card',
+          tagline: 'Complete private coaching, programming & priority recovery suite.',
+          popular: false,
+          prices: { monthly: 14900, quarterly: 13400, annual: 11900 },
+          totalNote: { monthly: 'Billed monthly', quarterly: '₹40,200 billed quarterly', annual: '₹1,42,800 billed annually' },
+          features: [
+            'Everything in Performance',
+            '8 private 1-on-1 coaching sessions / month',
+            'Individualized training & travel splits',
+            'Unlimited compression recovery boots',
+            '2 guest passes per month included'
+          ]
+        }
+      ];
+
+      const TRAINERS = [
+        {
+          id: 'rohan',
+          name: 'Rohan Kulkarni',
+          role: 'Head of Strength & Performance',
+          exp: '10+ Years Experience',
+          certs: 'CSCS · Precision Nutrition L1',
+          img: 'assets/ironcore-asset-6.jpg',
+          specialty: 'Hypertrophy, Athletic Prep & Long-Term Progression',
+          quote: 'Consistency beats intensity every single month of the year.',
+          bio: 'Rohan leads IronCore’s programming architecture across all small-group blocks. Previously strength coach for state-level track and badminton athletes, he specializes in translating high-level periodization into realistic 4-day routines for busy professionals.',
+          focusPoints: ['Progressive Overload Systems', 'Return-to-Lifting Protocols', 'Shoulder & Spine Mechanics']
+        },
+        {
+          id: 'ananya',
+          name: 'Ananya Das',
+          role: 'Lead Conditioning & Mobility Coach',
+          exp: '7 Years Experience',
+          certs: 'FRC Mobility · Kettlebell Sport L2',
+          img: 'assets/ironcore-asset-7.jpg',
+          specialty: 'Metabolic Engine, Joint Resilience & Kettlebell Work',
+          quote: 'Strength you cannot move freely through is borrowed strength.',
+          bio: 'Ananya heads the 30-meter turf zone and mobility curriculum. Her sessions pair sharp conditioning intervals with end-range articular strength so members build real stamina without nagging knee or lower-back flare-ups.',
+          focusPoints: ['Zone-2 & Anaerobic Conditioning', 'End-Range Joint Mobility', 'Loaded Carries & Kettlebells']
+        },
+        {
+          id: 'vikramjit',
+          name: 'Vikramjit Baruah',
+          role: 'Director of Barbell & Powerlifting',
+          exp: '14 Years Experience',
+          certs: 'Certified Barbell Specialist · Ex-National Lifter',
+          img: 'assets/ironcore-asset-8.jpg',
+          specialty: 'Squat, Bench Press, Deadlift & Competition Prep',
+          quote: 'Respect the empty bar and the heavy bar will respect you.',
+          bio: 'A veteran lifter with over a decade on national platforms, Vikramjit oversees technical barbell coaching. Known for his calm eye for leverage and bracing errors, he helps lifters add durable kilos through better mechanics.',
+          focusPoints: ['Competition Lift Technique', 'Bracing & Leverage Optimization', 'Meet Day Peaking']
+        }
+      ];
+
+      const TESTIMONIALS = [
+        {
+          quote: 'This is the first gym where I actually look forward to 6:00 AM. The racks are spotless, plates are always matched, and nobody scrolls on their phone blocking a bench for twenty minutes.',
+          name: 'Siddharth Nair',
+          meta: 'Performance Member · Software Architect'
+        },
+        {
+          quote: 'After years of random high-intensity classes leaving my knees sore, Iron Foundation slowed me down and taught me how to hinge and squat properly. Eight months in, I feel ten years younger.',
+          name: 'Meera Chatterjee',
+          meta: 'Core Floor Member · Product Designer'
+        },
+        {
+          quote: 'Vikramjit spotted a tiny bracing flaw in my deadlift in week one that three gyms missed. The atmosphere is serious without ever feeling intimidating to newcomers.',
+          name: 'Kabir Malhotra',
+          meta: 'Barbell Architecture · Entrepreneur'
+        },
+        {
+          quote: 'Ananya’s conditioning blocks are brutal in the best way—smart pacing, zero chaos, and real recovery built right into the weekly split.',
+          name: 'Priya Sen',
+          meta: 'Metabolic Engine · Physiotherapist'
+        },
+        {
+          quote: 'Capping membership at 350 sounds like marketing until you walk in at 7:00 PM on a Tuesday and have an open oak platform waiting for you.',
+          name: 'Devansh Roy',
+          meta: 'Black Card Member · Financial Analyst'
+        },
+        {
+          quote: 'Cleanest air, sharpest lighting, and coaches who remember your exact numbers from last week. It is the gold standard in this city.',
+          name: 'Rhea Goswami',
+          meta: 'Performance Member · Architect'
+        }
+      ];
+
+      // ---------- STATE ----------
+      let state = {
+        programFilter: 'all',
+        selectedProgramId: 'iron-foundation',
+        billingCycle: 'monthly',
+        selectedPlan: '',
+        selectedTrainer: '',
+        testimonialPage: 0
+      };
+
+      // ---------- HELPERS ----------
+      function formatINR(num) {
+        return '₹' + Number(num).toLocaleString('en-IN');
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toast-text');
+        if (!toast || !toastText) return;
+        toastText.textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(window.__icToastTimer);
+        window.__icToastTimer = setTimeout(() => {
+          toast.classList.add('hidden');
+        }, 3200);
+      }
+
+      function updateSelectionBanner() {
+        const banner = document.getElementById('selection-banner');
+        const textEl = document.getElementById('selection-banner-text');
+        const parts = [];
+        if (state.selectedPlan) parts.push(`Plan: ${state.selectedPlan}`);
+        const progObj = PROGRAMS.find(p => p.id === state.selectedProgramId);
+        if (document.getElementById('programSelect').value) {
+          parts.push(`Program: ${document.getElementById('programSelect').value}`);
+        } else if (progObj && parts.length > 0) {
+          parts.push(`Program: ${progObj.name}`);
+        }
+        if (state.selectedTrainer && state.selectedTrainer !== 'No preference') {
+          parts.push(`Coach: ${state.selectedTrainer}`);
+        }
+
+        if (parts.length > 0) {
+          textEl.textContent = parts.join('  ·  ');
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      function scrollToEnquiry() {
+        const el = document.getElementById('enquiry');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      // ---------- RENDER: PROGRAMS ----------
+      function renderFeaturedProgram(id) {
+        const p = PROGRAMS.find(item => item.id === id) || PROGRAMS[0];
+        state.selectedProgramId = p.id;
+        document.getElementById('featured-program-tag').textContent = `Selected Track · ${p.tag}`;
+        document.getElementById('featured-program-duration').textContent = p.duration;
+        document.getElementById('featured-program-title').textContent = p.name;
+        document.getElementById('featured-program-desc').textContent = p.desc;
+        document.getElementById('featured-program-specs').innerHTML = `
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Focus</p>
+            <p class="text-sm font-semibold text-bone mt-1">${p.focus}</p>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Group Cap</p>
+            <p class="text-sm font-semibold text-bone mt-1">${p.cap}</p>
+          </div>
+          <div>
+            <p class="font-mono text-[10px] uppercase tracking-[0.14em] text-zinc-500">Session Length</p>
+            <p class="text-sm font-semibold text-bone mt-1">${p.length}</p>
+          </div>
+        `;
+      }
+
+      function renderProgramsGrid() {
+        const grid = document.getElementById('programs-grid');
+        const list = state.programFilter === 'all'
+          ? PROGRAMS
+          : PROGRAMS.filter(p => p.category === state.programFilter);
+
+        grid.innerHTML = list.map((p, idx) => {
+          const isSelected = p.id === state.selectedProgramId;
+          return `
+            <button type="button" data-program-id="${p.id}" class="program-card text-left p-6 rounded-sm border transition-all duration-200 flex flex-col justify-between group ${
+              isSelected
+                ? 'bg-surface border-orange-accent shadow-[0_0_0_1px_rgba(255,85,0,0.4)]'
+                : 'bg-charcoal border-borderdark hover:border-zinc-500'
+            }">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="font-mono text-[11px] uppercase tracking-[0.16em] ${isSelected ? 'text-orange-accent' : 'text-zinc-400'}">0${idx + 1} / ${p.tag}</span>
+                  <span class="w-2 h-2 rounded-full ${isSelected ? 'bg-orange-accent' : 'bg-zinc-700 group-hover:bg-orange-accent/60'} transition-colors"></span>
+                </div>
+                <h3 class="font-display text-3xl font-black uppercase text-bone leading-tight group-hover:text-orange-accent transition-colors">${p.name}</h3>
+                <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed">${p.short}</p>
+              </div>
+              <div class="mt-6 pt-4 border-t border-zinc-800/90 flex items-center justify-between text-[11px] font-mono uppercase tracking-[0.1em] text-zinc-400">
+                <span>${p.cap}</span>
+                <span class="${isSelected ? 'text-orange-accent font-semibold' : 'text-zinc-300'}">${isSelected ? 'Selected' : 'Inspect →'}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        grid.querySelectorAll('.program-card').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-program-id');
+            renderFeaturedProgram(id);
+            renderProgramsGrid();
+          });
+        });
+      }
+
+      // ---------- RENDER: PLANS ----------
+      function renderPlans() {
+        const grid = document.getElementById('plans-grid');
+        grid.innerHTML = PLANS.map(plan => {
+          const price = plan.prices[state.billingCycle];
+          const note = plan.totalNote[state.billingCycle];
+          const isChosen = state.selectedPlan === plan.name;
+          return `
+            <div class="relative rounded-sm border p-7 sm:p-8 flex flex-col justify-between transition-all duration-200 ${
+              plan.popular
+                ? 'bg-obsidian border-orange-accent shadow-[0_20px_50px_-24px_rgba(255,85,0,0.4)] lg:-translate-y-2'
+                : 'bg-obsidian/80 border-borderdark hover:border-zinc-500'
+            }">
+              ${plan.popular ? `
+                <div class="absolute -top-3.5 left-7 bg-orange-accent text-obsidian font-mono text-[10px] font-bold uppercase tracking-[0.18em] px-3 py-1 rounded-sm">
+                  Most Chosen
+                </div>
+              ` : ''}
+
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <h3 class="font-display text-4xl font-black uppercase text-bone">${plan.name}</h3>
+                  ${isChosen ? `<span class="font-mono text-[10px] uppercase tracking-[0.14em] text-orange-accent border border-orange-accent/50 px-2 py-0.5 rounded-sm">Selected</span>` : ''}
+                </div>
+                <p class="mt-2 text-sm text-zinc-400 leading-relaxed min-h-[42px]">${plan.tagline}</p>
+
+                <div class="mt-6 pt-6 border-t border-zinc-800">
+                  <div class="flex items-baseline gap-1.5">
+                    <span class="font-display text-5xl sm:text-6xl font-black text-bone leading-none">${formatINR(price)}</span>
+                    <span class="font-mono text-xs text-zinc-400 uppercase">/ month</span>
+                  </div>
+                  <p class="mt-2 font-mono text-[11px] text-orange-accent">${note}</p>
+                </div>
+
+                <ul class="mt-6 space-y-3 text-sm text-zinc-300">
+                  ${plan.features.map(f => `
+                    <li class="flex items-start gap-2.5">
+                      <i data-lucide="check" class="w-4 h-4 text-orange-accent shrink-0 mt-0.5"></i>
+                      <span>${f}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <button type="button" data-plan-name="${plan.name}" class="select-plan-btn mt-8 w-full py-3.5 text-xs font-bold uppercase tracking-[0.15em] rounded-sm transition-all ${
+                plan.popular
+                  ? 'btn-primary'
+                  : 'border border-zinc-600 text-bone hover:border-orange-accent hover:text-orange-accent'
+              }">
+                Select ${plan.name}
+              </button>
+            </div>
+          `;
+        }).join('');
+
+        if (window.lucide) lucide.createIcons();
+
+        grid.querySelectorAll('.select-plan-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.getAttribute('data-plan-name');
+            state.selectedPlan = name;
+            document.getElementById('planSelect').value = name;
+            renderPlans();
+            updateSelectionBanner();
+            showToast(`${name} plan pre-selected in the enquiry form.`);
+            scrollToEnquiry();
+          });
+        });
+      }
+
+      // ---------- RENDER: TRAINERS ----------
+      function renderTrainers() {
+        const grid = document.getElementById('trainers-grid');
+        grid.innerHTML = TRAINERS.map(t => `
+          <article class="bg-charcoal border border-borderdark rounded-sm overflow-hidden group flex flex-col justify-between hover:border-zinc-500 transition-colors">
+            <div>
+              <div class="img-zoom-wrap relative aspect-square overflow-hidden bg-surface">
+                <img src="${t.img}" alt="${t.name}, ${t.role}" class="w-full h-full object-cover object-top" />
+                <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+                <span class="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.14em] text-orange-accent bg-obsidian/85 px-2.5 py-1 rounded-sm border border-zinc-800">${t.exp}</span>
+              </div>
+              <div class="p-6">
+                <h3 class="font-display text-3xl font-black uppercase text-bone leading-none">${t.name}</h3>
+                <p class="font-mono text-[11px] uppercase tracking-[0.12em] text-orange-accent mt-1.5">${t.role}</p>
+                <p class="text-xs text-zinc-400 mt-3 leading-relaxed">${t.certs}</p>
+                <p class="mt-4 text-sm italic text-zinc-300 border-l-2 border-orange-accent pl-3">“${t.quote}”</p>
+              </div>
+            </div>
+            <div class="px-6 pb-6 pt-2">
+              <button type="button" data-trainer-id="${t.id}" class="open-trainer-btn w-full py-3 border border-zinc-700 text-xs font-mono uppercase tracking-[0.14em] text-bone rounded-sm hover:border-orange-accent hover:text-orange-accent transition-colors">
+                View Coach Dossier
+              </button>
+            </div>
+          </article>
+        `).join('');
+
+        grid.querySelectorAll('.open-trainer-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            openTrainerModal(btn.getAttribute('data-trainer-id'));
+          });
+        });
+      }
+
+      function openTrainerModal(id) {
+        const t = TRAINERS.find(item => item.id === id);
+        if (!t) return;
+        const modal = document.getElementById('trainer-modal');
+        const body = document.getElementById('trainer-modal-body');
+
+        body.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-start">
+            <div class="sm:col-span-5">
+              <img src="${t.img}" alt="${t.name}" class="w-full aspect-square object-cover object-top rounded-sm border border-zinc-700" />
+            </div>
+            <div class="sm:col-span-7">
+              <h3 id="modal-trainer-name" class="font-display text-4xl font-black uppercase text-bone leading-none">${t.name}</h3>
+              <p class="font-mono text-xs uppercase tracking-[0.14em] text-orange-accent mt-1.5">${t.role}</p>
+              <p class="font-mono text-[11px] text-zinc-400 mt-1">${t.certs} · ${t.exp}</p>
+              <p class="mt-4 text-sm text-zinc-300 leading-relaxed">${t.bio}</p>
+
+              <div class="mt-5 pt-4 border-t border-zinc-800">
+                <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500 mb-2.5">Coaching Focus</p>
+                <ul class="space-y-1.5 text-sm text-bone">
+                  ${t.focusPoints.map(fp => `
+                    <li class="flex items-center gap-2">
+                      <span class="w-1.5 h-1.5 rounded-full bg-orange-accent shrink-0"></span>
+                      <span>${fp}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+
+              <button type="button" id="train-with-btn" class="mt-6 w-full btn-primary py-3.5 text-xs font-bold uppercase tracking-[0.14em] rounded-sm">
+                Request ${t.name.split(' ')[0]} in Enquiry
+              </button>
+            </div>
+          </div>
+        `;
+
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('modal-open');
+
+        document.getElementById('train-with-btn').addEventListener('click', () => {
+          state.selectedTrainer = t.name;
+          document.getElementById('trainerSelect').value = t.name;
+          closeTrainerModal();
+          updateSelectionBanner();
+          showToast(`${t.name} selected as your preferred coach.`);
+          scrollToEnquiry();
+        });
+      }
+
+      function closeTrainerModal() {
+        const modal = document.getElementById('trainer-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.classList.remove('modal-open');
+      }
+
+      // ---------- RENDER: TESTIMONIALS ----------
+      function renderTestimonials() {
+        const grid = document.getElementById('testimonials-grid');
+        const perPage = 3;
+        const start = state.testimonialPage * perPage;
+        const items = TESTIMONIALS.slice(start, start + perPage);
+
+        grid.innerHTML = items.map(item => `
+          <figure class="bg-white border border-ink/10 rounded-sm p-7 flex flex-col justify-between shadow-sm">
+            <div>
+              <div class="flex gap-1 text-orange-accent mb-4" aria-label="5 out of 5">
+                <i data-lucide="star" class="w-4 h-4 fill-orange-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-orange-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-orange-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-orange-accent"></i>
+                <i data-lucide="star" class="w-4 h-4 fill-orange-accent"></i>
+              </div>
+              <blockquote class="text-sm sm:text-[15px] text-zinc-800 leading-relaxed">“${item.quote}”</blockquote>
+            </div>
+            <figcaption class="mt-6 pt-4 border-t border-ink/10">
+              <p class="font-display text-xl font-bold uppercase text-ink leading-none">${item.name}</p>
+              <p class="font-mono text-[11px] uppercase tracking-[0.1em] text-zinc-500 mt-1">${item.meta}</p>
+            </figcaption>
+          </figure>
+        `).join('');
+
+        if (window.lucide) lucide.createIcons();
+      }
+
+      // ---------- LIVE OPENING HOURS STATUS ----------
+      function updateLiveStatus() {
+        const now = new Date();
+        const day = now.getDay(); // 0=Sun, 6=Sat
+        const mins = now.getHours() * 60 + now.getMinutes();
+
+        let openMin = 5 * 60;
+        let closeMin = 23 * 60;
+        let nextLabel = 'Opens at 5:00 AM';
+
+        if (day === 0) {
+          openMin = 7 * 60;
+          closeMin = 20 * 60;
+          nextLabel = 'Opens at 7:00 AM';
+        } else if (day === 6) {
+          openMin = 6 * 60;
+          closeMin = 22 * 60;
+          nextLabel = 'Opens at 6:00 AM';
+        }
+
+        const isOpen = mins >= openMin && mins < closeMin;
+        const dot = document.getElementById('live-status-dot');
+        const txt = document.getElementById('live-status-text');
+        if (isOpen) {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+          const closeHr = Math.floor(closeMin / 60);
+          const dispHr = closeHr > 12 ? closeHr - 12 : closeHr;
+          txt.textContent = `Open Now · Closes ${dispHr}:00 PM`;
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-orange-accent';
+          txt.textContent = `Closed · ${nextLabel}`;
+        }
+      }
+
+      // ---------- FORM VALIDATION ----------
+      function setFieldError(id, msg) {
+        const input = document.getElementById(id);
+        const err = document.getElementById(`err-${id}`);
+        if (msg) {
+          if (input && input.type !== 'checkbox') input.classList.add('error');
+          if (err) {
+            err.textContent = msg;
+            err.classList.remove('hidden');
+          }
+          return false;
+        } else {
+          if (input) input.classList.remove('error');
+          if (err) {
+            err.textContent = '';
+            err.classList.add('hidden');
+          }
+          return true;
+        }
+      }
+
+      function initEnquiryForm() {
+        const form = document.getElementById('enquiry-form');
+        const successBox = document.getElementById('enquiry-success');
+
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fullName = document.getElementById('fullName').value.trim();
+          const phone = document.getElementById('phone').value.replace(/\D/g, '');
+          const email = document.getElementById('email').value.trim();
+          const plan = document.getElementById('planSelect').value;
+          const program = document.getElementById('programSelect').value;
+          const trainer = document.getElementById('trainerSelect').value;
+          const timeSlot = document.getElementById('timeSlot').value;
+          const consent = document.getElementById('consent').checked;
+
+          let valid = true;
+          valid = setFieldError('fullName', fullName.length < 2 ? 'Please enter your full name.' : '') && valid;
+          valid = setFieldError('phone', phone.length < 10 || phone.length > 12 ? 'Enter a valid 10-digit Indian mobile number.' : '') && valid;
+          valid = setFieldError('email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Enter a valid email address.' : '') && valid;
+          valid = setFieldError('planSelect', !plan ? 'Please choose a membership tier.' : '') && valid;
+          valid = setFieldError('programSelect', !program ? 'Please choose a training program.' : '') && valid;
+          valid = setFieldError('consent', !consent ? 'Please confirm contact consent to continue.' : '') && valid;
+
+          if (!valid) return;
+
+          const planObj = PLANS.find(p => p.name === plan);
+          const rate = planObj ? formatINR(planObj.prices[state.billingCycle]) + '/mo' : 'TBD';
+          const refId = 'IC-' + String(Math.floor(100000 + Math.random() * 900000));
+
+          document.getElementById('success-message').textContent =
+            `Thanks, ${fullName}. Your enquiry for ${plan} (${program}) has been logged for our front desk team to confirm your walkthrough slot.`;
+          document.getElementById('success-receipt').innerHTML = `
+            <div class="flex justify-between"><span class="text-zinc-500">REF ID</span><span class="text-orange-accent">${refId}</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">PLAN</span><span class="text-bone">${plan} (${state.billingCycle})</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">EST. RATE</span><span class="text-bone">${rate} + GST</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">PROGRAM</span><span class="text-bone">${program}</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">COACH</span><span class="text-bone">${trainer}</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">WINDOW</span><span class="text-bone text-right">${timeSlot}</span></div>
+          `;
+
+          form.classList.add('hidden');
+          document.getElementById('selection-banner').classList.add('hidden');
+          successBox.classList.remove('hidden');
+          showToast('Membership enquiry validated & logged (demo).');
+        });
+
+        // Clear errors on live input
+        ['fullName', 'phone', 'email', 'planSelect', 'programSelect', 'consent'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener('input', () => setFieldError(id, ''));
+            el.addEventListener('change', () => setFieldError(id, ''));
+          }
+        });
+
+        document.getElementById('reset-form-btn').addEventListener('click', () => {
+          form.reset();
+          state.selectedPlan = '';
+          state.selectedTrainer = '';
+          renderPlans();
+          updateSelectionBanner();
+          successBox.classList.add('hidden');
+          form.classList.remove('hidden');
+        });
+
+        document.getElementById('clear-selection-btn').addEventListener('click', () => {
+          state.selectedPlan = '';
+          state.selectedTrainer = '';
+          document.getElementById('planSelect').value = '';
+          document.getElementById('programSelect').value = '';
+          document.getElementById('trainerSelect').value = 'No preference';
+          renderPlans();
+          updateSelectionBanner();
+        });
+      }
+
+      // ---------- EVENT WIRING ----------
+      function initEvents() {
+        // Mobile drawer
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        mobileBtn.addEventListener('click', () => {
+          const isHidden = mobileDrawer.classList.toggle('hidden');
+          mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        mobileDrawer.querySelectorAll('.mobile-nav-link').forEach(a => {
+          a.addEventListener('click', () => {
+            mobileDrawer.classList.add('hidden');
+            mobileBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        // Header scroll state
+        const header = document.getElementById('site-header');
+        window.addEventListener('scroll', () => {
+          if (window.scrollY > 40) {
+            header.classList.add('bg-obsidian/95', 'border-borderdark');
+            header.classList.remove('border-transparent');
+          } else {
+            header.classList.remove('bg-obsidian/95', 'border-borderdark');
+            header.classList.add('border-transparent');
+          }
+        }, { passive: true });
+
+        // About tabs
+        document.querySelectorAll('.about-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.about-tab').forEach(b => {
+              b.classList.remove('bg-ink', 'text-bone');
+              b.classList.add('text-zinc-600');
+              b.setAttribute('aria-selected', 'false');
+            });
+            btn.classList.add('bg-ink', 'text-bone');
+            btn.classList.remove('text-zinc-600');
+            btn.setAttribute('aria-selected', 'true');
+            const data = ABOUT_TABS[btn.getAttribute('data-tab')];
+            document.getElementById('about-tab-content').innerHTML = `
+              <p class="font-display text-2xl font-bold uppercase text-ink">${data.title}</p>
+              <p class="mt-2 text-sm text-zinc-700 leading-relaxed">${data.body}</p>
+            `;
+          });
+        });
+
+        // Program filters
+        document.querySelectorAll('.program-filter').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.program-filter').forEach(b => {
+              b.classList.remove('bg-orange-accent', 'text-obsidian', 'font-semibold', 'active');
+              b.classList.add('border', 'border-zinc-700', 'text-zinc-300');
+            });
+            btn.classList.add('bg-orange-accent', 'text-obsidian', 'font-semibold', 'active');
+            btn.classList.remove('border', 'border-zinc-700', 'text-zinc-300');
+            state.programFilter = btn.getAttribute('data-filter');
+            renderProgramsGrid();
+          });
+        });
+
+        // Apply featured program to enquiry form
+        document.getElementById('apply-featured-program-btn').addEventListener('click', () => {
+          const prog = PROGRAMS.find(p => p.id === state.selectedProgramId);
+          if (!prog) return;
+          document.getElementById('programSelect').value = prog.name;
+          updateSelectionBanner();
+          showToast(`${prog.name} pre-selected in your enquiry form.`);
+          scrollToEnquiry();
+        });
+
+        // Billing cycle toggle
+        document.querySelectorAll('.billing-toggle').forEach(btn => {
+          btn.addEventListener('click', () => {
+            document.querySelectorAll('.billing-toggle').forEach(b => {
+              b.classList.remove('bg-bone', 'text-obsidian', 'font-semibold', 'active');
+              b.classList.add('text-zinc-400');
+            });
+            btn.classList.add('bg-bone', 'text-obsidian', 'font-semibold', 'active');
+            btn.classList.remove('text-zinc-400');
+            state.billingCycle = btn.getAttribute('data-cycle');
+            renderPlans();
+          });
+        });
+
+        // Testimonials pagination
+        document.getElementById('test-prev').addEventListener('click', () => {
+          state.testimonialPage = state.testimonialPage === 0 ? 1 : 0;
+          renderTestimonials();
+        });
+        document.getElementById('test-next').addEventListener('click', () => {
+          state.testimonialPage = state.testimonialPage === 1 ? 0 : 1;
+          renderTestimonials();
+        });
+
+        // Trainer modal close
+        document.getElementById('close-trainer-modal').addEventListener('click', closeTrainerModal);
+        document.getElementById('trainer-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'trainer-modal') closeTrainerModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeTrainerModal();
+        });
+
+        // Newsletter form
+        document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailInput = document.getElementById('newsletter-email');
+          const feedback = document.getElementById('newsletter-feedback');
+          const val = emailInput.value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+            feedback.textContent = 'Please enter a valid email address.';
+            feedback.className = 'mt-2 text-xs text-red-400';
+            emailInput.classList.add('error');
+            return;
+          }
+          emailInput.classList.remove('error');
+          feedback.textContent = 'Subscribed to the monthly IronCore dispatch (demo).';
+          feedback.className = 'mt-2 text-xs text-emerald-400';
+          emailInput.value = '';
+        });
+
+        // Scroll spy
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = Array.from(navLinks).map(l => document.querySelector(l.getAttribute('href'))).filter(Boolean);
+        const spyObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+              });
+            }
+          });
+        }, { rootMargin: '-40% 0px -50% 0px' });
+        sections.forEach(sec => spyObserver.observe(sec));
+
+        // Reveal animations
+        const revealObserver = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      }
+
+      // ---------- INIT ----------
+      renderFeaturedProgram(state.selectedProgramId);
+      renderProgramsGrid();
+      renderPlans();
+      renderTrainers();
+      renderTestimonials();
+      updateLiveStatus();
+      initEnquiryForm();
+      initEvents();
+
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    })();
+  </script>
+</body>
+</html>
