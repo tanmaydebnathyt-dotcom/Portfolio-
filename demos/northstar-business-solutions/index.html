@@ -1,0 +1,1019 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Northstar Business Solutions — Practical Solutions. Real Progress.</title>
+<meta name="description" content="Northstar Business Solutions is a professional business and digital services agency helping local businesses work smarter, look sharper and grow with confidence." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23191b1f'/%3E%3Cpath d='M16 5l3 7.5 8 1-5.8 5.4 1.5 8-6.7-4-6.7 4 1.5-8L5 13.5l8-1z' fill='%232f56d6'/%3E%3C/svg%3E" />
+<style>
+  :root{
+    --white:#ffffff;
+    --charcoal:#191b1f;
+    --charcoal-soft:#24272d;
+    --warm-grey:#f4f2ef;
+    --warm-grey-2:#ebe8e3;
+    --grey-text:#5c6066;
+    --grey-line:#e2ded8;
+    --cobalt:#2f56d6;
+    --cobalt-dark:#2443ab;
+    --cobalt-tint:#eef1fb;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(25,27,31,.08);
+    --shadow-lg:0 24px 60px rgba(25,27,31,.14);
+    --max:1160px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Avenir Next","Segoe UI",Inter,system-ui,-apple-system,sans-serif;
+    color:var(--charcoal);background:var(--white);
+    line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  section{padding:96px 0}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--cobalt);margin-bottom:16px;
+  }
+  .kicker::before{content:"";width:22px;height:2px;background:var(--cobalt);border-radius:2px}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;font-weight:700}
+  h2{font-size:clamp(30px,4vw,42px);margin-bottom:16px}
+  .lede{font-size:18px;color:var(--grey-text);max-width:640px}
+  .section-head{margin-bottom:56px;max-width:720px}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:14px 26px;border-radius:999px;font-weight:600;font-size:15px;
+    border:1.5px solid transparent;cursor:pointer;transition:all .22s ease;
+  }
+  .btn-primary{background:var(--cobalt);color:#fff}
+  .btn-primary:hover{background:var(--cobalt-dark);transform:translateY(-2px);box-shadow:0 12px 26px rgba(47,86,214,.32)}
+  .btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+  .btn-dark{background:var(--charcoal);color:#fff}
+  .btn-dark:hover{background:#000;transform:translateY(-2px)}
+  .btn-outline{border-color:var(--grey-line);color:var(--charcoal);background:#fff}
+  .btn-outline:hover{border-color:var(--cobalt);color:var(--cobalt);transform:translateY(-2px)}
+
+  /* ---------- header ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    background:rgba(255,255,255,.86);backdrop-filter:blur(14px);
+    border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s;
+  }
+  header.scrolled{border-bottom-color:var(--grey-line);box-shadow:0 6px 24px rgba(25,27,31,.06)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .logo{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.01em}
+  .logo .wordmark{line-height:1.1}
+  .logo .wordmark small{display:block;font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--grey-text)}
+  .nav-links{display:flex;gap:30px;list-style:none}
+  .nav-links a{font-size:14.5px;font-weight:600;color:var(--grey-text);position:relative;padding:6px 0;transition:color .2s}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:2px;background:var(--cobalt);border-radius:2px;transition:width .25s ease}
+  .nav-links a:hover{color:var(--charcoal)}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .burger span{display:block;width:24px;height:2px;background:var(--charcoal);margin:5px 0;border-radius:2px;transition:all .3s}
+  .mobile-menu{
+    position:fixed;inset:74px 0 auto 0;background:#fff;z-index:59;
+    display:flex;flex-direction:column;padding:12px 24px 28px;gap:4px;
+    border-bottom:1px solid var(--grey-line);box-shadow:var(--shadow);
+    transform:translateY(-16px);opacity:0;pointer-events:none;transition:all .28s ease;
+  }
+  .mobile-menu.open{transform:none;opacity:1;pointer-events:auto}
+  .mobile-menu a{padding:14px 4px;font-weight:600;border-bottom:1px solid var(--warm-grey-2)}
+  .mobile-menu .btn{margin-top:16px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(160deg,#14161a 0%,#1d2026 55%,#202636 100%);
+    padding:190px 0 130px;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(700px 380px at 82% 18%, rgba(47,86,214,.34), transparent 65%),
+      radial-gradient(520px 300px at 8% 92%, rgba(47,86,214,.16), transparent 60%);
+  }
+  .hero-grid-lines{position:absolute;inset:0;opacity:.5}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+  .hero .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;
+    letter-spacing:.16em;text-transform:uppercase;color:#aab8ef;
+    background:rgba(47,86,214,.18);border:1px solid rgba(122,148,240,.35);
+    padding:8px 16px;border-radius:999px;margin-bottom:26px;
+  }
+  .hero h1{font-size:clamp(38px,5.4vw,60px);margin-bottom:22px}
+  .hero h1 em{font-style:normal;color:#8fa4f0}
+  .hero p{font-size:19px;color:#c3c7cf;max-width:520px;margin-bottom:36px}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:44px}
+  .hero-stats{display:flex;gap:40px;border-top:1px solid rgba(255,255,255,.14);padding-top:28px}
+  .hero-stats b{display:block;font-size:28px;letter-spacing:-.02em}
+  .hero-stats span{font-size:13px;color:#9aa0aa}
+  /* hero visual */
+  .hero-visual{position:relative;justify-self:center}
+  .hero-card{
+    background:linear-gradient(155deg,#262a32,#1b1e24);
+    border:1px solid rgba(255,255,255,.1);border-radius:20px;
+    padding:26px;box-shadow:var(--shadow-lg);width:340px;
+  }
+  .hero-card .rows{display:flex;flex-direction:column;gap:14px;margin-top:18px}
+  .hero-card .row{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:12px 14px}
+  .hero-card .row .ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:rgba(47,86,214,.28);color:#a9bbff;flex:none}
+  .hero-card .row b{font-size:13.5px;display:block}
+  .hero-card .row span{font-size:11.5px;color:#9aa0aa}
+  .float-chip{
+    position:absolute;background:#fff;color:var(--charcoal);border-radius:14px;
+    padding:14px 18px;box-shadow:var(--shadow-lg);font-size:13px;font-weight:600;
+    display:flex;align-items:center;gap:10px;animation:float 6s ease-in-out infinite;
+  }
+  .float-chip svg{flex:none}
+  .chip-1{top:-22px;right:-18px}
+  .chip-2{bottom:-24px;left:-30px;animation-delay:3s}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  /* ---------- client strip ---------- */
+  .strip{padding:34px 0;background:var(--warm-grey);border-bottom:1px solid var(--grey-line)}
+  .strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+  .strip p{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-text)}
+  .strip-logos{display:flex;gap:40px;flex-wrap:wrap;align-items:center}
+  .strip-logos span{display:flex;align-items:center;gap:9px;font-weight:700;color:#8b8e94;font-size:15px;letter-spacing:.02em;transition:color .2s}
+  .strip-logos span:hover{color:var(--charcoal)}
+
+  /* ---------- about ---------- */
+  .about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+  .about-visual{position:relative}
+  .about-panel{
+    background:var(--warm-grey);border-radius:20px;padding:34px;
+    display:grid;grid-template-columns:1fr 1fr;gap:18px;
+  }
+  .about-panel .tile{background:#fff;border:1px solid var(--grey-line);border-radius:14px;padding:20px;transition:transform .25s,box-shadow .25s}
+  .about-panel .tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .about-panel .tile b{display:block;font-size:26px;letter-spacing:-.02em}
+  .about-panel .tile span{font-size:13px;color:var(--grey-text)}
+  .values{margin-top:34px;display:grid;gap:18px}
+  .value{display:flex;gap:16px}
+  .value .dot{flex:none;width:42px;height:42px;border-radius:12px;background:var(--cobalt-tint);color:var(--cobalt);display:grid;place-items:center}
+  .value b{display:block;margin-bottom:2px}
+  .value p{font-size:14.5px;color:var(--grey-text)}
+
+  /* ---------- services overview ---------- */
+  .services{background:var(--warm-grey)}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .svc-card{
+    background:#fff;border:1px solid var(--grey-line);border-radius:var(--radius);
+    padding:34px 30px;transition:transform .28s ease,box-shadow .28s ease,border-color .28s;
+    position:relative;overflow:hidden;
+  }
+  .svc-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--cobalt);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+  .svc-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+  .svc-card:hover::before{transform:scaleX(1)}
+  .svc-icon{
+    width:52px;height:52px;border-radius:14px;background:var(--cobalt-tint);
+    color:var(--cobalt);display:grid;place-items:center;margin-bottom:22px;
+    transition:background .25s,color .25s;
+  }
+  .svc-card:hover .svc-icon{background:var(--cobalt);color:#fff}
+  .svc-card h3{font-size:20px;margin-bottom:10px}
+  .svc-card p{font-size:14.5px;color:var(--grey-text);margin-bottom:18px}
+  .svc-tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:11.5px;font-weight:600;color:var(--grey-text);background:var(--warm-grey);border:1px solid var(--grey-line);padding:4px 11px;border-radius:999px}
+
+  /* ---------- detailed services ---------- */
+  .svc-detail{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--grey-line);border-radius:18px;overflow:hidden;margin-bottom:26px;background:#fff}
+  .svc-detail:last-child{margin-bottom:0}
+  .svc-detail .side{
+    padding:40px;display:flex;flex-direction:column;justify-content:center;gap:14px;
+    background:var(--charcoal);color:#fff;position:relative;overflow:hidden;
+  }
+  .svc-detail:nth-child(even) .side{background:linear-gradient(150deg,#232730,#191b1f)}
+  .svc-detail .side::after{
+    content:"";position:absolute;right:-60px;bottom:-60px;width:200px;height:200px;border-radius:50%;
+    border:36px solid rgba(47,86,214,.22);
+  }
+  .svc-detail .side .num{font-size:13px;font-weight:700;letter-spacing:.16em;color:#8fa4f0}
+  .svc-detail .side h3{font-size:24px}
+  .svc-detail .side p{font-size:14px;color:#b6bac2;max-width:340px}
+  .svc-detail .body{padding:40px}
+  .svc-detail .body ul{list-style:none;display:grid;gap:14px;margin-bottom:26px}
+  .svc-detail .body li{display:flex;gap:12px;font-size:14.5px;color:var(--grey-text)}
+  .svc-detail .body li svg{flex:none;margin-top:3px;color:var(--cobalt)}
+  .svc-detail .body b{color:var(--charcoal)}
+  .mini-cta{font-weight:700;font-size:14px;color:var(--cobalt);display:inline-flex;align-items:center;gap:8px}
+  .mini-cta:hover{gap:12px;transition:gap .2s}
+
+  /* ---------- why us ---------- */
+  .why{background:var(--charcoal);color:#fff;position:relative;overflow:hidden}
+  .why::before{content:"";position:absolute;inset:0;background:radial-gradient(640px 340px at 88% 8%,rgba(47,86,214,.28),transparent 65%)}
+  .why .wrap{position:relative}
+  .why .lede{color:#a7abb4}
+  .why .kicker{color:#8fa4f0}
+  .why .kicker::before{background:#8fa4f0}
+  .why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:52px}
+  .why-card{
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);
+    border-radius:16px;padding:30px;transition:background .25s,transform .25s;
+  }
+  .why-card:hover{background:rgba(47,86,214,.14);transform:translateY(-4px)}
+  .why-card .no{font-size:13px;font-weight:700;color:#8fa4f0;letter-spacing:.12em;margin-bottom:14px}
+  .why-card h3{font-size:19px;margin-bottom:8px}
+  .why-card p{font-size:14.5px;color:#a7abb4}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;counter-reset:step}
+  .step{position:relative;padding:30px 26px;background:#fff;border:1px solid var(--grey-line);border-radius:16px;transition:transform .25s,box-shadow .25s}
+  .step:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .step .bubble{
+    width:48px;height:48px;border-radius:50%;background:var(--cobalt-tint);color:var(--cobalt);
+    display:grid;place-items:center;font-weight:700;font-size:17px;margin-bottom:20px;
+    border:2px solid transparent;transition:all .25s;
+  }
+  .step:hover .bubble{background:var(--cobalt);color:#fff}
+  .step h3{font-size:18px;margin-bottom:8px}
+  .step p{font-size:14px;color:var(--grey-text)}
+  .step::after{
+    content:"→";position:absolute;top:44px;right:-20px;color:#c9c5bf;font-size:20px;font-weight:700;
+  }
+  .step:last-child::after{content:""}
+
+  /* ---------- projects ---------- */
+  .projects{background:var(--warm-grey)}
+  .demo-note{
+    display:inline-flex;align-items:center;gap:10px;background:#fff;border:1px dashed #c9b98a;
+    color:#8a6d1f;font-size:13.5px;font-weight:600;padding:10px 18px;border-radius:999px;margin-bottom:40px;
+  }
+  .proj-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .proj{
+    background:#fff;border:1px solid var(--grey-line);border-radius:16px;overflow:hidden;
+    transition:transform .28s,box-shadow .28s;
+  }
+  .proj:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .proj .thumb{height:170px;position:relative;display:flex;align-items:flex-end;padding:18px;color:#fff}
+  .proj .thumb .badge{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:rgba(25,27,31,.55);backdrop-filter:blur(4px);padding:6px 12px;border-radius:999px}
+  .t-1{background:linear-gradient(140deg,#2f56d6,#1b2f7a)}
+  .t-2{background:linear-gradient(140deg,#3c4450,#191b1f)}
+  .t-3{background:linear-gradient(140deg,#5a6b8c,#2a3446)}
+  .proj .thumb svg{position:absolute;top:16px;right:16px;opacity:.55}
+  .proj .body{padding:24px 26px 28px}
+  .proj h3{font-size:18px;margin-bottom:8px}
+  .proj p{font-size:14px;color:var(--grey-text)}
+  .proj .outcomes{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+  .proj .outcomes span{font-size:11.5px;font-weight:700;color:var(--cobalt);background:var(--cobalt-tint);padding:5px 12px;border-radius:999px}
+
+  /* ---------- testimonials ---------- */
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .testi{background:#fff;border:1px solid var(--grey-line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:18px;transition:transform .25s,box-shadow .25s}
+  .testi:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .stars{display:flex;gap:3px;color:#e8a33d}
+  .testi blockquote{font-size:15px;color:#3c4046;line-height:1.65;flex:1}
+  .testi .who{display:flex;align-items:center;gap:14px;border-top:1px solid var(--warm-grey-2);padding-top:18px}
+  .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;color:#fff;flex:none}
+  .a-1{background:linear-gradient(140deg,#2f56d6,#1b2f7a)}
+  .a-2{background:linear-gradient(140deg,#3c4450,#191b1f)}
+  .a-3{background:linear-gradient(140deg,#5a6b8c,#2a3446)}
+  .testi .who b{font-size:14.5px;display:block}
+  .testi .who span{font-size:12.5px;color:var(--grey-text)}
+  .testi .demo-tag{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#8a6d1f;background:#faf3e0;border:1px solid #eadfbe;padding:3px 9px;border-radius:999px}
+
+  /* ---------- faq ---------- */
+  .faq .wrap{max-width:840px}
+  .faq-item{border:1px solid var(--grey-line);border-radius:14px;background:#fff;margin-bottom:14px;overflow:hidden;transition:box-shadow .25s}
+  .faq-item.open{box-shadow:var(--shadow);border-color:#cdd6f2}
+  .faq-q{
+    width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;
+    padding:22px 26px;background:none;border:0;cursor:pointer;text-align:left;
+    font-family:inherit;font-size:16.5px;font-weight:600;color:var(--charcoal);
+  }
+  .faq-q .chev{flex:none;width:32px;height:32px;border-radius:50%;background:var(--warm-grey);display:grid;place-items:center;transition:all .3s;color:var(--charcoal)}
+  .faq-item.open .chev{background:var(--cobalt);color:#fff;transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .faq-a p{padding:0 26px 24px;font-size:15px;color:var(--grey-text)}
+
+  /* ---------- contact ---------- */
+  .contact{background:var(--warm-grey)}
+  .contact-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:start}
+  .contact-info{display:grid;gap:18px;margin-top:36px}
+  .c-row{display:flex;gap:16px;align-items:flex-start}
+  .c-row .ic{flex:none;width:44px;height:44px;border-radius:12px;background:#fff;border:1px solid var(--grey-line);display:grid;place-items:center;color:var(--cobalt)}
+  .c-row b{display:block;font-size:15px}
+  .c-row span{font-size:14px;color:var(--grey-text)}
+  form{background:#fff;border:1px solid var(--grey-line);border-radius:20px;padding:40px;box-shadow:var(--shadow)}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .field{margin-bottom:18px;display:flex;flex-direction:column;gap:7px}
+  label{font-size:13.5px;font-weight:600}
+  label .req{color:var(--cobalt)}
+  input,select,textarea{
+    font-family:inherit;font-size:15px;color:var(--charcoal);
+    padding:13px 16px;border:1.5px solid var(--grey-line);border-radius:11px;
+    background:var(--warm-grey);transition:border-color .2s,box-shadow .2s,background .2s;
+    width:100%;
+  }
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cobalt);background:#fff;box-shadow:0 0 0 4px rgba(47,86,214,.12)}
+  textarea{resize:vertical;min-height:120px}
+  .field.error input,.field.error select,.field.error textarea{border-color:#d64545;background:#fdf3f3}
+  .err-msg{font-size:12.5px;color:#d64545;display:none}
+  .field.error .err-msg{display:block}
+  .consent{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--grey-text);margin:6px 0 22px}
+  .consent input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--cobalt);padding:0}
+  .form-success{
+    display:none;text-align:center;padding:40px 20px;
+  }
+  .form-success.show{display:block}
+  .form-success .big{width:70px;height:70px;border-radius:50%;background:#e8f6ec;color:#2e9e57;display:grid;place-items:center;margin:0 auto 20px}
+  .form-success h3{margin-bottom:8px}
+  .form-success p{color:var(--grey-text);font-size:15px}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--charcoal);color:#a7abb4;padding:80px 0 0}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:48px;padding-bottom:56px}
+  footer h4{color:#fff;font-size:14px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:20px}
+  footer ul{list-style:none;display:grid;gap:12px}
+  footer a{font-size:14.5px;transition:color .2s}
+  footer a:hover{color:#fff}
+  footer .about-txt{font-size:14.5px;max-width:320px;margin-top:18px}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.1);padding:26px 0;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;
+  }
+  .foot-note{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:12px 16px;font-size:12.5px;margin-top:26px;max-width:420px}
+
+  /* ---------- reveal animations ---------- */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+  /* ---------- responsive ---------- */
+  @media(max-width:1020px){
+    .hero .wrap,.about .wrap{grid-template-columns:1fr;gap:48px}
+    .hero-visual{display:none}
+    .grid-3,.proj-grid,.testi-grid{grid-template-columns:repeat(2,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .step::after{content:""}
+    .foot-grid{grid-template-columns:1fr 1fr}
+    .svc-detail{grid-template-columns:1fr}
+    .svc-detail .side{padding:34px}
+  }
+  @media(max-width:860px){
+    .nav-links,.nav-cta .btn-outline{display:none}
+    .burger{display:block}
+    section{padding:72px 0}
+    .hero{padding:150px 0 96px}
+    .grid-3,.proj-grid,.testi-grid{grid-template-columns:1fr}
+    .steps,.why-grid,.contact-grid{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+    .hero-stats{gap:26px;flex-wrap:wrap}
+    .about-panel{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:560px){
+    .about-panel{grid-template-columns:1fr}
+    form{padding:26px}
+    .foot-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a href="#top" class="logo" aria-label="Northstar Business Solutions home">
+      <svg width="42" height="42" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+        <rect width="48" height="48" rx="11" fill="#191b1f"/>
+        <path d="M24 8l4.6 11.4 12.2 1-9.3 8.1 2.9 12-10.4-6.4-10.4 6.4 2.9-12-9.3-8.1 12.2-1z" fill="#2f56d6"/>
+        <circle cx="24" cy="24" r="3.4" fill="#fff"/>
+      </svg>
+      <span class="wordmark">Northstar<small>Business Solutions</small></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-outline" style="padding:11px 22px">Get in touch</a>
+      <a href="#contact" class="btn btn-primary" style="padding:11px 22px">Book a consultation</a>
+      <button class="burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
+  <a href="#about">About</a>
+  <a href="#services">Services</a>
+  <a href="#process">Process</a>
+  <a href="#projects">Work</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contact" class="btn btn-primary">Book a free consultation</a>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <svg class="hero-grid-lines" width="100%" height="100%" aria-hidden="true" preserveAspectRatio="none">
+    <defs>
+      <pattern id="grid" width="72" height="72" patternUnits="userSpaceOnUse">
+        <path d="M72 0H0v72" fill="none" stroke="rgba(255,255,255,.045)" stroke-width="1"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#grid)"/>
+  </svg>
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">★ Business &amp; Digital Services Agency</span>
+      <h1>Practical Solutions.<br/><em>Real Progress.</em></h1>
+      <p>Northstar Business Solutions helps local businesses sharpen their strategy, modernise their operations and build a digital presence that actually earns its keep.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Book a free consultation
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#services" class="btn btn-ghost">Explore our services</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>12+</b><span>Service areas covered</span></div>
+        <div><b>4</b><span>Step working process</span></div>
+        <div><b>100%</b><span>Locally focused support</span></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-card">
+        <svg width="130" height="24" viewBox="0 0 130 24" fill="none">
+          <path d="M4 18L22 10l14 5 16-9 14 6 16-7 14 4 16-5" stroke="#7a94f0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="4" cy="18" r="3" fill="#2f56d6" stroke="#fff" stroke-width="1.4"/>
+          <circle cx="70" cy="10" r="3" fill="#2f56d6" stroke="#fff" stroke-width="1.4"/>
+          <circle cx="126" cy="4" r="3" fill="#2f56d6" stroke="#fff" stroke-width="1.4"/>
+        </svg>
+        <div class="rows">
+          <div class="row"><span class="ic">◈</span><div><b>Strategy session</b><span>Goals, gaps and quick wins mapped</span></div></div>
+          <div class="row"><span class="ic">◫</span><div><b>Website &amp; brand uplift</b><span>A presence that converts visitors</span></div></div>
+          <div class="row"><span class="ic">◔</span><div><b>Operations tidy-up</b><span>Fewer manual steps, clearer data</span></div></div>
+          <div class="row"><span class="ic">↗</span><div><b>Growth roadmap</b><span>A plan you can act on next week</span></div></div>
+        </div>
+      </div>
+      <div class="float-chip chip-1">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="8.5" stroke="#2e9e57" stroke-width="1.8"/><path d="M6.5 10.2l2.4 2.4 4.6-5" stroke="#2e9e57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Free 30-minute consultation
+      </div>
+      <div class="float-chip chip-2">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17V9m5 8V4m5 13v-6m5 6V7" stroke="#2f56d6" stroke-width="2" stroke-linecap="round"/></svg>
+        Plain-English reporting
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STRIP ============ -->
+<div class="strip">
+  <div class="wrap">
+    <p>Trusted working style, built for</p>
+    <div class="strip-logos" aria-label="Fictional example business types">
+      <span>◆ Corner Retail</span><span>◼ Professional Firms</span><span>● Trades &amp; Home Services</span><span>▲ Hospitality</span><span>◇ Health &amp; Wellness</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="kicker">About the company</span>
+      <h2>A steady hand for ambitious local businesses</h2>
+      <p class="lede">Northstar Business Solutions was founded on a simple observation: most small businesses do not need a bigger agency, they need a clearer plan and a partner who follows through.</p>
+      <p class="lede" style="margin-top:16px">We work alongside owners and managers to untangle strategy, technology and marketing into one practical direction. No jargon, no bloated retainers, no forty-page reports nobody reads. Just focused work that shows up in your day-to-day.</p>
+      <div class="values">
+        <div class="value">
+          <span class="dot"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l2.4 5.4L18 8.2l-4.2 3.9 1.1 5.7L10 15l-4.9 2.8 1.1-5.7L2 8.2l5.6-.8z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <div><b>Practical first</b><p>Every recommendation comes with a realistic way to implement it.</p></div>
+        </div>
+        <div class="value">
+          <span class="dot"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 5.5V10l3 2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <div><b>Respect for your time</b><p>Short meetings, clear deadlines and decisions made quickly.</p></div>
+        </div>
+        <div class="value">
+          <span class="dot"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 17V8m6 9V3m6 14v-6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+          <div><b>Measured progress</b><p>We agree on what success looks like, then report against it honestly.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual reveal d2">
+      <div class="about-panel">
+        <div class="tile"><b>Local</b><span>We serve businesses in our own community, face to face when it matters.</span></div>
+        <div class="tile"><b>Focused</b><span>A small senior team, so nothing gets lost between accounts.</span></div>
+        <div class="tile"><b>Transparent</b><span>Fixed scopes and plain-English quotes, agreed up front.</span></div>
+        <div class="tile"><b>Enduring</b><span>We build things your team can run, not things you need us forever for.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES OVERVIEW ============ -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Services overview</span>
+      <h2>Everything a growing business needs, under one roof</h2>
+      <p class="lede">Four core practice areas, designed to work together or stand alone.</p>
+    </div>
+    <div class="grid-3">
+      <div class="svc-card reveal">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/></svg></div>
+        <h3>Business Strategy &amp; Advisory</h3>
+        <p>Clear direction for owners who are tired of guessing. We map where you are, where you want to be, and the shortest sensible path between the two.</p>
+        <div class="svc-tags"><span class="tag">Goal setting</span><span class="tag">Pricing</span><span class="tag">Growth plans</span></div>
+      </div>
+      <div class="svc-card reveal d1">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M8 21h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></div>
+        <h3>Websites &amp; Digital Presence</h3>
+        <p>Premium websites, local search visibility and content that reflects the quality of your work, built to load fast and convert visitors into enquiries.</p>
+        <div class="svc-tags"><span class="tag">Web design</span><span class="tag">Local SEO</span><span class="tag">Content</span></div>
+      </div>
+      <div class="svc-card reveal d2">
+        <div class="svc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M4 7l8-4 8 4v10l-8 4-8-4z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4 7l8 4 8-4M12 11v10" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></div>
+        <h3>Operations &amp; Process Support</h3>
+        <p>We streamline the unglamorous middle of your business: quoting, scheduling, invoicing and record-keeping, using tools you already own where possible.</p>
+        <div class="svc-tags"><span class="tag">Workflow audits</span><span class="tag">Tooling</span><span class="tag">Templates</span></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:44px" class="reveal">
+      <a href="#services-detail" class="btn btn-dark">See detailed service descriptions</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DETAILED SERVICES ============ -->
+<section id="services-detail">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">In detail</span>
+      <h2>What working with us actually looks like</h2>
+      <p class="lede">Each practice area follows the same promise: a defined scope, a fixed price and a deliverable you can use from day one.</p>
+    </div>
+
+    <div class="svc-detail reveal">
+      <div class="side">
+        <span class="num">01 — Advisory</span>
+        <h3>Business Strategy &amp; Advisory</h3>
+        <p>A calm, structured outside perspective for decisions that are too important to improvise.</p>
+      </div>
+      <div class="body">
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Clarity sessions:</b> a structured review of your goals, margins and workload, ending in three prioritised actions.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Pricing and packaging review:</b> we rebuild your offers so they are easier to sell and simpler to quote.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Quarterly advisory:</b> a standing monthly or quarterly check-in to keep the plan honest and on track.</span></li>
+        </ul>
+        <a href="#contact" class="mini-cta">Ask about advisory <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+
+    <div class="svc-detail reveal">
+      <div class="side">
+        <span class="num">02 — Digital</span>
+        <h3>Websites &amp; Digital Presence</h3>
+        <p>Everything a customer sees about you online, brought up to the standard of the work you actually do.</p>
+      </div>
+      <div class="body">
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Premium website builds:</b> fast, mobile-first sites with clear messaging and enquiry forms that work.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Local visibility:</b> listings, maps profiles and review routines so nearby customers find you first.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Brand refresh:</b> logo refinement, colour, typography and templates your team can reuse.</span></li>
+        </ul>
+        <a href="#contact" class="mini-cta">Ask about websites <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+
+    <div class="svc-detail reveal">
+      <div class="side">
+        <span class="num">03 — Operations</span>
+        <h3>Operations &amp; Process Support</h3>
+        <p>The quiet work that gives owners their evenings back.</p>
+      </div>
+      <div class="body">
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Workflow audit:</b> we trace one process end to end, remove duplicate steps and document the rest.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Tool selection and setup:</b> scheduling, invoicing and CRM configured properly, then handed over.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Templates and playbooks:</b> quotes, checklists and SOPs so quality does not depend on memory.</span></li>
+        </ul>
+        <a href="#contact" class="mini-cta">Ask about operations <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+
+    <div class="svc-detail reveal">
+      <div class="side">
+        <span class="num">04 — Growth</span>
+        <h3>Marketing &amp; Launch Support</h3>
+        <p>Focused campaigns for openings, new services and quiet seasons, without agency-sized budgets.</p>
+      </div>
+      <div class="body">
+        <ul>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Campaign kits:</b> one clear offer, one landing page, one channel — built, launched and measured.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Email and follow-up:</b> simple sequences that turn past customers into repeat work.</span></li>
+          <li><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8.5l3.2 3.2L13 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Launch plans:</b> a week-by-week checklist for openings, rebrands and new service lines.</span></li>
+        </ul>
+        <a href="#contact" class="mini-cta">Ask about marketing <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY US ============ -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Why choose us</span>
+      <h2>Built for businesses that want momentum, not meetings</h2>
+      <p class="lede">We are deliberately structured to be the opposite of the slow, expensive agency experience.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="no">01</div><h3>Senior people, start to finish</h3><p>The person who scopes your project is the person who does the work. No handover loss, no junior drift.</p></div>
+      <div class="why-card reveal d1"><div class="no">02</div><h3>Fixed scope, fixed price</h3><p>Every engagement starts with a written scope and a single number. If we get it wrong, that is our cost, not yours.</p></div>
+      <div class="why-card reveal d2"><div class="no">03</div><h3>Plain English, always</h3><p>No acronyms, no vanity dashboards. You will always know what was done, why it matters and what happens next.</p></div>
+      <div class="why-card reveal d3"><div class="no">04</div><h3>You own everything</h3><p>Websites, accounts, templates and documents are built in your name from day one. Leaving us is easy, and that is the point.</p></div>
+      <div class="why-card reveal"><div class="no">05</div><h3>Speed with structure</h3><p>Most projects move from first call to first deliverable within two weeks, without skipping the thinking.</p></div>
+      <div class="why-card reveal d1"><div class="no">06</div><h3>Local accountability</h3><p>We work where you work. Our reputation in this community is worth more to us than any single contract.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section id="process">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Our working process</span>
+      <h2>Four steps from first call to real progress</h2>
+      <p class="lede">A rhythm refined across dozens of engagements: simple enough to start this month, disciplined enough to finish.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="bubble">1</div><h3>Discover</h3><p>A free 30-minute consultation. We listen, ask sharp questions and confirm whether we are the right fit.</p></div>
+      <div class="step reveal d1"><div class="bubble">2</div><h3>Define</h3><p>You receive a short written plan: objectives, scope, timeline and a fixed price. Nothing starts until you approve it.</p></div>
+      <div class="step reveal d2"><div class="bubble">3</div><h3>Deliver</h3><p>We build in visible weekly milestones, so you see progress as it happens rather than at the big reveal.</p></div>
+      <div class="step reveal d3"><div class="bubble">4</div><h3>Drive</h3><p>We hand over documentation, train your team and stay available while the new way of working settles in.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="projects" id="projects">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Sample projects</span>
+      <h2>The kind of work we do</h2>
+      <div class="demo-note">⚠ These are fictional demonstrations created for design purposes. They do not describe real clients or real results.</div>
+    </div>
+    <div class="proj-grid">
+      <article class="proj reveal">
+        <div class="thumb t-1">
+          <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><rect x="14" y="18" width="44" height="30" rx="3" stroke="#fff" stroke-width="2.5"/><path d="M14 27h44M28 54h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M22 40l8-6 7 5 9-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="badge">Fictional demo</span>
+        </div>
+        <div class="body">
+          <h3>"Meridian Dental" — Practice website &amp; booking flow</h3>
+          <p>A three-page website with online appointment requests, staff profiles and a simple review pipeline.</p>
+          <div class="outcomes"><span>Illustrative: +40% enquiries</span><span>4-week build</span></div>
+        </div>
+      </article>
+      <article class="proj reveal d1">
+        <div class="thumb t-2">
+          <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M24 16h24v10l8 18a6 6 0 01-6 8H22a6 6 0 01-6-8l8-18z" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/><path d="M20 44h32" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+          <span class="badge">Fictional demo</span>
+        </div>
+        <div class="body">
+          <h3>"Harbor &amp; Vine" — Café operations tidy-up</h3>
+          <p>Rewrote the rostering and supplier-ordering routine into one checklist and one shared document.</p>
+          <div class="outcomes"><span>Illustrative: 6 hrs/week saved</span><span>2-week sprint</span></div>
+        </div>
+      </article>
+      <article class="proj reveal d2">
+        <div class="thumb t-3">
+          <svg width="72" height="72" viewBox="0 0 72 72" fill="none" aria-hidden="true"><path d="M36 12l6 12 13 2-9.5 9 2.2 13L36 42l-11.7 6 2.2-13L17 26l13-2z" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/></svg>
+          <span class="badge">Fictional demo</span>
+        </div>
+        <div class="body">
+          <h3>"Northline Electrical" — Quote &amp; follow-up system</h3>
+          <p>Rebuilt the quoting template, added automatic follow-ups and standardised job documentation.</p>
+          <div class="outcomes"><span>Illustrative: 2× quote conversion</span><span>Ongoing advisory</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Testimonials</span>
+      <h2>What working together feels like</h2>
+      <p class="lede">Sample quotes written to show the tone of feedback we aim for. They are fictional demo content, not real client statements.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi reveal">
+        <div class="stars" aria-label="Five stars">★★★★★</div>
+        <blockquote>"The first consultation told me more about my own business than the last two years of guessing. The plan was three pages long and we acted on all of it."</blockquote>
+        <div class="who"><span class="avatar a-1">SM</span><div><b>Sarah M.</b><span>Fictional demo · Café owner</span></div><span class="demo-tag">Demo</span></div>
+      </div>
+      <div class="testi reveal d1">
+        <div class="stars" aria-label="Five stars">★★★★★</div>
+        <blockquote>"They rebuilt our website in a month and explained every choice in language I actually understood. Enquiries doubled within the quarter."</blockquote>
+        <div class="who"><span class="avatar a-2">DK</span><div><b>David K.</b><span>Fictional demo · Contractor</span></div><span class="demo-tag">Demo</span></div>
+      </div>
+      <div class="testi reveal d2">
+        <div class="stars" aria-label="Five stars">★★★★★</div>
+        <blockquote>"Fixed price, weekly updates, no surprises. It is the first time hiring a consultancy has felt like less work, not more."</blockquote>
+        <div class="who"><span class="avatar a-3">PR</span><div><b>Priya R.</b><span>Fictional demo · Clinic manager</span></div><span class="demo-tag">Demo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq" id="faq" style="background:var(--warm-grey)">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">FAQ</span>
+      <h2>Questions we hear most often</h2>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-q" aria-expanded="false">How much does a project typically cost?
+        <span class="chev"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      </button>
+      <div class="faq-a"><p>Every engagement is fixed-price and scoped in writing before work begins. As a guide, focused projects such as a workflow audit or a small website sit in the low four figures, while full engagements combining strategy, website and operations support are quoted individually. The initial consultation is always free.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" aria-expanded="false">How long does an engagement take?
+        <span class="chev"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      </button>
+      <div class="faq-a"><p>Most single-focus projects take two to six weeks from approval to handover. Larger, multi-area engagements typically run eight to twelve weeks with weekly milestones, so you see progress throughout rather than waiting for a single launch day.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" aria-expanded="false">Do I need to be technical to work with you?
+        <span class="chev"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      </button>
+      <div class="faq-a"><p>No. We handle the technical side and explain decisions in plain English. If a tool needs configuring, we configure it. If your team needs training, we train them. You should never need to learn jargon to benefit from the work.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" aria-expanded="false">Who owns the work you produce?
+        <span class="chev"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      </button>
+      <div class="faq-a"><p>You do, completely. Websites, domains, accounts, documents and templates are created in your name with your credentials from day one. If we ever part ways, everything stays with you and continues to work.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" aria-expanded="false">Do you offer ongoing support after a project ends?
+        <span class="chev"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      </button>
+      <div class="faq-a"><p>Yes. Every project includes a handover period with reasonable questions answered free of charge. Beyond that, many clients keep a light monthly or quarterly advisory arrangement, but it is entirely optional — we never lock clients into retainers.</p></div>
+    </div>
+    <div class="faq-item reveal">
+      <button class="faq-q" aria-expanded="false">Can you work with businesses outside your local area?
+        <span class="chev"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+      </button>
+      <div class="faq-a"><p>Yes. Our core focus is local businesses we can meet in person, but digital projects such as websites and campaign kits work well remotely. If we do not believe we can serve you well, we will say so honestly in the first call.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" id="contact">
+  <div class="wrap contact-grid">
+    <div class="reveal">
+      <span class="kicker">Contact &amp; consultation</span>
+      <h2>Start with a free 30-minute consultation</h2>
+      <p class="lede">Tell us a little about your business and what you would like to change. We will come back within one business day with available times and an honest view of whether we can help.</p>
+      <div class="contact-info">
+        <div class="c-row">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 5.5A1.5 1.5 0 014.5 4h11A1.5 1.5 0 0117 5.5v9a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 013 14.5z" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 5.5l6.5 5 6.5-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <div><b>Email</b><span>hello@northstar-solutions.example</span></div>
+        </div>
+        <div class="c-row">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 3.5h3l1.5 4-2 1.5a11 11 0 004.5 4.5l1.5-2 4 1.5v3a1.5 1.5 0 01-1.6 1.5A13.5 13.5 0 012.5 5.1 1.5 1.5 0 014 3.5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>
+          <div><b>Phone</b><span>(555) 014-2210, Monday to Friday 9am–5pm</span></div>
+        </div>
+        <div class="c-row">
+          <span class="ic"><svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 18s6-5.1 6-9.4A6 6 0 004 8.6C4 12.9 10 18 10 18z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="10" cy="8.5" r="2.2" stroke="currentColor" stroke-width="1.6"/></svg></span>
+          <div><b>Studio</b><span>42 Meridian Lane, Suite 3 — visits by appointment</span></div>
+        </div>
+      </div>
+    </div>
+
+    <form id="enquiryForm" novalidate class="reveal d1">
+      <div id="formFields">
+        <div class="form-row">
+          <div class="field">
+            <label for="fName">Full name <span class="req">*</span></label>
+            <input type="text" id="fName" name="name" placeholder="e.g. Alex Whitfield" autocomplete="name" />
+            <span class="err-msg">Please enter your name.</span>
+          </div>
+          <div class="field">
+            <label for="fCompany">Business name</label>
+            <input type="text" id="fCompany" name="company" placeholder="e.g. Whitfield &amp; Co." autocomplete="organization" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="fEmail">Email address <span class="req">*</span></label>
+            <input type="email" id="fEmail" name="email" placeholder="you@yourbusiness.com" autocomplete="email" />
+            <span class="err-msg">Please enter a valid email address.</span>
+          </div>
+          <div class="field">
+            <label for="fPhone">Phone number</label>
+            <input type="tel" id="fPhone" name="phone" placeholder="(555) 000-0000" autocomplete="tel" />
+            <span class="err-msg">Please enter a valid phone number.</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fService">Service of interest <span class="req">*</span></label>
+          <select id="fService" name="service">
+            <option value="">Select a service…</option>
+            <option>Business Strategy &amp; Advisory</option>
+            <option>Websites &amp; Digital Presence</option>
+            <option>Operations &amp; Process Support</option>
+            <option>Marketing &amp; Launch Support</option>
+            <option>Not sure yet — advise me</option>
+          </select>
+          <span class="err-msg">Please choose a service.</span>
+        </div>
+        <div class="field">
+          <label for="fMessage">What would you like to improve? <span class="req">*</span></label>
+          <textarea id="fMessage" name="message" placeholder="A sentence or two about your business and the challenge on your mind…"></textarea>
+          <span class="err-msg">Please tell us a little more (at least 20 characters).</span>
+        </div>
+        <div class="field">
+          <label for="fBudget">Indicative budget (optional)</label>
+          <select id="fBudget" name="budget">
+            <option value="">Prefer not to say</option>
+            <option>Under $2,000</option>
+            <option>$2,000 – $6,000</option>
+            <option>$6,000 – $15,000</option>
+            <option>$15,000+</option>
+          </select>
+        </div>
+        <label class="consent">
+          <input type="checkbox" id="fConsent" />
+          <span>I agree to be contacted about my enquiry and understand my details will be handled per the privacy note in this demonstration. <span class="req">*</span></span>
+        </label>
+        <span class="err-msg" id="consentErr" style="margin:-14px 0 16px">Please tick the consent box to continue.</span>
+        <button type="submit" class="btn btn-primary" style="width:100%">Send enquiry
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="big"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M7 17l6 6L25 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Thank you — enquiry received</h3>
+        <p>This is a design demonstration, so no message was actually sent. In a live deployment, our team would respond within one business day to arrange your free consultation.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo" style="color:#fff">
+          <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <rect width="48" height="48" rx="11" fill="#fff"/>
+            <path d="M24 8l4.6 11.4 12.2 1-9.3 8.1 2.9 12-10.4-6.4-10.4 6.4 2.9-12-9.3-8.1 12.2-1z" fill="#2f56d6"/>
+            <circle cx="24" cy="24" r="3.4" fill="#191b1f"/>
+          </svg>
+          <span class="wordmark">Northstar<small style="color:#8a8e96">Business Solutions</small></span>
+        </a>
+        <p class="about-txt">Practical business and digital services for local companies that are ready to move forward.</p>
+        <div class="foot-note">This website is a fictional design demonstration. Northstar Business Solutions, its clients, projects and testimonials are invented for illustrative purposes only.</div>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services-detail">Strategy &amp; Advisory</a></li>
+          <li><a href="#services-detail">Websites &amp; Presence</a></li>
+          <li><a href="#services-detail">Operations Support</a></li>
+          <li><a href="#services-detail">Marketing &amp; Launch</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About us</a></li>
+          <li><a href="#process">Our process</a></li>
+          <li><a href="#projects">Sample projects</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="#contact">Book a consultation</a></li>
+          <li><a href="#contact">hello@northstar-solutions.example</a></li>
+          <li><a href="#contact">(555) 014-2210</a></li>
+          <li><a href="#contact">42 Meridian Lane, Suite 3</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Northstar Business Solutions. Fictional demonstration — not a real company.</span>
+      <span><a href="#top">Back to top ↑</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Header scroll state
+  const header = document.getElementById('siteHeader');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile navigation
+  const burger = document.getElementById('burger');
+  const menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    burger.setAttribute('aria-expanded', open);
+  });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    menu.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Reveal on scroll
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = '0px';
+        o.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+        q.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  // Form validation
+  const form = document.getElementById('enquiryForm');
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const phoneRe = /^[+()\d\s-]{7,}$/;
+  const setError = (input, on) => input.closest('.field').classList.toggle('error', on);
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+
+    const name = document.getElementById('fName');
+    if (name.value.trim().length < 2) { setError(name, true); ok = false; } else setError(name, false);
+
+    const email = document.getElementById('fEmail');
+    if (!emailRe.test(email.value.trim())) { setError(email, true); ok = false; } else setError(email, false);
+
+    const phone = document.getElementById('fPhone');
+    if (phone.value.trim() && !phoneRe.test(phone.value.trim())) { setError(phone, true); ok = false; } else setError(phone, false);
+
+    const service = document.getElementById('fService');
+    if (!service.value) { setError(service, true); ok = false; } else setError(service, false);
+
+    const message = document.getElementById('fMessage');
+    if (message.value.trim().length < 20) { setError(message, true); ok = false; } else setError(message, false);
+
+    const consent = document.getElementById('fConsent');
+    const consentErr = document.getElementById('consentErr');
+    consentErr.style.display = consent.checked ? 'none' : 'block';
+    if (!consent.checked) ok = false;
+
+    if (ok) {
+      document.getElementById('formFields').style.display = 'none';
+      document.getElementById('formSuccess').classList.add('show');
+      document.getElementById('formSuccess').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } else {
+      const firstErr = form.querySelector('.field.error input, .field.error select, .field.error textarea');
+      if (firstErr) firstErr.focus();
+    }
+  });
+
+  // Clear errors while typing
+  form.querySelectorAll('input, select, textarea').forEach(el =>
+    el.addEventListener('input', () => { if (el.closest('.field')) setError(el, false); })
+  );
+</script>
+</body>
+</html>
